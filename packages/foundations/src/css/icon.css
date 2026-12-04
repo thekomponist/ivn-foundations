@@ -1,0 +1,37 @@
+/*
+  @ivn/foundations/icon.css: Icons.
+  svg.ivn-icon (Lucide grid, viewBox 0 0 24 24, stroke currentColor) with [data-size=16|20|24]; no attribute
+  = 1em, next to text. Stroke width from the tokens --stroke-icon-regular (1em, 16) and --stroke-icon-fine
+  (20, 24, IconButton) through the hook --ivn-icon-stroke; it beats the stroke-width="2" attribute, which
+  stays in every SVG as the fallback without this file. No colour here: icons follow their parent.
+  Load order: fonts.css, tokens.css, theme.css, typography.css, layout.css, logo.css, button.css, surface.css,
+  then this file. Inside a button, .ivn-button-icon > svg (button.css, specificity 0,1,1) sizes the icon, not this file.
+*/
+
+.ivn-icon {
+  display: inline-block;
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  vertical-align: -0.125em;
+  overflow: visible;
+  --ivn-icon-stroke: var(--stroke-icon-regular);
+  stroke-width: var(--ivn-icon-stroke);
+}
+.ivn-icon[data-size='16'] {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+.ivn-icon[data-size='20'] {
+  inline-size: var(--size-icon-md);
+  block-size: var(--size-icon-md);
+  --ivn-icon-stroke: var(--stroke-icon-fine);
+}
+.ivn-icon[data-size='24'] {
+  inline-size: var(--size-icon-lg);
+  block-size: var(--size-icon-lg);
+  --ivn-icon-stroke: var(--stroke-icon-fine);
+}
+.ivn-button[data-icon-only] .ivn-button-icon > .ivn-icon {
+  --ivn-icon-stroke: var(--stroke-icon-fine);
+}

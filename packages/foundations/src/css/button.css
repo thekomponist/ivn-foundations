@@ -1,0 +1,212 @@
+/*
+  @ivn/foundations/button.css: Button.
+  .ivn-button (always with .ivn-focus-ripple) on <button> or <a href>, with
+  [data-variant=solid|ghost] [data-tone=primary|danger] [data-size=md|sm] [data-width=full] [data-icon-only]
+  [data-loading][aria-disabled=true], and the children .ivn-button-label, .ivn-button-icon, .ivn-button-spinner.
+  Load order: theme boot script, fonts.css, tokens.css, theme.css, typography.css, layout.css, logo.css, then
+  this file. The --ivn-host-border hook of the focus ripple lives in tokens.css.
+  Every value comes from tokens. The only literals are transparent, 1em, / 2 and system colours under
+  forced-colors.
+*/
+
+/* A1. Control size follows the type context (inherited hooks, the nearest context wins).
+   editorial (default): md 48px, label 18px, side padding 24px. product: sm 40px, 15px, 16px.
+   The --ivn-control-* names are general on purpose: form fields (input, select) use the same hooks. */
+:root,
+[data-type-context='editorial'] {
+  --ivn-control-height: var(--size-control-md);
+  --ivn-control-font-size: var(--type-role-editorial-body);
+  --ivn-control-padding-inline: var(--space-6);
+}
+[data-type-context='product'] {
+  --ivn-control-height: var(--size-control-sm);
+  --ivn-control-font-size: var(--type-role-product-body);
+  --ivn-control-padding-inline: var(--space-4);
+}
+
+/* A2. Base. The default without attributes = variant outline, tone neutral.
+   Tone fills two hooks (--ivn-button-ink for text, --ivn-button-line for the line); the variant uses them.
+   It makes no stacking context (no opacity/transform/filter/isolation/z-index), so the focus ripple (z-index -1)
+   draws behind the button and above the surface background. ::before and ::after belong to the ripple: do not use them. */
+.ivn-button {
+  --ivn-host-radius: var(--radius-control);
+  --ivn-host-border: var(--border-width-hairline);
+  --ivn-button-ink: var(--color-foreground);
+  --ivn-button-line: var(--color-input);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  vertical-align: top;
+  min-block-size: var(--ivn-control-height);
+  min-inline-size: var(--ivn-control-height);
+  max-inline-size: 100%;
+  margin: 0;
+  padding: var(--space-2) var(--ivn-control-padding-inline);
+  border: var(--border-width-hairline) solid var(--ivn-button-line);
+  border-radius: var(--radius-control);
+  background-color: transparent;
+  color: var(--ivn-button-ink);
+  font-family: var(--font-family-text);
+  font-size: var(--ivn-control-font-size);
+  font-weight: var(--font-weight-semibold);
+  font-variation-settings: 'ARRR' var(--font-variation-arrr);
+  font-synthesis: none;
+  line-height: var(--type-line-height-label);
+  letter-spacing: var(--type-tracking-label);
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--motion-duration-fast);
+  transition-timing-function: var(--motion-easing-standard);
+}
+
+/* A3. Fixed size (locks one size, in any context). */
+.ivn-button[data-size='md'] {
+  --ivn-control-height: var(--size-control-md);
+  --ivn-control-font-size: var(--type-role-editorial-body);
+  --ivn-control-padding-inline: var(--space-6);
+}
+.ivn-button[data-size='sm'] {
+  --ivn-control-height: var(--size-control-sm);
+  --ivn-control-font-size: var(--type-role-product-body);
+  --ivn-control-padding-inline: var(--space-4);
+}
+
+/* A4. Tone (the meaning of the ink). neutral = default. Only for outline and ghost; solid is always primary (A5). */
+.ivn-button[data-tone='primary'] {
+  --ivn-button-ink: var(--color-primary-ink);
+  --ivn-button-line: var(--color-primary-ink);
+}
+.ivn-button[data-tone='danger'] {
+  --ivn-button-ink: var(--color-status-danger-ink);
+  --ivn-button-line: var(--color-status-danger-fill);
+}
+
+/* A5. Variant (how much ink). outline = default (A2). */
+.ivn-button[data-variant='solid'] {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+.ivn-button[data-variant='ghost'] {
+  border-color: transparent;
+}
+
+/* A6. Hover (only on devices that can hover) and active (also touch): one background change, no motion.
+   solid: primary -> primary-hover (one step toward the surface; Night page/plate gold-bright -> gold).
+   outline and ghost: accent background; text and line stay. Does not apply when disabled or loading. */
+@media (hover: hover) {
+  .ivn-button:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--color-accent);
+  }
+  .ivn-button[data-variant='solid']:hover:not(:disabled, [aria-disabled='true']) {
+    border-color: var(--color-primary-hover);
+    background-color: var(--color-primary-hover);
+  }
+}
+.ivn-button:active:not(:disabled, [aria-disabled='true']) {
+  background-color: var(--color-accent);
+}
+.ivn-button[data-variant='solid']:active:not(:disabled, [aria-disabled='true']) {
+  border-color: var(--color-primary-hover);
+  background-color: var(--color-primary-hover);
+}
+
+/* A7. Disabled and loading.
+   disabled (native attribute, not focusable): opacity.disabled. opacity makes a stacking context, but a
+   disabled button is never focused, so the ripple is not affected.
+   loading (aria-disabled="true" + data-loading, still focusable): NO opacity (a focused button must not
+   make a stacking context); colors stay, progress cursor, a spinner replaces the start icon. */
+.ivn-button:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}
+.ivn-button[aria-disabled='true'] {
+  cursor: default;
+}
+.ivn-button[data-loading] {
+  cursor: progress;
+}
+
+/* A8. Content: label, icon, spinner, full width, icon button. */
+.ivn-button-label {
+  min-inline-size: 0;
+}
+.ivn-button-icon,
+.ivn-button-spinner {
+  display: inline-flex;
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+}
+.ivn-button-icon > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.ivn-button-spinner {
+  box-sizing: border-box;
+  border: var(--border-width-strong) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--radius-pill);
+  animation: ivn-button-spin var(--motion-spinner-duration) var(--motion-easing-linear) infinite;
+}
+@keyframes ivn-button-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+.ivn-button[data-width='full'] {
+  display: flex;
+  inline-size: 100%;
+}
+.ivn-button[data-icon-only] {
+  inline-size: var(--ivn-control-height);
+  block-size: var(--ivn-control-height);
+  padding: 0;
+}
+.ivn-button[data-icon-only] :is(.ivn-button-icon, .ivn-button-spinner) {
+  inline-size: calc(var(--ivn-control-height) / 2);
+  block-size: calc(var(--ivn-control-height) / 2);
+}
+
+/* A9. Reduced motion and forced colors. The ripple is already off through tokens.css; the solid ring stays. */
+@media (prefers-reduced-motion: reduce) {
+  .ivn-button {
+    transition: none;
+  }
+  .ivn-button-spinner {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  /* The [data-variant] and :hover/:active selectors are written too, so this rule beats A5 and A6 (solid,
+     ghost, hover). Without them Chrome forces the solid hover line to another color (measured rgb(55, 0, 110), not
+     ButtonText). ButtonLink (<a>) has a LinkText line and ink in every variant and state, so it still
+     reads as a link (goes to another page), the same as Link. */
+  .ivn-button,
+  .ivn-button[data-variant],
+  .ivn-button[data-variant]:hover:not(:disabled, [aria-disabled='true']),
+  .ivn-button[data-variant]:active:not(:disabled, [aria-disabled='true']) {
+    border-color: ButtonText;
+  }
+  a.ivn-button,
+  a.ivn-button[data-variant],
+  a.ivn-button[data-variant]:hover:not(:disabled, [aria-disabled='true']),
+  a.ivn-button[data-variant]:active:not(:disabled, [aria-disabled='true']) {
+    border-color: LinkText;
+    color: LinkText;
+  }
+  .ivn-button:disabled {
+    border-color: GrayText;
+    color: GrayText;
+    opacity: 1;
+  }
+}

@@ -1,0 +1,139 @@
+/*
+  @ivn/foundations/dialog.css: Dialog.
+  <dialog class="ivn-dialog" data-surface="plate" data-type-context="product" [data-size="sm|lg"]
+  aria-labelledby [aria-describedby]> > .ivn-dialog-header (h2.ivn-heading.ivn-dialog-title + IconButton
+  .ivn-dialog-close), content, .ivn-dialog-footer. Opened with showModal() (top layer, the rest of the page inert):
+  the React Dialog, invoker commands (command="show-modal", commandfor) or a small script for plain HTML.
+  Load order: fonts.css, tokens.css, theme.css, typography.css, layout.css, logo.css, button.css, surface.css,
+  icon.css, form-field.css (when the dialog holds fields or an error message), then this file.
+  Every colour comes from the flat roles that data-surface="plate" re-points (theme.css), except the ::backdrop
+  (the page background of the nearest theme) and system colours under forced-colors. Literals outside tokens:
+  100dvh, 100%, fit-content, and the @media widths 640px / 960px.
+*/
+
+/* A1. Box. A plate surface (background and ink from theme.css A2/A3, also isolation: isolate for the ripple).
+   A 1px plate ornament line: one thin gold line (Night gold, Marble bronze-deep) that is the edge of the dialog,
+   because the plate background is almost the same as the backdrop (Abyss on Void 1.09, Sand on Ivory 1.42).
+   Width = min(screen - 2 gutters, size). Height follows the content, at most screen - 2 gutters, then the whole
+   dialog scrolls (title and buttons scroll too; nothing sticks). Padding 24/32 >= the 23px ripple room,
+   so the ripple of controls inside is not clipped by the scroller edge. */
+.ivn-dialog {
+  --ivn-dialog-size: var(--size-dialog-md);
+  --ivn-dialog-padding: var(--space-card-padding-sm);
+  box-sizing: border-box;
+  inline-size: min(100% - 2 * var(--ivn-space-gutter), var(--ivn-dialog-size));
+  max-inline-size: none;
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 2 * var(--ivn-space-gutter));
+  margin: auto;
+  padding: var(--ivn-dialog-padding);
+  border: var(--border-width-hairline) solid var(--color-ornament);
+  border-radius: var(--radius-surface);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ivn-dialog[data-size='sm'] {
+  --ivn-dialog-size: var(--size-dialog-sm);
+}
+.ivn-dialog[data-size='lg'] {
+  --ivn-dialog-size: var(--size-dialog-lg);
+}
+@media (min-width: 960px) {
+  .ivn-dialog {
+    --ivn-dialog-padding: var(--space-card-padding-lg);
+  }
+}
+/* The container gives the spacing: header, content, and footer are 24px apart (= ripple room). Only when open, so
+   the UA rule dialog:not([open]) { display: none } still applies. */
+.ivn-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+/* The dialog itself is only focused when its content is long and the user gives it tabindex="-1" (not a control). */
+.ivn-dialog:focus {
+  outline: none;
+}
+
+/* A2. Header: the title (Heading size 3) and the close button (ghost IconButton, x icon) at the end of the row.
+   The title moves down by half the difference between the button height and one line, so its first line is centered on the button. */
+.ivn-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+.ivn-dialog-title {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  margin: 0;
+  padding-block-start: max(0px, (var(--ivn-control-height) - 1lh) / 2);
+}
+.ivn-dialog-close {
+  flex: none;
+}
+
+/* A3. Footer: actions in a row, start aligned, DOM order = visual order: the main action first,
+   then Cancel. The gap between buttons comes from the container (space.inline). */
+.ivn-dialog-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--ivn-space-inline);
+}
+
+/* A4. Phones <= 640px: footer buttons stack at the dialog width (main action on top), large targets for thumbs. */
+@media (max-width: 640px) {
+  .ivn-dialog-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ivn-dialog-footer > .ivn-button {
+    inline-size: 100%;
+    max-inline-size: none;
+  }
+}
+
+/* A5. Backdrop: the page fades back to its own background (the page background of the nearest theme, opacity.backdrop 0.85).
+   No blur, no glass, no black scrim. ::backdrop inherits variables from the dialog (data-surface plate does
+   not re-point --color-surface-page-bg, so it stays the page background of that theme). */
+.ivn-dialog::backdrop {
+  background-color: var(--color-surface-page-bg);
+  opacity: var(--opacity-backdrop);
+}
+
+/* A6. Scroll lock: the page behind does not scroll while a modal dialog is open. No JavaScript. */
+:root:has(.ivn-dialog:modal) {
+  overflow: hidden;
+}
+
+/* A7. Enter: box opacity 0 -> 1 and rises 8px (motion.reveal.distance), backdrop 0 -> 0.85,
+   motion.duration.base 200ms easing.out. Exit is instant (the same as the PageFrame menu). Only when motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .ivn-dialog:modal {
+    transition:
+      opacity var(--motion-duration-base) var(--motion-easing-out),
+      translate var(--motion-duration-base) var(--motion-easing-out);
+  }
+  .ivn-dialog:modal::backdrop {
+    transition: opacity var(--motion-duration-base) var(--motion-easing-out);
+  }
+  @starting-style {
+    .ivn-dialog:modal {
+      opacity: 0;
+      translate: 0 var(--motion-reveal-distance);
+    }
+    .ivn-dialog:modal::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* A8. Forced colors: the dialog line is CanvasText (the edge stays visible), the backdrop is Canvas. */
+@media (forced-colors: active) {
+  .ivn-dialog {
+    border-color: CanvasText;
+  }
+  .ivn-dialog::backdrop {
+    background-color: Canvas;
+  }
+}

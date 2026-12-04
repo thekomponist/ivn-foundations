@@ -1,0 +1,19 @@
+node_modules/
+**/dist/
+coverage/
+package-lock.json
+releases/
+
+*.md
+*.txt
+*.html
+
+skill/
+assets/
+
+# generated files
+packages/foundations/src/css/tokens.css
+packages/foundations/src/css/tailwind.css
+packages/foundations/src/contrast/pairs.generated.ts
+packages/foundations/src/icons/icons.generated.ts
+packages/foundations/src/icons/lucide.lock.json

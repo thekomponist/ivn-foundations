@@ -1,0 +1,89 @@
+{
+  "package": "lucide-static",
+  "version": "1.84.0",
+  "license": "ISC",
+  "integrity": "sha512-nr7xSL04HGusrhcIsFeUrPN0uGQ0ZJFx3oTBZStMBSjszS0xOtI/sl1YrRH3iQ1MDPo+yrJZlAmk2u+4P3WvIQ==",
+  "featherDerivedByName": [
+    "x",
+    "plus",
+    "minus",
+    "check",
+    "chevron-down",
+    "chevron-right",
+    "arrow-right",
+    "search",
+    "external-link",
+    "moon",
+    "info"
+  ],
+  "icons": {
+    "x": {
+      "source": "icons/x.svg",
+      "sha256": "b07b337614b1b454f04d6028b2d87b6520b0a02a313fcb39fc1ee5e2396d2dae"
+    },
+    "plus": {
+      "source": "icons/plus.svg",
+      "sha256": "add567c86dc1051d8234ab24f92aed6f9808163ed2be65ce2997a4284122f435"
+    },
+    "minus": {
+      "source": "icons/minus.svg",
+      "sha256": "e54bdee0da40402a2889c9ca98ad8f2245dba51f5f5d1391a0da991db6ec1954"
+    },
+    "copy": {
+      "source": "icons/copy.svg",
+      "sha256": "c448261e53c5ce75a4be123bce1f4d258304df551a923be91166c1b909776d5b"
+    },
+    "check": {
+      "source": "icons/check.svg",
+      "sha256": "23425b69db5191cd7ec2db952dd4fc322408d0744097e5f5b79472fa7a3345d3"
+    },
+    "chevron-down": {
+      "source": "icons/chevron-down.svg",
+      "sha256": "2c0e2010efb63b42bf4a79edaf84a7a9a52a77a1f0899a3d9ba2a0688eebbbb8"
+    },
+    "chevron-right": {
+      "source": "icons/chevron-right.svg",
+      "sha256": "03eacd55c7b81b4bc37924c9b5307e623a59e15ec459332c980d37638b662c87"
+    },
+    "arrow-right": {
+      "source": "icons/arrow-right.svg",
+      "sha256": "f5b4313f0725d0535ffd5d561aa38bdaee7dc2f9b7e3de5837bf32d7173b29a9"
+    },
+    "menu": {
+      "source": "icons/menu.svg",
+      "sha256": "b3e22343eb42010f4297f19a87517787c426da39eb9ecf74a3740f1a65a8e1f0"
+    },
+    "search": {
+      "source": "icons/search.svg",
+      "sha256": "b7ad63f2fb4e86ec19563627c98c11d0b36fe56235a99e75372eef52b1966d7d"
+    },
+    "external-link": {
+      "source": "icons/external-link.svg",
+      "sha256": "ca7d1e2959a7cfe6ee44b39d706c076c56d3ebccc0d03b98d31a5d5a9ab3986b"
+    },
+    "sun": {
+      "source": "icons/sun.svg",
+      "sha256": "40cfc186072d62cbd11899241a7a080bca6ae3345aa2f774a182b8d5ed0723ed"
+    },
+    "moon": {
+      "source": "icons/moon.svg",
+      "sha256": "b5d794988f2b300d2e414da9e0474061455c3db019d4e3f1f3c105ef6353867d"
+    },
+    "info": {
+      "source": "icons/info.svg",
+      "sha256": "1b7446900f04f42e68f833ca0d6c0a67587a8d9831f4a68a4f010a0366337020"
+    },
+    "circle-check": {
+      "source": "icons/circle-check.svg",
+      "sha256": "7f7d1d478ff9014d7360728ff824796485d794fe0cb8f631aa4335d8c77788bf"
+    },
+    "triangle-alert": {
+      "source": "icons/triangle-alert.svg",
+      "sha256": "3b5ee80236092a499dfabfd7be8893ac2ca582f78a7db899b75f4e5863cdbaf7"
+    },
+    "circle-alert": {
+      "source": "icons/circle-alert.svg",
+      "sha256": "53db7290b21e192f74b9a7d0495825c608e111a4a3960b71b57e0c036dfe1bd4"
+    }
+  }
+}

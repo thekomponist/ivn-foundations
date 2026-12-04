@@ -1,0 +1,212 @@
+/*
+  @ivn/foundations/theme.css: themes and surfaces.
+  Theme and surface rules, the transition freeze for a theme change, and the theme switch styles.
+  Load order: theme boot script (first in <head>), fonts.css, tokens.css, then this file.
+  Keep this file in the same cascade layer as tokens.css or in a later one (or both unlayered, this one
+  last): on an element with both data-theme and data-surface, the surface must win by source order.
+  Every value comes from tokens. The only literals are the color-scheme keywords and system colours
+  under forced-colors.
+*/
+
+/* A1. The browser's built-in color scheme (scrollbars, native controls) per theme and per surface.
+   The scheme value per surface is written in the theme rules, so a [data-surface] inside a nested theme
+   always uses the scheme of the nearest theme (a descendant selector cannot tell the nearest theme). */
+:root,
+[data-theme='night'] {
+  --ivn-scheme-page: dark;
+  --ivn-scheme-plate: dark; /* Abyss */
+  --ivn-scheme-card: light; /* Sand */
+}
+[data-theme='marble'] {
+  --ivn-scheme-page: light;
+  --ivn-scheme-plate: light; /* Sand */
+  --ivn-scheme-card: dark; /* Stone */
+}
+:root,
+[data-theme] {
+  color-scheme: var(--ivn-scheme-page);
+}
+
+/* A2. Surfaces re-point the flat roles to their own ink set.
+   The page is the default of every [data-theme] and :root (tokens.css already sets it).
+   --color-card, --color-card-foreground, and --color-muted are NOT re-pointed (their names refer to other surfaces). */
+[data-surface='plate'] {
+  color-scheme: var(--ivn-scheme-plate);
+  --color-background: var(--color-surface-plate-bg);
+  --color-foreground: var(--color-surface-plate-fg);
+  --color-muted-foreground: var(--color-surface-plate-muted-fg);
+  --color-subtle-foreground: var(--color-surface-plate-subtle-fg);
+  --color-accent: var(--color-surface-plate-accent);
+  --color-accent-foreground: var(--color-surface-plate-fg);
+  --color-border: var(--color-surface-plate-border);
+  --color-input: var(--color-surface-plate-input);
+  --color-ring: var(--color-surface-plate-ring);
+  --color-ring-crest: var(--color-surface-plate-ring-crest);
+  --color-primary: var(--color-surface-plate-primary);
+  --color-primary-foreground: var(--color-surface-plate-primary-fg);
+  --color-primary-hover: var(--color-surface-plate-primary-hover);
+  --color-primary-ink: var(--color-surface-plate-link);
+  --color-ornament: var(--color-surface-plate-ornament);
+  --color-celestial: var(--color-surface-plate-celestial); /* celestial.css */
+  --color-logo: var(--color-surface-plate-logo);
+}
+[data-surface='card'] {
+  color-scheme: var(--ivn-scheme-card);
+  --color-background: var(--color-surface-card-bg);
+  --color-foreground: var(--color-surface-card-fg);
+  --color-muted-foreground: var(--color-surface-card-muted-fg);
+  --color-subtle-foreground: var(--color-surface-card-subtle-fg);
+  --color-accent: var(--color-surface-card-accent);
+  --color-accent-foreground: var(--color-surface-card-fg);
+  --color-border: var(--color-surface-card-border);
+  --color-input: var(--color-surface-card-input);
+  --color-ring: var(--color-surface-card-ring);
+  --color-ring-crest: var(--color-surface-card-ring-crest);
+  --color-primary: var(--color-surface-card-primary);
+  --color-primary-foreground: var(--color-surface-card-primary-fg);
+  --color-primary-hover: var(--color-surface-card-primary-hover);
+  --color-primary-ink: var(--color-surface-card-link);
+  --color-ornament: var(--color-surface-card-ornament);
+  --color-celestial: var(--color-surface-card-celestial); /* celestial.css */
+  --color-logo: var(--color-surface-card-logo);
+  /* Status on a card uses the card set (deep on Sand, pale on Stone). */
+  --color-status-success-fill: var(--color-status-success-card-fill);
+  --color-status-success-ink: var(--color-status-success-card-ink);
+  --color-status-success-on-fill: var(--color-status-success-card-on-fill);
+  --color-status-warn-fill: var(--color-status-warn-card-fill);
+  --color-status-warn-ink: var(--color-status-warn-card-ink);
+  --color-status-warn-on-fill: var(--color-status-warn-card-on-fill);
+  --color-status-info-fill: var(--color-status-info-card-fill);
+  --color-status-info-ink: var(--color-status-info-card-ink);
+  --color-status-info-on-fill: var(--color-status-info-card-on-fill);
+  --color-status-danger-fill: var(--color-status-danger-card-fill);
+  --color-status-danger-ink: var(--color-status-danger-card-ink);
+  --color-status-danger-on-fill: var(--color-status-danger-card-on-fill);
+}
+
+/* A3. Every surface: paints background and ink, becomes a stacking context,
+   and fills the focus ripple hooks with the roles of its surface (var() resolves on this element). */
+:root,
+[data-theme],
+[data-surface] {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  isolation: isolate;
+  --ivn-focus-ring: var(--color-ring);
+  --ivn-focus-ring-crest: var(--color-ring-crest);
+}
+
+/* A4. Instant theme change: transitions are frozen during one change (the script sets and then removes this attribute). */
+:root[data-theme-switching] *,
+:root[data-theme-switching] *::before,
+:root[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+/* A5. Theme switch (segmented, two aria-pressed buttons). */
+/* Without the boot script (no JavaScript) the switch does not work, so it is not rendered. */
+:root:not([data-theme-js]) .ivn-theme-switch {
+  display: none;
+}
+.ivn-theme-switch {
+  box-sizing: border-box;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  min-block-size: var(--size-control-sm);
+  border: var(--border-width-hairline) solid var(--color-input);
+  border-radius: var(--radius-control);
+  font-family: var(--font-family-text);
+  font-variation-settings: 'ARRR' var(--font-variation-arrr);
+  font-size: var(--type-role-product-label);
+  line-height: var(--type-line-height-label);
+  letter-spacing: var(--type-tracking-label);
+  font-weight: var(--font-weight-medium);
+}
+.ivn-theme-switch[data-size='md'] {
+  min-block-size: var(--size-control-md);
+  font-size: var(--type-role-editorial-label);
+}
+.ivn-theme-switch__option {
+  /* Concentric radius: 15 - 4 - 1 = 10px. The ripple hooks use the same radius. */
+  --ivn-host-radius: calc(var(--radius-control) - var(--space-1) - var(--border-width-hairline));
+  box-sizing: border-box;
+  appearance: none;
+  margin: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--color-muted-foreground);
+  font: inherit;
+  letter-spacing: inherit;
+  font-variation-settings: inherit;
+  border-radius: var(--ivn-host-radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: var(--size-touch-min);
+  padding-block: 0;
+  padding-inline: var(--space-3);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.ivn-theme-switch[data-size='md'] .ivn-theme-switch__option {
+  padding-inline: var(--space-4);
+}
+
+/* Selected dot: a 6px circle (4 + 2) drawn with a border, so it stays visible in forced-colors. */
+.ivn-theme-switch__mark {
+  flex: none;
+  inline-size: 0;
+  block-size: 0;
+  border: calc((var(--space-1) + var(--border-width-strong)) / 2) solid var(--color-primary-ink);
+  border-radius: var(--radius-pill);
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .ivn-theme-switch__option:hover {
+    background-color: var(--color-accent);
+    color: var(--color-foreground);
+  }
+}
+
+/* Selected: taken from data-theme on <html> (not from aria-pressed), so the look is right
+   from the first frame, before the script or React hydration sets aria-pressed. */
+:root:not([data-theme='marble']) .ivn-theme-switch__option[data-theme-value='night'],
+:root[data-theme='marble'] .ivn-theme-switch__option[data-theme-value='marble'] {
+  background-color: var(--color-accent);
+  color: var(--color-foreground);
+  cursor: default;
+}
+:root:not([data-theme='marble']) .ivn-theme-switch__option[data-theme-value='night'] .ivn-theme-switch__mark,
+:root[data-theme='marble'] .ivn-theme-switch__option[data-theme-value='marble'] .ivn-theme-switch__mark {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ivn-theme-switch__option {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ivn-theme-switch {
+    border-color: ButtonText;
+  }
+  :root:not([data-theme='marble']) .ivn-theme-switch__option[data-theme-value='night'],
+  :root[data-theme='marble'] .ivn-theme-switch__option[data-theme-value='marble'] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+  :root:not([data-theme='marble']) .ivn-theme-switch__option[data-theme-value='night'] .ivn-theme-switch__mark,
+  :root[data-theme='marble'] .ivn-theme-switch__option[data-theme-value='marble'] .ivn-theme-switch__mark {
+    border-color: HighlightText;
+  }
+}

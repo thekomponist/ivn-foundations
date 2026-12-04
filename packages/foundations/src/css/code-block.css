@@ -1,0 +1,234 @@
+/*
+  @ivn/foundations/code-block.css: CodeBlock and Kbd.
+  div.ivn-code-block > (div.ivn-code-block-bar > span.ivn-label.ivn-code-block-title, button.ivn-code-block-copy,
+  span.ivn-visually-hidden[role=status]) + pre.ivn-code-block-pre > code[tabindex=0]. The <pre> is the frame (does
+  not scroll, draws the focus ripple through :has(> code:focus-visible)); the <code> is the scroller (solid ring).
+  A plain <pre><code> inside .ivn-prose (Markdown) gets the same look. data-wrap folds lines; data-size="md|sm" on
+  the block or the pre locks the size, else it follows data-type-context. Kbd: kbd.ivn-kbd, nested for combinations.
+  One colour, no syntax highlighting in v0.1. The copy button is hidden without scripting.
+  Load order: fonts.css, tokens.css, theme.css, typography.css, layout.css, logo.css, button.css, surface.css,
+  icon.css, then this file.
+  Every value comes from tokens; the literals are 0, 1, 2 (tab-size), none, auto, hidden, pre, pre-wrap, anywhere,
+  nowrap, transparent, thin, inherit, normal, block, grid, flex, center, space-between, start, and system colours
+  under forced-colors.
+*/
+
+/* A1. Size follows the type context. data-size on the block or pre overrides the context (as in Tabs and Table). */
+:root,
+[data-type-context='editorial'] {
+  --ivn-code-block-font-size: var(--type-role-editorial-code);
+  --ivn-code-block-pad-block: var(--space-4);
+  --ivn-code-block-pad-inline: var(--space-4);
+}
+[data-type-context='product'] {
+  --ivn-code-block-font-size: var(--type-role-product-code);
+  --ivn-code-block-pad-block: var(--space-3);
+  --ivn-code-block-pad-inline: var(--space-3);
+}
+:is(.ivn-code-block, .ivn-code-block-pre)[data-size='md'] {
+  --ivn-code-block-font-size: var(--type-role-editorial-code);
+  --ivn-code-block-pad-block: var(--space-4);
+  --ivn-code-block-pad-inline: var(--space-4);
+}
+:is(.ivn-code-block, .ivn-code-block-pre)[data-size='sm'] {
+  --ivn-code-block-font-size: var(--type-role-product-code);
+  --ivn-code-block-pad-block: var(--space-3);
+  --ivn-code-block-pad-inline: var(--space-3);
+}
+
+/* A2. Wrapper and title bar. The container gives the spacing (gap), children have no margins.
+   The bar exists when there is a title or a copy button. The title uses the Label primitive (.ivn-label data-tone=muted). */
+.ivn-code-block {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+.ivn-code-block-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+.ivn-code-block-title {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+/* The copy button is always at the end, also when there is no title. */
+.ivn-code-block-copy {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+/* A3. Frame = <pre>. It does not scroll, so the ripple (A7) is not clipped. Accent background (the same as inline
+   code), hairline border (decoration; the block edge carries no meaning). No padding: the padding is on the scroller,
+   so scrolled text disappears exactly at the block edge, not 16px before it. */
+/* margin 0 in :where (specificity 0): still beats the browser's default pre margin (author wins over UA),
+   but loses to the Prose flow spacing (.ivn-prose > * + *), so a Markdown pre gets paragraph spacing above it. */
+:where(.ivn-code-block-pre, .ivn-prose pre) {
+  position: relative;
+  margin: 0;
+}
+:is(.ivn-code-block-pre, .ivn-prose pre) {
+  --ivn-host-radius: var(--radius-surface);
+  --ivn-ripple-start: calc(var(--focus-offset) + var(--focus-width));
+  --ivn-ripple-end: calc(var(--ivn-ripple-start) + var(--motion-focus-ripple-spread));
+  --ivn-ripple-r0: calc(var(--ivn-host-radius) + var(--ivn-ripple-start));
+  --ivn-ripple-corner: calc(var(--ivn-host-radius) + var(--ivn-ripple-end));
+  padding: 0;
+  min-inline-size: 0;
+  font-family: var(--font-family-mono);
+  font-variation-settings: normal;
+  font-size: var(--ivn-code-block-font-size);
+  line-height: var(--type-line-height-code);
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  tab-size: 2;
+  color: var(--color-foreground);
+  background-color: var(--color-accent);
+  border: var(--border-width-hairline) solid var(--color-border);
+  border-radius: var(--radius-surface);
+  white-space: pre;
+}
+
+/* A4. Scroller = the <code> that is a direct child of <pre>. Scrolls sideways only when a line is longer than the block.
+   Focusable (tabindex=0 from React; without tabindex Chrome still focuses an overflowing scroller).
+   The inline code style is undone here. Solid ring outside the scroller box (not clipped). */
+:is(.ivn-code-block-pre, .ivn-prose pre) > code {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: var(--ivn-code-block-pad-block);
+  padding-inline: var(--ivn-code-block-pad-inline);
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background-color: transparent;
+  border-radius: var(--radius-surface);
+  white-space: inherit;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-input) transparent;
+  overscroll-behavior-inline: contain;
+}
+:is(.ivn-code-block-pre, .ivn-prose pre) > code:focus-visible {
+  outline: var(--focus-width) var(--focus-style) var(--ivn-focus-ring, var(--color-ring));
+  outline-offset: var(--focus-offset);
+}
+
+/* A5. Line wrapping (data-wrap): for terminal output and long text without meaningful indentation.
+   It does not scroll, so it needs no tab stop (React sets no tabindex). */
+.ivn-code-block-pre[data-wrap],
+.ivn-code-block[data-wrap] .ivn-code-block-pre {
+  white-space: pre-wrap;
+}
+:is(.ivn-code-block-pre[data-wrap], .ivn-code-block[data-wrap] .ivn-code-block-pre) > code {
+  overflow-x: visible;
+  overflow-wrap: anywhere;
+}
+
+/* A6. Copy button (ghost sm button, neutral tone). Three states (idle, done, error), each an icon + text,
+   stacked in one grid cell; the inactive ones are visibility: hidden. The button width = the longest state, so the
+   button does not shift when the label changes; content is aligned to the end (the button is always at the end of the bar).
+   visibility: hidden also removes that text from the accessible name. */
+.ivn-code-block-copy .ivn-button-label {
+  display: grid;
+}
+.ivn-code-block-copy .ivn-button-label > [data-copy-show] {
+  grid-area: 1 / 1;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  visibility: hidden;
+}
+.ivn-code-block-copy:not([data-copy-state='done'], [data-copy-state='error']) [data-copy-show='idle'],
+.ivn-code-block-copy[data-copy-state='done'] [data-copy-show='done'],
+.ivn-code-block-copy[data-copy-state='error'] [data-copy-show='error'] {
+  visibility: visible;
+}
+/* Without JavaScript the button does not work: do not show it. */
+@media (scripting: none) {
+  .ivn-code-block-copy {
+    display: none;
+  }
+}
+
+/* A7. Focus ripple of the scroller on the <pre> frame (the same pattern as Table). Absolute positions count from
+   the padding box of the pre, which equals the scroller box, so --ivn-host-border is not used even though the pre
+   has a border. The ivn-focus-ripple keyframes come from tokens.css. */
+@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
+  :is(.ivn-code-block-pre, .ivn-prose pre):has(> code:focus-visible)::before,
+  :is(.ivn-code-block-pre, .ivn-prose pre):has(> code:focus-visible)::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: calc(-1 * var(--ivn-ripple-end));
+    background: var(--ivn-focus-ring-crest, var(--color-ring-crest));
+    opacity: var(--motion-focus-ripple-opacity-end);
+    animation: ivn-focus-ripple var(--motion-focus-ripple-duration) var(--motion-easing-linear)
+      var(--motion-focus-ripple-iterations);
+  }
+  :is(.ivn-code-block-pre, .ivn-prose pre):has(> code:focus-visible)::after {
+    animation-delay: calc(-1 * var(--motion-focus-ripple-duration) / var(--motion-focus-ripple-layers));
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  :is(.ivn-code-block-pre, .ivn-prose pre):has(> code:focus-visible)::before,
+  :is(.ivn-code-block-pre, .ivn-prose pre):has(> code:focus-visible)::after {
+    content: none;
+  }
+}
+
+/* A8. Kbd: a keyboard key inside a sentence. AR One Sans 500 text (not mono: a key name is not code),
+   the same size as inline code, a color.input hairline (3:1), no background and no shadow.
+   Combination = nested kbd (HTML): the outer kbd has no line, every inner kbd has one. */
+.ivn-kbd,
+.ivn-prose kbd {
+  font-family: var(--font-family-text);
+  font-variation-settings: 'ARRR' var(--font-variation-arrr);
+  font-size: var(--type-code-inline-size);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+  color: var(--color-foreground);
+  padding-inline: var(--space-1);
+  border: var(--border-width-hairline) solid var(--color-input);
+  border-radius: var(--radius-surface);
+  white-space: nowrap;
+}
+:is(.ivn-kbd, .ivn-prose kbd):has(> kbd) {
+  font-size: inherit;
+  font-weight: inherit;
+  padding-inline: 0;
+  border: 0;
+}
+:is(.ivn-kbd, .ivn-prose kbd) > kbd {
+  font-size: var(--type-code-inline-size);
+}
+/* Kbd inside a code block: no line (it already sits on the code surface). */
+:is(.ivn-code-block-pre, .ivn-prose pre) :is(.ivn-kbd, kbd) {
+  font: inherit;
+  padding-inline: 0;
+  border: 0;
+}
+
+/* A9. Prose: a plain <pre> follows the Prose flow spacing (.ivn-prose > * + *), no new rule needed.
+   Inline code applies only to code that is not a child of pre, so it does not clash with A4. */
+
+/* A10. Forced colors: the accent background disappears, the pre and kbd hairlines become system colors (forced by
+   the browser). The scroller ring is Highlight (as in Form field and Table). */
+@media (forced-colors: active) {
+  :is(.ivn-code-block-pre, .ivn-prose pre) {
+    border-color: CanvasText;
+  }
+  :is(.ivn-code-block-pre, .ivn-prose pre) > code:focus-visible {
+    outline-color: Highlight;
+  }
+  :is(.ivn-kbd, .ivn-prose kbd) {
+    border-color: CanvasText;
+  }
+  :is(.ivn-kbd, .ivn-prose kbd):has(> kbd) {
+    border: 0;
+  }
+}

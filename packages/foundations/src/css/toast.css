@@ -1,0 +1,137 @@
+/*
+  @ivn/foundations/toast.css: Toast.
+  One <section class="ivn-toaster" aria-label data-type-context="product"> as the last child of <body>, in the
+  DOM from the first render, holding <ol class="ivn-toast-list" aria-live="polite">. Each message is
+  <li class="ivn-toast" data-surface="plate" [data-tone="success|danger"]> > span.ivn-toast-icon (aria-hidden),
+  div.ivn-toast-body (p.ivn-toast-title, p.ivn-toast-description, div.ivn-toast-actions), and the ghost
+  IconButton .ivn-toast-close. Not a popover: position fixed with z.toast; messages wait while a modal dialog is
+  open (the React ToastProvider does this; plain HTML needs its own script).
+  Load order: fonts.css, tokens.css, theme.css, typography.css, layout.css, logo.css, button.css, surface.css,
+  icon.css, then this file.
+  No hex: colours from the flat roles that data-surface="plate" re-points (theme.css) and the status tokens, except
+  system colours under forced-colors. Literals outside tokens: 100%, 0px and the @media width 640px.
+*/
+
+/* A1. Toaster: a fixed region in the bottom end corner (bottom right in left-to-right languages), above the page
+   content and the sticky header (z.toast 1200 > z.header 200), below the top layer (modal dialog, popover menu).
+   Width = min(screen - 2 gutters, size.dialog.sm 400px). The empty region does not catch clicks. */
+.ivn-toaster {
+  position: fixed;
+  z-index: var(--z-toast);
+  inset-block-end: max(var(--ivn-space-gutter), env(safe-area-inset-bottom, 0px));
+  inset-inline-end: max(var(--ivn-space-gutter), env(safe-area-inset-right, 0px));
+  inline-size: min(100% - 2 * var(--ivn-space-gutter), var(--size-dialog-sm));
+  pointer-events: none;
+}
+/* Phones <= 640px: the screen width minus a gutter on both sides. */
+@media (max-width: 640px) {
+  .ivn-toaster {
+    inset-inline-start: max(var(--ivn-space-gutter), env(safe-area-inset-left, 0px));
+    inline-size: auto;
+  }
+}
+
+/* A2. List: DOM order = time order (oldest on top, newest closest to the bottom edge).
+   The container gives the space between messages (space.3 12px). */
+.ivn-toast-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A3. Message. A plate surface (background, ink, isolation from theme.css), no shadow: one 1px line
+   that carries the tone (neutral ornament, success and danger the status fill color). Three columns: icon, content, close. */
+.ivn-toast {
+  --ivn-toast-line: var(--color-ornament);
+  --ivn-toast-icon: var(--color-foreground);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-width-hairline) solid var(--ivn-toast-line);
+  border-radius: var(--radius-surface);
+  pointer-events: auto;
+}
+.ivn-toast[data-tone='success'] {
+  --ivn-toast-line: var(--color-status-success-fill);
+  --ivn-toast-icon: var(--color-status-success-ink);
+}
+.ivn-toast[data-tone='danger'] {
+  --ivn-toast-line: var(--color-status-danger-fill);
+  --ivn-toast-icon: var(--color-status-danger-ink);
+}
+
+/* A4. Tone icon (size.icon.md 20px), centered on the close button. */
+.ivn-toast-icon {
+  display: flex;
+  margin-block-start: calc((var(--ivn-control-height) - var(--size-icon-md)) / 2);
+  color: var(--ivn-toast-icon);
+}
+.ivn-toast-icon > .ivn-icon {
+  inline-size: var(--size-icon-md);
+  block-size: var(--size-icon-md);
+}
+
+/* A5. Content: title (required), description, actions. The container gives the spacing (space.2). The first line of
+   the title is centered on the close button, the same as the dialog title. */
+.ivn-toast-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  padding-block-start: max(0px, (var(--ivn-control-height) - 1lh) / 2);
+  font-size: var(--ivn-type-body);
+  line-height: var(--ivn-type-body-line-height);
+}
+.ivn-toast-title,
+.ivn-toast-description {
+  margin: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.ivn-toast-title {
+  font-weight: var(--font-weight-semibold);
+}
+.ivn-toast-description {
+  color: var(--color-muted-foreground);
+}
+.ivn-toast-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ivn-space-inline);
+}
+.ivn-toast-close {
+  flex: none;
+}
+
+/* A6. Enter: opacity 0 -> 1 and rises 8px (motion.reveal.distance), motion.duration.base 200ms easing.out,
+   through @starting-style when the <li> is inserted. Exit and stack shifts are instant. Only when motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .ivn-toast {
+    transition:
+      opacity var(--motion-duration-base) var(--motion-easing-out),
+      translate var(--motion-duration-base) var(--motion-easing-out);
+  }
+  @starting-style {
+    .ivn-toast {
+      opacity: 0;
+      translate: 0 var(--motion-reveal-distance);
+    }
+  }
+}
+
+/* A7. Forced colors: line and icon are CanvasText (edge and icon stay visible; the tone is carried by the words of the title). */
+@media (forced-colors: active) {
+  .ivn-toast {
+    border-color: CanvasText;
+  }
+  .ivn-toast-icon {
+    color: CanvasText;
+  }
+}

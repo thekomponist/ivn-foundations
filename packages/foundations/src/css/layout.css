@@ -1,0 +1,276 @@
+/*
+  @ivn/foundations/layout.css: layout primitives.
+  A0: body margin reset (:where(body)).
+  .ivn-container, .ivn-section, .ivn-stack, plus the responsive rhythm hooks --ivn-space-* on :root.
+  A5: .ivn-split.
+  Load order: theme boot script, fonts.css, tokens.css, theme.css, typography.css, then this file.
+  The @media numbers (641px = breakpoint.sm, 960px = breakpoint.md) are literal because var() does not
+  work in media queries.
+*/
+
+/* A0. Page body. Browsers give body an 8px margin, so full-width Sections, headers, and bands would not
+   touch the edge. :where() has specificity 0: the user's own rules always win. */
+:where(body) {
+  margin: 0;
+}
+
+/* A1. Responsive rhythm. Tokens have sm/md/lg values; these hooks pick the value for the current screen.
+   Phone <= 640px: sm. Tablet 641-959px: md for gutter, section, hero; sm for block, stack, inline.
+   Desktop >= 960px: lg for all. User CSS may read the hooks (for example its own padding = var(--ivn-space-gutter)). */
+:root {
+  --ivn-space-gutter: var(--space-gutter-sm);
+  --ivn-space-section: var(--space-section-sm);
+  --ivn-space-hero-top: var(--space-hero-top-sm);
+  --ivn-space-hero-bottom: var(--space-hero-bottom-sm);
+  --ivn-space-block: var(--space-block-sm);
+  --ivn-space-stack: var(--space-stack-sm);
+  --ivn-space-inline: var(--space-inline-sm);
+  /* Free room around an element with the ripple: the ripple ends 23px from its edge (5px ring + 18px spread).
+     Rounded up to the 4px scale = space.6 (24px). */
+  --ivn-ripple-clearance: var(--space-6);
+}
+@media (min-width: 641px) {
+  :root {
+    --ivn-space-gutter: var(--space-gutter-md);
+    --ivn-space-section: var(--space-section-md);
+    --ivn-space-hero-top: var(--space-hero-top-md);
+    --ivn-space-hero-bottom: var(--space-hero-bottom-md);
+  }
+}
+@media (min-width: 960px) {
+  :root {
+    --ivn-space-gutter: var(--space-gutter-lg);
+    --ivn-space-section: var(--space-section-lg);
+    --ivn-space-hero-top: var(--space-hero-top-lg);
+    --ivn-space-hero-bottom: var(--space-hero-bottom-lg);
+    --ivn-space-block: var(--space-block-lg);
+    --ivn-space-stack: var(--space-stack-lg);
+    --ivn-space-inline: var(--space-inline-lg);
+  }
+}
+
+/* A2. Container: content at most size.container (1280px) wide, centered, with a gutter on both sides.
+   content-box: 1280px is the CONTENT width; the outer width = 1280 + 2 x gutter (1392px on desktop).
+   The gutter is never smaller than the safe area of the screen (a phone notch in landscape).
+   No overflow, container-type, or isolation: each would clip the ripple or trap z-index. */
+.ivn-container {
+  box-sizing: content-box;
+  max-inline-size: var(--size-container);
+  margin-inline: auto;
+  padding-inline-start: max(var(--ivn-space-gutter), env(safe-area-inset-left, 0px));
+  padding-inline-end: max(var(--ivn-space-gutter), env(safe-area-inset-right, 0px));
+}
+.ivn-container[data-size='full'] {
+  max-inline-size: none;
+}
+
+/* A3. Section: the vertical spacing of one part of a page. Full width (its background spans the screen); its
+   content is limited by a Container inside it. Background, ink, and isolation come from theme.css when there is
+   a data-theme or data-surface; Section itself paints nothing. */
+.ivn-section {
+  margin-block: 0;
+  padding-block: var(--ivn-space-section);
+}
+.ivn-section[data-spacing='hero'] {
+  padding-block: var(--ivn-space-hero-top) var(--ivn-space-hero-bottom);
+}
+.ivn-section[data-spacing='compact'] {
+  padding-block: var(--ivn-space-block);
+}
+.ivn-section[data-spacing='none'] {
+  padding-block: 0;
+}
+/* Two sections in a row on the same background: the space between them = the bottom padding of the first, not
+   doubled. Only when both have no data-theme/data-surface (same background), the first has padding, and
+   the second is default or compact. */
+.ivn-section:not([data-theme], [data-surface], [data-spacing='none'])
+  + .ivn-section:not([data-theme], [data-surface], [data-spacing='hero'], [data-spacing='none']) {
+  padding-block-start: 0;
+}
+
+/* A4. Stack: one direction, spacing from gap, children without margins (the container gives the spacing).
+   Column = a one-column grid minmax(0, 1fr), so long words do not widen the column. */
+.ivn-stack {
+  --ivn-stack-gap: var(--ivn-space-stack);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+  align-content: start;
+  gap: var(--ivn-stack-gap);
+  margin: 0;
+  min-inline-size: 0;
+}
+.ivn-stack > * {
+  margin: 0;
+}
+/* Stack as a list: no markers and no indent. React adds role="list" (VoiceOver in Safari drops list
+   semantics when list-style is none). */
+.ivn-stack:is(ul, ol) {
+  list-style: none;
+  padding: 0;
+}
+/* Column without align: links and buttons directly in a Stack stay as wide as their content (as in normal
+   flow), not stretched. Any align written explicitly overrides this. */
+.ivn-stack:not([data-direction='row']):not([data-align]) > :where(a, button) {
+  justify-self: start;
+}
+
+/* Row: flex, wraps by default (a phone layout does not break), centered vertically. */
+.ivn-stack[data-direction='row'] {
+  --ivn-stack-gap: var(--ivn-space-inline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+}
+.ivn-stack[data-direction='row'] > * {
+  min-inline-size: 0;
+}
+.ivn-stack[data-direction='row'][data-wrap='nowrap'] {
+  flex-wrap: nowrap;
+}
+
+/* Gap: three named (responsive) rhythms, or fixed scale steps for tight spacing inside one item. */
+.ivn-stack[data-gap='none'] {
+  --ivn-stack-gap: var(--space-0);
+}
+.ivn-stack[data-gap='1'] {
+  --ivn-stack-gap: var(--space-1);
+}
+.ivn-stack[data-gap='2'] {
+  --ivn-stack-gap: var(--space-2);
+}
+.ivn-stack[data-gap='3'] {
+  --ivn-stack-gap: var(--space-3);
+}
+.ivn-stack[data-gap='4'] {
+  --ivn-stack-gap: var(--space-4);
+}
+.ivn-stack[data-gap='6'] {
+  --ivn-stack-gap: var(--space-6);
+}
+.ivn-stack[data-gap='8'] {
+  --ivn-stack-gap: var(--space-8);
+}
+.ivn-stack[data-gap='inline'] {
+  --ivn-stack-gap: var(--ivn-space-inline);
+}
+.ivn-stack[data-gap='stack'] {
+  --ivn-stack-gap: var(--ivn-space-stack);
+}
+.ivn-stack[data-gap='block'] {
+  --ivn-stack-gap: var(--ivn-space-block);
+}
+
+/* align = cross axis. Column: child width (justify-items). Row: vertical position (align-items).
+   Both properties are written; the browser ignores the one that does not apply to the direction. baseline is for rows only. */
+.ivn-stack[data-align='start'] {
+  justify-items: start;
+  align-items: start;
+}
+.ivn-stack[data-align='center'] {
+  justify-items: center;
+  align-items: center;
+}
+.ivn-stack[data-align='end'] {
+  justify-items: end;
+  align-items: end;
+}
+.ivn-stack[data-align='stretch'] {
+  justify-items: stretch;
+  align-items: stretch;
+}
+.ivn-stack[data-direction='row'][data-align='baseline'] {
+  align-items: baseline;
+}
+
+/* justify = main axis. Row: horizontal distribution. Column: vertical distribution, only visible when the Stack is
+   taller than its content (for example when its parent gives it a height). */
+.ivn-stack[data-direction='row'][data-justify='center'] {
+  justify-content: center;
+}
+.ivn-stack[data-direction='row'][data-justify='end'] {
+  justify-content: flex-end;
+}
+.ivn-stack[data-direction='row'][data-justify='between'] {
+  justify-content: space-between;
+}
+.ivn-stack:not([data-direction='row'])[data-justify='center'] {
+  align-content: center;
+}
+.ivn-stack:not([data-direction='row'])[data-justify='end'] {
+  align-content: end;
+}
+.ivn-stack:not([data-direction='row'])[data-justify='between'] {
+  align-content: space-between;
+}
+
+/* Ripple room: in a column, a child with the ripple (.ivn-focus-ripple directly, or the only element
+   inside the child, for example <p><a ... standalone></p>) gets at least --ivn-ripple-clearance to
+   its neighbors. Extra margin = clearance - gap, never negative. With a gap of 24px or more, the extra is 0.
+   The Stack still gives the spacing; children do not write margins of their own. */
+.ivn-stack:not([data-direction='row'])
+  > :is(.ivn-focus-ripple, :has(> .ivn-focus-ripple:only-child)):not(:first-child) {
+  margin-block-start: max(0px, calc(var(--ivn-ripple-clearance) - var(--ivn-stack-gap)));
+}
+.ivn-stack:not([data-direction='row']) > :is(.ivn-focus-ripple, :has(> .ivn-focus-ripple:only-child)):not(:last-child) {
+  margin-block-end: max(0px, calc(var(--ivn-ripple-clearance) - var(--ivn-stack-gap)));
+}
+
+/* A5.1 Split: two children, one column below 960px, side by side from 960px.
+   Visual order = DOM order at every width (no order, no row-reverse, no grid-column).
+   The container gives the spacing: row gap = block rhythm (when stacked), column gap = page gutter
+   (the same as the PageFrame column gap). Both are >= 24px, so the focus ripple (23px) at the edge of one
+   column does not cross the other column. No overflow, contain, container-type, isolation,
+   or z-index (the ripple and overlays are not clipped or trapped). */
+.ivn-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ivn-space-block) var(--ivn-space-gutter);
+  align-items: start;
+  margin: 0;
+  min-inline-size: 0;
+  /* Distance of a sticky column from the top of the screen. Overridden below when there is a PageFrame header. */
+  --ivn-split-sticky-top: var(--ivn-space-block);
+}
+/* Children without margins (specificity of one class, as in Stack: beats the default margins of p, h2, ul). */
+.ivn-split > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+/* A5.2 Vertical alignment of the columns (applies side by side; when stacked there is no visible difference). */
+.ivn-split[data-align='center'] {
+  align-items: center;
+}
+.ivn-split[data-align='stretch'] {
+  align-items: stretch;
+}
+
+/* A5.3 Sticky column below the PageFrame header, if there is one. Without :has(), the column stops
+   --ivn-space-block (64px on desktop) from the top of the screen, the height of the 64px header: it sticks and is not covered. */
+:root:has(.ivn-page-header) .ivn-split {
+  --ivn-split-sticky-top: calc(var(--ivn-page-header-height) + var(--ivn-space-block));
+}
+
+/* A5.4 Side by side from breakpoint.md. Ratios in twelfths: 4/8 (default), 6/6, 8/4.
+   Widths follow DOM order: the first child is on the left (LTR). */
+@media (min-width: 960px) {
+  .ivn-split {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+  .ivn-split[data-ratio='6-6'] {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  }
+  .ivn-split[data-ratio='8-4'] {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  }
+  /* Sticky only when side by side. align-self: start is required: a column stretched to the row height
+     has no room to move. */
+  .ivn-split[data-sticky='start'] > :first-child,
+  .ivn-split[data-sticky='end'] > :last-child {
+    position: sticky;
+    inset-block-start: var(--ivn-split-sticky-top);
+    align-self: start;
+  }
+}

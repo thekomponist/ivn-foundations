@@ -1,0 +1,402 @@
+<!doctype html>
+<!--
+  IVN Foundations recipe R-03: Case study (problem, simulation, results, method) with a slot for the product canvas.
+  Plain HTML that uses only the package CSS. Copy this file next to the package files, keeping the folder layout
+  (see "Use it in plain HTML"): dist/css as css, dist/fonts as fonts, dist/theme.global.js as theme.global.js.
+  Replace every sample text. Do not add colours, fonts or sizes of your own: change the content, not the look.
+
+  Layout: PageFrame page layout. Hero (stars plus the moving hero lines, content entering on load, the only filled button of the
+  page), problem (Reveal on scroll), the simulation band (plate surface, product type context), results and method
+  in tabs, and a closing band (Celestial stars, star divider).
+
+  Motion (calm): motion.css, one deferred script at the end of <body> (../motion.global.js; it loads ../vendor/gsap/ itself only when motion may run)
+  and data-motion-* attributes: dust on the page background (it replaces the CSS stars of the closing band while it
+  runs), the hero content entering on load with an ornament rule drawn and the hero lines running, the simulation card
+  shifting slightly with the scroll (a layer), the result rows entering and a new tab panel entering. Without the
+  scripts, or with reduced motion, nothing moves and every content is visible.
+
+  The slot: the package brings no 3D or drawing library. Your product draws in the canvas inside [data-recipe-slot]
+  (three.js or 2D). The sample script draws a still shape in token colours and moves one dot while running.
+  Motion contract for the product (WCAG 2.2.2):
+  - the Pause button is always there, and every canvas action is also a control under the canvas (keyboard);
+  - with prefers-reduced-motion: reduce the simulation starts paused and only runs after "Resume";
+  - one animation loop, stopped while paused;
+  - the role="status" line changes on pause, resume and scenario change, never per frame;
+  - a canvas with touch-action: none leaves room outside it to scroll the page (the slot is at most 70% of a phone
+    screen: 4:3 at 640px and below).
+-->
+<html lang="en" data-theme="night" data-motion-level="calm" data-ivn-recipe="case-study">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample case study title</title>
+    <!-- Theme first and blocking: restores Night or Marble before the first frame and wires the theme switch. -->
+    <script src="../theme.global.js"></script>
+    <link rel="stylesheet" href="../css/fonts.css" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/typography.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/logo.css" />
+    <link rel="stylesheet" href="../css/button.css" />
+    <link rel="stylesheet" href="../css/surface.css" />
+    <link rel="stylesheet" href="../css/icon.css" />
+    <link rel="stylesheet" href="../css/form-field.css" />
+    <link rel="stylesheet" href="../css/page-frame.css" />
+    <link rel="stylesheet" href="../css/disclosure.css" />
+    <link rel="stylesheet" href="../css/tabs.css" />
+    <link rel="stylesheet" href="../css/table.css" />
+    <link rel="stylesheet" href="../css/code-block.css" />
+    <link rel="stylesheet" href="../css/celestial.css" />
+    <link rel="stylesheet" href="../css/divider.css" />
+    <link rel="stylesheet" href="../css/reveal.css" />
+    <link rel="stylesheet" href="../css/motion.css" />
+    <!-- The one local rule of the recipes: layout of the slot only, no colours. -->
+    <style>
+      [data-recipe-slot] {
+        aspect-ratio: 4 / 3;
+      }
+      @media (min-width: 641px) {
+        [data-recipe-slot] {
+          aspect-ratio: 16 / 9;
+        }
+        /* The slot (a grandchild, inside the card) at most 60% of the screen height, so the controls and the status
+           stay on screen (16:9 kept). */
+        figure:has([data-recipe-slot]) {
+          max-inline-size: calc(60svh * 16 / 9);
+        }
+      }
+      [data-recipe-slot] > canvas {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+      }
+    </style>
+  </head>
+  <body data-motion-dust>
+    <a class="ivn-skip-link ivn-focus-ripple" href="#main">Skip to content</a>
+    <header class="ivn-page-header">
+      <div class="ivn-container ivn-page-header__inner">
+        <div class="ivn-page-header__brand">
+          <a class="ivn-logo-link ivn-focus-ripple" aria-label="Home" href="./"
+            ><svg class="ivn-logo" viewBox="0 0 32 32" height="32" aria-hidden="true">
+              <!-- Sample mark. Replace the circle and the viewBox with your own logo. -->
+              <circle cx="16" cy="16" r="12"></circle></svg
+          ></a>
+        </div>
+        <div class="ivn-page-header__actions">
+          <div class="ivn-theme-switch" role="group" aria-label="Theme" data-size="sm">
+            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="night" aria-pressed="true">
+              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Night
+            </button>
+            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="marble" aria-pressed="false">
+              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Marble
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="ivn-section" data-spacing="hero" data-celestial="stars" aria-labelledby="page-title">
+        <svg class="ivn-motion-lines ivn-motion-hero-lines" viewBox="0 0 400 800" preserveAspectRatio="xMidYMin slice"
+             aria-hidden="true" focusable="false" data-motion-depth="0.15">
+          <g class="ivn-motion-hero-lines__art">
+            <path class="ivn-motion-line-base" data-motion-draw d="M 160 0 L 160 800"></path>
+            <path class="ivn-motion-line-base" data-motion-draw d="M -160 520 A 320 320 0 0 1 480 520"></path>
+            <path class="ivn-motion-line-glint" data-motion-flow="meridian" d="M 160 0 L 160 800"></path>
+            <path class="ivn-motion-line-glint" data-motion-flow="orbit" d="M -160 520 A 320 320 0 0 1 480 520"></path>
+            <circle class="ivn-motion-focus-dot" cx="160" cy="200" r="3" data-motion-draw></circle>
+          </g>
+        </svg>
+        <div class="ivn-container">
+          <div class="ivn-stack" data-gap="stack" data-motion-enter="load">
+            <p class="ivn-label">Sample case study</p>
+            <span class="ivn-motion-rule" data-tone="ornament" data-motion-draw aria-hidden="true"></span>
+            <h1 class="ivn-heading" data-size="display" id="page-title">Sample case study title</h1>
+            <p class="ivn-text" data-size="lede">A sample sentence that sums up the case, the simulation, and the results.</p>
+            <div class="ivn-stack" data-direction="row" data-gap="4" data-align="center">
+              <!-- The only filled button of the page. -->
+              <a href="#simulation" class="ivn-button ivn-focus-ripple" data-variant="solid"
+                ><span class="ivn-button-label">See the simulation</span></a
+              >
+              <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="#method">Read the method</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ivn-section" aria-labelledby="problem">
+        <div class="ivn-container">
+          <div class="ivn-prose" data-reveal="scroll">
+            <h2 id="problem">Sample problem</h2>
+            <p>
+              A sample paragraph that explains the problem. This text only fills space so the page layout shows.
+            </p>
+            <p>A second sample paragraph about the limits of the case.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- No Celestial and no Reveal here: the band has controls. -->
+      <section class="ivn-section" id="simulation" data-surface="plate" data-type-context="product" aria-labelledby="simulation-title">
+        <div class="ivn-container">
+          <div class="ivn-stack" data-gap="stack">
+            <h2 class="ivn-heading" data-size="2" id="simulation-title">Sample simulation</h2>
+            <p class="ivn-text" data-tone="muted">A sample sentence about what this simulation shows.</p>
+            <figure class="ivn-stack" data-gap="2">
+              <div class="ivn-surface" data-surface="card" data-padding="none" data-motion-depth="0.04">
+                <div data-recipe-slot>
+                  <canvas role="img" aria-label="Sample simulation" aria-describedby="sim-desc"
+                    >Sample simulation: one dot circles around a center.</canvas
+                  >
+                </div>
+              </div>
+              <figcaption class="ivn-text" data-size="caption" data-tone="muted" id="sim-desc">
+                Sample description: one colored dot moves along a path around a center point.
+              </figcaption>
+            </figure>
+            <div class="ivn-stack" data-direction="row" data-gap="3" data-align="end">
+              <button type="button" class="ivn-button ivn-focus-ripple" id="sim-toggle">
+                <span class="ivn-button-label">Pause</span>
+              </button>
+              <button type="button" class="ivn-button ivn-focus-ripple" data-variant="ghost" id="sim-reset">
+                <span class="ivn-button-label">Reset</span>
+              </button>
+              <div class="ivn-field" data-size="sm">
+                <label class="ivn-field-label" for="sim-scenario">Scenario</label>
+                <div class="ivn-field-control ivn-focus-ripple-within">
+                  <select id="sim-scenario" class="ivn-field-input">
+                    <option value="a">Sample scenario A</option>
+                    <option value="b">Sample scenario B</option>
+                  </select>
+                  <svg class="ivn-icon ivn-field-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+                </div>
+              </div>
+            </div>
+            <p class="ivn-text" data-size="caption" role="status" id="sim-status">Sample simulation: sample scenario A.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ivn-section" id="method" aria-labelledby="method-title">
+        <div class="ivn-container">
+          <div class="ivn-stack" data-gap="stack">
+            <h2 class="ivn-heading" data-size="2" id="method-title">Sample results and method</h2>
+            <!-- Tabs need a script to switch (the end of this file): arrows, Home and End, automatic activation. -->
+            <div class="ivn-tabs" data-size="md" data-motion-tabs>
+              <div class="ivn-tabs-scroll">
+                <div class="ivn-tabs-list" role="tablist" aria-labelledby="method-title">
+                  <button class="ivn-tab" type="button" role="tab" id="tab-results" aria-selected="true" aria-controls="panel-results" tabindex="0">
+                    <span class="ivn-tab-label">Results</span>
+                  </button>
+                  <button class="ivn-tab" type="button" role="tab" id="tab-method" aria-selected="false" aria-controls="panel-method" tabindex="-1">
+                    <span class="ivn-tab-label">Method</span>
+                  </button>
+                </div>
+              </div>
+              <div class="ivn-tabs-panel ivn-focus-ripple" role="tabpanel" id="panel-results" aria-labelledby="tab-results" tabindex="0">
+                <div class="ivn-table-wrap">
+                  <div class="ivn-table-scroll" role="region" tabindex="0" aria-labelledby="results-caption">
+                    <table class="ivn-table">
+                      <caption id="results-caption">Sample results</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Measure</th>
+                          <th scope="col" data-align="end">Before</th>
+                          <th scope="col" data-align="end">After</th>
+                        </tr>
+                      </thead>
+                      <tbody data-motion-enter="rows">
+                        <tr>
+                          <th scope="row">Sample measure A</th>
+                          <td data-numeric="tabular" data-align="end">[needs confirmation]</td>
+                          <td data-numeric="tabular" data-align="end">[needs confirmation]</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Sample measure B</th>
+                          <td data-numeric="tabular" data-align="end">[needs confirmation]</td>
+                          <td data-numeric="tabular" data-align="end">[needs confirmation]</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Sample measure C</th>
+                          <td data-numeric="tabular" data-align="end">[needs confirmation]</td>
+                          <td data-numeric="tabular" data-align="end">[needs confirmation]</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="ivn-tabs-panel ivn-focus-ripple" role="tabpanel" id="panel-method" aria-labelledby="tab-method" tabindex="0" hidden>
+                <div class="ivn-prose">
+                  <p>A sample paragraph about the method. Replace it with how the work is really done.</p>
+                  <details class="ivn-disclosure">
+                    <summary class="ivn-disclosure-summary ivn-focus-ripple">
+                      <span class="ivn-disclosure-label">Sample technical detail</span
+                      ><svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+                    </summary>
+                    <div class="ivn-disclosure-content">
+                      <p class="ivn-text">Sample technical detail text.</p>
+                    </div>
+                  </details>
+                  <div class="ivn-code-block">
+                    <div class="ivn-code-block-bar">
+                      <span class="ivn-label ivn-code-block-title" data-tone="muted">Slot example</span>
+                    </div>
+                    <pre class="ivn-code-block-pre"><code tabindex="0">const canvas = document.querySelector('[data-recipe-slot] canvas');
+// Example: the product draws in this canvas with its own library.</code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ivn-section" data-celestial="stars" aria-labelledby="closing">
+        <div class="ivn-container">
+          <div class="ivn-stack" data-gap="stack">
+            <div class="ivn-divider" data-variant="star" role="separator"><span class="ivn-divider-star"></span></div>
+            <h2 class="ivn-heading" data-size="2" id="closing">Sample closing</h2>
+            <p class="ivn-text">Sample closing paragraph.</p>
+            <p><a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="#simulation">Back to the simulation</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ivn-page-footer">
+      <div class="ivn-container">
+        <p class="ivn-text" data-size="caption" data-tone="muted">Sample footer. Real footer content [needs confirmation].</p>
+      </div>
+    </footer>
+
+    <script>
+      // Tabs: ARIA tabs with automatic activation (arrows, Home, End). The package CSS gives the look only.
+      document.querySelectorAll('.ivn-tabs [role="tablist"]').forEach(function (list) {
+        var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+        function select(tab, focus) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+          });
+          if (focus) tab.focus();
+        }
+        list.addEventListener('click', function (event) {
+          var tab = event.target.closest('[role="tab"]');
+          if (tab && !tab.disabled) select(tab, false);
+        });
+        list.addEventListener('keydown', function (event) {
+          var enabled = tabs.filter(function (t) {
+            return !t.disabled;
+          });
+          var i = enabled.indexOf(document.activeElement);
+          if (i < 0) return;
+          var next = null;
+          if (event.key === 'ArrowRight') next = enabled[(i + 1) % enabled.length];
+          else if (event.key === 'ArrowLeft') next = enabled[(i - 1 + enabled.length) % enabled.length];
+          else if (event.key === 'Home') next = enabled[0];
+          else if (event.key === 'End') next = enabled[enabled.length - 1];
+          if (!next) return;
+          event.preventDefault();
+          select(next, true);
+        });
+      });
+
+      // Sample simulation: replace with the product canvas. Keep the motion contract written at the top of the file.
+      (function () {
+        var canvas = document.querySelector('[data-recipe-slot] canvas');
+        var toggle = document.getElementById('sim-toggle');
+        var reset = document.getElementById('sim-reset');
+        var select = document.getElementById('sim-scenario');
+        var status = document.getElementById('sim-status');
+        var labels = { a: 'sample scenario A', b: 'sample scenario B' };
+        var angle = 0;
+        var running = false;
+        var frame = 0;
+        var last = 0;
+
+        // A token colour resolved through the cascade of the canvas (its surface ink set).
+        function tokenColor(name) {
+          canvas.style.color = 'var(' + name + ')';
+          var value = getComputedStyle(canvas).color;
+          canvas.style.color = '';
+          return value;
+        }
+        function draw() {
+          var ctx = canvas.getContext('2d');
+          var dpr = window.devicePixelRatio || 1;
+          var w = Math.round(canvas.clientWidth * dpr);
+          var h = Math.round(canvas.clientHeight * dpr);
+          if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w;
+            canvas.height = h;
+          }
+          var scenario = select.value;
+          var cx = w / 2;
+          var cy = h / 2;
+          var r = Math.min(w, h) * 0.34;
+          var rx = scenario === 'a' ? r : r * 1.4;
+          ctx.clearRect(0, 0, w, h);
+          ctx.lineWidth = 2 * dpr;
+          ctx.strokeStyle = tokenColor('--color-muted-foreground');
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rx, r, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = tokenColor('--color-foreground');
+          ctx.beginPath();
+          ctx.arc(cx, cy, 6 * dpr, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = tokenColor('--color-ornament');
+          var dots = scenario === 'a' ? [angle] : [angle, angle + Math.PI];
+          dots.forEach(function (a) {
+            ctx.beginPath();
+            ctx.arc(cx + Math.cos(a) * rx, cy + Math.sin(a) * r, 8 * dpr, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+        function tick(now) {
+          var speed = select.value === 'a' ? (Math.PI * 2) / 6000 : (Math.PI * 2) / 10000;
+          angle = (angle + (now - last) * speed) % (Math.PI * 2);
+          last = now;
+          draw();
+          frame = requestAnimationFrame(tick);
+        }
+        function setRunning(on, announce) {
+          running = on;
+          toggle.querySelector('.ivn-button-label').textContent = on ? 'Pause' : 'Resume';
+          if (announce) status.textContent = on ? 'Simulation running: ' + labels[select.value] + '.' : 'Simulation paused.';
+          cancelAnimationFrame(frame);
+          if (on) {
+            last = performance.now();
+            frame = requestAnimationFrame(tick);
+          }
+        }
+
+        toggle.addEventListener('click', function () {
+          setRunning(!running, true);
+        });
+        reset.addEventListener('click', function () {
+          angle = 0;
+          draw();
+        });
+        select.addEventListener('change', function () {
+          setRunning(running, true);
+          draw();
+        });
+        new ResizeObserver(draw).observe(canvas);
+        new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+        draw();
+        // Reduced motion: start paused, run only after "Resume".
+        setRunning(!window.matchMedia('(prefers-reduced-motion: reduce)').matches, false);
+      })();
+    </script>
+    <!-- Motion: the animation library first, then the motion script, all deferred (they run in this order
+         once the page is parsed). Without them, or with reduced motion, every content stays visible. -->
+    <script src="../motion.global.js" data-vendor="../vendor/gsap/" defer></script>
+  </body>
+</html>

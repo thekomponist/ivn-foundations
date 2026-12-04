@@ -1,0 +1,245 @@
+<!doctype html>
+<!--
+  IVN Foundations recipe R-01: Explainer (a long page read in order).
+  Plain HTML that uses only the package CSS. Copy this file next to the package files, keeping the folder layout
+  (see "Use it in plain HTML"): dist/css as css, dist/fonts as fonts, dist/theme.global.js as theme.global.js.
+  Replace every sample text. Do not add colours, fonts or sizes of your own: change the content, not the look.
+
+  Layout: PageFrame (header, main, footer). Inside <main>: a full-width hero band (stars plus the moving hero lines, content
+  entering on load), then the document body with the article and a table of contents column from 1280px
+  (a <details> copy above the article below 1280px).
+
+  Motion (calm): motion.css, one deferred script at the end of <body> (../motion.global.js; it loads ../vendor/gsap/ itself only when motion may run)
+  and data-motion-* attributes: dust on the page background (<body data-motion-dust>), the hero content entering
+  on load with an ornament rule drawn and the hero lines running, the table rows entering. Without the scripts, or with
+  reduced motion, nothing moves and every content is visible.
+-->
+<html lang="en" data-theme="night" data-motion-level="calm" data-ivn-recipe="explainer">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample page title</title>
+    <!-- Theme first and blocking: restores Night or Marble before the first frame and wires the theme switch. -->
+    <script src="../theme.global.js"></script>
+    <link rel="stylesheet" href="../css/fonts.css" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/typography.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/logo.css" />
+    <link rel="stylesheet" href="../css/surface.css" />
+    <link rel="stylesheet" href="../css/icon.css" />
+    <link rel="stylesheet" href="../css/page-frame.css" />
+    <link rel="stylesheet" href="../css/disclosure.css" />
+    <link rel="stylesheet" href="../css/table.css" />
+    <link rel="stylesheet" href="../css/code-block.css" />
+    <link rel="stylesheet" href="../css/celestial.css" />
+    <link rel="stylesheet" href="../css/divider.css" />
+    <link rel="stylesheet" href="../css/motion.css" />
+  </head>
+  <body data-motion-dust>
+    <a class="ivn-skip-link ivn-focus-ripple" href="#main">Skip to content</a>
+    <header class="ivn-page-header">
+      <div class="ivn-container ivn-page-header__inner">
+        <div class="ivn-page-header__brand">
+          <a class="ivn-logo-link ivn-focus-ripple" aria-label="Home" href="./"
+            ><svg class="ivn-logo" viewBox="0 0 32 32" height="32" aria-hidden="true">
+              <!-- Sample mark. Replace the circle and the viewBox with your own logo. -->
+              <circle cx="16" cy="16" r="12"></circle></svg
+          ></a>
+        </div>
+        <div class="ivn-page-header__actions">
+          <div class="ivn-theme-switch" role="group" aria-label="Theme" data-size="sm">
+            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="night" aria-pressed="true">
+              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Night
+            </button>
+            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="marble" aria-pressed="false">
+              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Marble
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- Hero: the only Celestial band of the page (stars and the moving hero lines); its content enters on load. -->
+      <section class="ivn-section" data-spacing="hero" data-celestial="stars" aria-labelledby="page-title">
+        <svg class="ivn-motion-lines ivn-motion-hero-lines" viewBox="0 0 400 800" preserveAspectRatio="xMidYMin slice"
+             aria-hidden="true" focusable="false" data-motion-depth="0.15">
+          <g class="ivn-motion-hero-lines__art">
+            <path class="ivn-motion-line-base" data-motion-draw d="M 160 0 L 160 800"></path>
+            <path class="ivn-motion-line-base" data-motion-draw d="M -160 520 A 320 320 0 0 1 480 520"></path>
+            <path class="ivn-motion-line-glint" data-motion-flow="meridian" d="M 160 0 L 160 800"></path>
+            <path class="ivn-motion-line-glint" data-motion-flow="orbit" d="M -160 520 A 320 320 0 0 1 480 520"></path>
+            <circle class="ivn-motion-focus-dot" cx="160" cy="200" r="3" data-motion-draw></circle>
+          </g>
+        </svg>
+        <div class="ivn-container">
+          <div class="ivn-stack" data-gap="stack" data-motion-enter="load">
+            <p class="ivn-label">Sample explainer</p>
+            <span class="ivn-motion-rule" data-tone="ornament" data-motion-draw aria-hidden="true"></span>
+            <h1 class="ivn-heading" data-size="display" id="page-title">Sample page title</h1>
+            <p class="ivn-text" data-size="lede">
+              A sample opening sentence that sums up the page in one or two lines.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Document body: the article, and the table of contents column from 1280px. -->
+      <div class="ivn-container ivn-page-body" data-toc>
+        <div class="ivn-page-main">
+          <!-- Below 1280px the table of contents is this <details>, above the article content. -->
+          <details class="ivn-page-toc-inline">
+            <summary class="ivn-focus-ripple">
+              On this page<svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <ul class="ivn-navlist" role="list">
+              <li>
+                <a class="ivn-navlist__link" href="#part-one">Part one</a>
+                <ul class="ivn-navlist" role="list">
+                  <li><a class="ivn-navlist__link" href="#part-one-detail" data-level="3">Part one in detail</a></li>
+                </ul>
+              </li>
+              <li><a class="ivn-navlist__link" href="#part-two">Part two</a></li>
+              <li><a class="ivn-navlist__link" href="#part-three">Part three</a></li>
+            </ul>
+          </details>
+          <article class="ivn-stack" data-gap="block">
+
+          <!-- One Prose per section: Prose spaces its own direct children (paragraphs, lists, table, code). -->
+          <section class="ivn-prose" aria-labelledby="part-one">
+            <h2 id="part-one">Part one</h2>
+            <p>
+              Sample paragraph. This text only fills space so the page layout shows: headings, paragraphs, lists,
+              tables, code, and a diagram.
+            </p>
+            <ul>
+              <li>First sample list item.</li>
+              <li>Second sample list item.</li>
+              <li>Third sample list item.</li>
+            </ul>
+            <h3 id="part-one-detail">Part one in detail</h3>
+            <p>
+              Sample paragraph. This text only fills space so the page layout shows: headings, paragraphs, lists,
+              tables, code, and a diagram.
+            </p>
+            <hr class="ivn-divider" />
+            <!-- Table: the scroller is a named region in the Tab order; only the table scrolls on phones. -->
+            <!-- Replace [needs confirmation] with a number, then add data-numeric="tabular". -->
+            <div class="ivn-table-wrap">
+              <div class="ivn-table-scroll" role="region" tabindex="0" aria-labelledby="sample-table">
+                <table class="ivn-table">
+                  <caption id="sample-table">Sample table</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Item</th>
+                      <th scope="col">Description</th>
+                      <th scope="col" data-align="end">Value</th>
+                    </tr>
+                  </thead>
+                  <tbody data-motion-enter="rows">
+                    <tr>
+                      <th scope="row" data-nowrap>Item A</th>
+                      <td>Sample description for item A.</td>
+                      <td data-align="end">[needs confirmation]</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-nowrap>Item B</th>
+                      <td>Sample description for item B.</td>
+                      <td data-align="end">[needs confirmation]</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-nowrap>Item C</th>
+                      <td>Sample description for item C.</td>
+                      <td data-align="end">[needs confirmation]</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="ivn-prose" aria-labelledby="part-two">
+            <h2 id="part-two">Part two</h2>
+            <p>
+              Sample paragraph with inline code <code class="ivn-code">@ivn/foundations</code> and the keys
+              <kbd class="ivn-kbd"><kbd class="ivn-kbd">Ctrl</kbd>+<kbd class="ivn-kbd">C</kbd></kbd> to copy.
+            </p>
+            <!-- Code: <code tabindex="0"> is the scroller (keyboard can scroll long lines). -->
+            <div class="ivn-code-block">
+              <div class="ivn-code-block-bar">
+                <span class="ivn-label ivn-code-block-title" data-tone="muted">Terminal</span>
+              </div>
+              <pre class="ivn-code-block-pre"><code tabindex="0">npm install @ivn/foundations</code></pre>
+            </div>
+            <hr class="ivn-divider" />
+            <!-- Diagram: token colours only. The box lines are decorative (border); the arrow carries meaning
+                 (muted foreground, at least 3:1); one ornament dot is the highlight. Drawn at its own size and
+                 shrunk to the column on phones (inline style: size and token colours only). The wrapper <div>
+                 takes the Prose spacing, the figure is a Stack (no browser margin). -->
+            <div>
+              <figure class="ivn-stack" data-gap="2">
+                <div class="ivn-surface" data-padding="compact">
+                  <svg viewBox="0 0 360 96" width="360" height="96" style="max-inline-size: 100%; block-size: auto" role="img" aria-labelledby="diagram-title diagram-desc">
+                    <title id="diagram-title">Sample diagram</title>
+                    <desc id="diagram-desc">Sample box A is connected to sample box B by one arrow.</desc>
+                    <rect x="4" y="8" width="120" height="80" rx="4" fill="none" style="stroke: var(--color-border)"></rect>
+                    <rect x="236" y="8" width="120" height="80" rx="4" fill="none" style="stroke: var(--color-border)"></rect>
+                    <line x1="124" y1="48" x2="228" y2="48" stroke-width="2" style="stroke: var(--color-muted-foreground)"></line>
+                    <path d="M228 48 l-10 -6 v12 z" style="fill: var(--color-muted-foreground)"></path>
+                    <circle cx="176" cy="48" r="5" style="fill: var(--color-ornament)"></circle>
+                    <text x="64" y="54" text-anchor="middle" font-size="16" style="fill: var(--color-foreground)">Sample A</text>
+                    <text x="296" y="54" text-anchor="middle" font-size="16" style="fill: var(--color-foreground)">Sample B</text>
+                  </svg>
+                </div>
+                <figcaption class="ivn-text" data-size="caption" data-tone="muted">Sample diagram caption.</figcaption>
+              </figure>
+            </div>
+            <details class="ivn-disclosure">
+              <summary class="ivn-disclosure-summary ivn-focus-ripple">
+                <span class="ivn-disclosure-label">Sample long note</span
+                ><svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+              </summary>
+              <div class="ivn-disclosure-content">
+                <p class="ivn-text">Sample long note. This part stays closed until the reader opens it.</p>
+              </div>
+            </details>
+          </section>
+
+          <!-- The star ornament: once per page, before the closing section. -->
+          <div class="ivn-divider" data-variant="star" role="separator"><span class="ivn-divider-star"></span></div>
+
+          <section class="ivn-prose" aria-labelledby="part-three">
+            <h2 id="part-three">Part three</h2>
+            <p>Sample closing paragraph. The last part sums up the page.</p>
+          </section>
+          </article>
+        </div>
+
+        <nav class="ivn-page-toc" aria-labelledby="toc-title">
+          <p class="ivn-label ivn-navlist__label" data-tone="muted" id="toc-title">On this page</p>
+          <ul class="ivn-navlist" role="list">
+            <li>
+              <a class="ivn-navlist__link" href="#part-one">Part one</a>
+              <ul class="ivn-navlist" role="list">
+                <li><a class="ivn-navlist__link" href="#part-one-detail" data-level="3">Part one in detail</a></li>
+              </ul>
+            </li>
+            <li><a class="ivn-navlist__link" href="#part-two">Part two</a></li>
+            <li><a class="ivn-navlist__link" href="#part-three">Part three</a></li>
+          </ul>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="ivn-page-footer">
+      <div class="ivn-container">
+        <p class="ivn-text" data-size="caption" data-tone="muted">Sample footer. Real footer content [needs confirmation].</p>
+      </div>
+    </footer>
+    <!-- Motion: the animation library first, then the motion script, all deferred (they run in this order
+         once the page is parsed). Without them, or with reduced motion, every content stays visible. -->
+    <script src="../motion.global.js" data-vendor="../vendor/gsap/" defer></script>
+  </body>
+</html>

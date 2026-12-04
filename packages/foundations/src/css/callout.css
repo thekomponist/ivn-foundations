@@ -1,0 +1,139 @@
+/*
+  @ivn/foundations/callout.css: Callout.
+  A status message that stays in the page flow while its state holds: <div class="ivn-callout"
+  [data-tone="success|warn|danger"]> > span.ivn-callout-icon (aria-hidden), div.ivn-callout-body
+  (p.ivn-callout-title, div.ivn-callout-content, div.ivn-callout-actions), and the optional ghost IconButton
+  .ivn-callout-close (hidden without scripting; the package ships no plain HTML close script).
+  Not a surface: no data-surface and no background; ink, line and icon follow the surface it sits on.
+  Load order: fonts.css, tokens.css, theme.css, typography.css, layout.css, logo.css, button.css, surface.css,
+  icon.css, then this file.
+  No hex: colours from the flat roles and the status tokens, except system colours under forced-colors.
+  Literals outside tokens: 0px and 1lh.
+*/
+
+/* A1. Box. The 1px line carries the tone (neutral ornament, others status.*.fill). Grid: icon | content | (close).
+   The close column only exists when the button exists (grid-column 3 makes an implicit column). */
+.ivn-callout {
+  --ivn-callout-line: var(--color-ornament);
+  --ivn-callout-icon: var(--color-foreground);
+  /* Height of the first row: one line of text, or the control height when there is a close button (see A5). */
+  --ivn-callout-row: 1lh;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-width-hairline) solid var(--ivn-callout-line);
+  border-radius: var(--radius-surface);
+  color: var(--color-foreground);
+  font-family: var(--font-family-text);
+  font-variation-settings: 'ARRR' var(--font-variation-arrr);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--ivn-type-body);
+  line-height: var(--ivn-type-body-line-height);
+  letter-spacing: var(--type-tracking-body);
+}
+.ivn-callout[data-tone='success'] {
+  --ivn-callout-line: var(--color-status-success-fill);
+  --ivn-callout-icon: var(--color-status-success-ink);
+}
+.ivn-callout[data-tone='warn'] {
+  --ivn-callout-line: var(--color-status-warn-fill);
+  --ivn-callout-icon: var(--color-status-warn-ink);
+}
+.ivn-callout[data-tone='danger'] {
+  --ivn-callout-line: var(--color-status-danger-fill);
+  --ivn-callout-icon: var(--color-status-danger-ink);
+}
+.ivn-callout[hidden] {
+  display: none;
+}
+
+/* A2. Tone icon (size.icon.md 20px). Its center = the center of the first line (the title, or the first sentence of the content). */
+.ivn-callout-icon {
+  display: flex;
+  margin-block-start: calc((var(--ivn-callout-row) - var(--size-icon-md)) / 2);
+  color: var(--ivn-callout-icon);
+}
+.ivn-callout-icon > .ivn-icon {
+  inline-size: var(--size-icon-md);
+  block-size: var(--size-icon-md);
+}
+
+/* A3. Content: title (optional), content (optional when there is a title), actions (optional). The container gives the spacing (space.2).
+   Line length is limited by the reading measure of the context, even though the callout itself is as wide as its container. */
+.ivn-callout-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  padding-block-start: max(0px, (var(--ivn-callout-row) - 1lh) / 2);
+}
+.ivn-callout-title,
+.ivn-callout-content {
+  max-inline-size: min(100%, var(--ivn-type-measure));
+  overflow-wrap: break-word;
+}
+.ivn-callout-title {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+}
+.ivn-callout-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+/* Reset in :where(): content children (p, ul) have no margin, the container gives the spacing. Weight (0,1,0). */
+.ivn-callout-content > :where(*) {
+  margin: 0;
+}
+.ivn-callout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ivn-space-inline);
+  padding-block-start: var(--space-1);
+}
+
+/* A4. Close button (optional): a ghost IconButton in the end column, first row. */
+.ivn-callout-close {
+  grid-column: 3;
+  grid-row: 1;
+  flex: none;
+}
+/* Without JavaScript the button does not work: do not show it (the same as code-block.css). */
+@media (scripting: none) {
+  .ivn-callout-close {
+    display: none;
+  }
+}
+
+/* A5. With a close button, the first row is as tall as a control: icon center = title center = button center
+   (the same as Toast and the dialog title). */
+.ivn-callout:has(> .ivn-callout-close) {
+  --ivn-callout-row: var(--ivn-control-height);
+}
+@media (scripting: none) {
+  .ivn-callout:has(> .ivn-callout-close) {
+    --ivn-callout-row: 1lh;
+  }
+}
+
+/* A6. Inside Prose: the callout follows the flow spacing (.ivn-prose > * + *) and the reading column width, not the container width
+   (as in divider.css A5: blocks other than p/ul/ol do not follow the measure automatically). */
+.ivn-prose > .ivn-callout {
+  max-inline-size: var(--ivn-type-measure);
+}
+
+/* A7. Forced colors: line and icon are CanvasText (the tone is carried by words). No motion: the callout does not animate
+   (it appears and disappears at once), so there is no prefers-reduced-motion rule other than the button ripple. */
+@media (forced-colors: active) {
+  .ivn-callout {
+    border-color: CanvasText;
+  }
+  .ivn-callout-icon {
+    color: CanvasText;
+  }
+}

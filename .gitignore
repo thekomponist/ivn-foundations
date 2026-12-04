@@ -1,0 +1,43 @@
+# Secrets: never commit
+.env
+.env.*
+*.env
+!.env.example
+*.token
+*.key
+*.pem
+
+# Dependencies and build output (can be made again)
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Local notes for coding agents (kept on the owner's machine only)
+AGENTS.md
+CLAUDE.md
+.claude/
+
+# Other
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Heavy media
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+
+# Kept on the maintainer's machine only: release tarballs, the IVN logo files
+# (except the README mark), the favicon, and the IVN mark geometry.
+releases/
+assets/logo/*
+!assets/logo/README.md
+!assets/logo/ivn-mark-gold.svg
+packages/foundations/src/favicon/
+packages/foundations/src/logo/

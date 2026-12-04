@@ -1,0 +1,361 @@
+/*
+  @ivn/foundations/typography.css: type primitives.
+  Classes with data-* attributes: .ivn-heading, .ivn-text, .ivn-label, .ivn-link,
+  .ivn-code, .ivn-prose, .ivn-visually-hidden, and the type context data-type-context="editorial|product".
+  Load order: theme boot script (first in <head>), fonts.css, tokens.css, theme.css, then this file.
+  No @layer, like tokens.css and theme.css. Every value comes from tokens. The only literals are CSS
+  keywords, the line counts (2 and 3) for data-truncate, and the system colour under forced-colors.
+*/
+
+/* A1. Type context. Primitives read the --ivn-type-* hooks; the context fills them.
+   editorial = default (:root). product = dense, for dashboards and tools. Can be nested in any section.
+   Display is always editorial (there is no product display), so it has no hook. */
+:root,
+[data-type-context='editorial'] {
+  --ivn-type-h1: var(--type-role-editorial-h1);
+  --ivn-type-h2: var(--type-role-editorial-h2);
+  --ivn-type-h3: var(--type-role-editorial-h3);
+  --ivn-type-h4: var(--type-role-editorial-h4);
+  --ivn-type-lede: var(--type-role-editorial-lede);
+  --ivn-type-body: var(--type-role-editorial-body);
+  --ivn-type-label: var(--type-role-editorial-label);
+  --ivn-type-caption: var(--type-role-editorial-caption);
+  --ivn-type-body-line-height: var(--type-line-height-body);
+  --ivn-type-measure: var(--type-measure-body);
+  --ivn-type-flow: var(--space-flow-paragraph);
+}
+[data-type-context='product'] {
+  --ivn-type-h1: var(--type-role-product-h1);
+  --ivn-type-h2: var(--type-role-product-h2);
+  --ivn-type-h3: var(--type-role-product-h3);
+  --ivn-type-h4: var(--type-role-product-h4);
+  --ivn-type-lede: var(--type-role-product-lede);
+  --ivn-type-body: var(--type-role-product-body);
+  --ivn-type-label: var(--type-role-product-label);
+  --ivn-type-caption: var(--type-role-product-caption);
+  --ivn-type-body-line-height: var(--type-line-height-body-product);
+  --ivn-type-measure: var(--type-measure-body-product);
+  --ivn-type-flow: var(--space-flow-paragraph-product);
+}
+
+/* A2. Base text. font-size is NOT set on <html>, so 1rem stays the user's default 16px
+   (the clamp() values of the tokens assume that). */
+:where(html) {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+:where(body),
+[data-type-context] {
+  font-size: var(--ivn-type-body);
+  line-height: var(--ivn-type-body-line-height);
+}
+:where(body) {
+  font-family: var(--font-family-text);
+  font-variation-settings: 'ARRR' var(--font-variation-arrr);
+  font-weight: var(--font-weight-regular);
+  font-kerning: normal;
+  font-variant-numeric: var(--type-numeric-default);
+  /* Weights are never synthesized; italic only on em/i/cite (A2 below). */
+  font-synthesis: none;
+}
+/* AR One Sans has no italic: synthetic oblique ONLY for em, i, cite. */
+:where(em, i, cite) {
+  font-synthesis: var(--font-synthesis-text);
+}
+:where(strong, b) {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* A3. Heading (Cinzel). The element (h1-h6) = meaning; data-size = look.
+   Without data-size, the size follows the element: h1 -> 1, h2 -> 2, h3 -> 3, h4/h5/h6 -> 4.
+   Inside .ivn-prose, plain h1-h6 get the same style. */
+.ivn-heading,
+.ivn-prose :where(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display-regular);
+  font-style: normal;
+  font-synthesis: var(--font-synthesis-display);
+  text-transform: none;
+  color: var(--color-foreground);
+  font-size: var(--ivn-type-h2);
+  line-height: var(--type-line-height-h2);
+  letter-spacing: var(--type-tracking-heading);
+  max-inline-size: var(--type-measure-heading);
+  text-wrap: balance;
+  /* anywhere, not break-word: a long word in Cinzel capitals can be wider than a 320px screen,
+     and break-word does not shrink the minimum width in grid/flex (the title would still overflow). */
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+.ivn-heading:where(h1),
+.ivn-prose :where(h1) {
+  font-size: var(--ivn-type-h1);
+  line-height: var(--type-line-height-h1);
+}
+.ivn-heading:where(h3),
+.ivn-prose :where(h3) {
+  font-size: var(--ivn-type-h3);
+  line-height: var(--type-line-height-h3);
+  font-weight: var(--font-weight-display-medium);
+  letter-spacing: var(--type-tracking-heading-small);
+  max-inline-size: none; /* type.measure.heading applies to h1-h2 and display only */
+}
+.ivn-heading:where(h4, h5, h6),
+.ivn-prose :where(h4, h5, h6) {
+  font-size: var(--ivn-type-h4);
+  line-height: var(--type-line-height-h4);
+  font-weight: var(--font-weight-display-medium);
+  letter-spacing: var(--type-tracking-heading-small);
+  max-inline-size: none;
+}
+/* data-size wins over the size from the element (specificity 0,2,0). */
+.ivn-heading[data-size='display'] {
+  font-size: var(--type-role-editorial-display);
+  line-height: var(--type-line-height-display);
+  font-weight: var(--font-weight-display-regular);
+  letter-spacing: var(--type-tracking-display);
+  max-inline-size: var(--type-measure-display);
+}
+.ivn-heading[data-size='1'] {
+  font-size: var(--ivn-type-h1);
+  line-height: var(--type-line-height-h1);
+  font-weight: var(--font-weight-display-regular);
+  letter-spacing: var(--type-tracking-heading);
+  max-inline-size: var(--type-measure-heading);
+}
+.ivn-heading[data-size='2'] {
+  font-size: var(--ivn-type-h2);
+  line-height: var(--type-line-height-h2);
+  font-weight: var(--font-weight-display-regular);
+  letter-spacing: var(--type-tracking-heading);
+  max-inline-size: var(--type-measure-heading);
+}
+.ivn-heading[data-size='3'] {
+  font-size: var(--ivn-type-h3);
+  line-height: var(--type-line-height-h3);
+  font-weight: var(--font-weight-display-medium);
+  letter-spacing: var(--type-tracking-heading-small);
+  max-inline-size: none;
+}
+.ivn-heading[data-size='4'] {
+  font-size: var(--ivn-type-h4);
+  line-height: var(--type-line-height-h4);
+  font-weight: var(--font-weight-display-medium);
+  letter-spacing: var(--type-tracking-heading-small);
+  max-inline-size: none;
+}
+/* Cinzel has no italic and must not be faux-bolded: emphasis is not used in headings. */
+:is(.ivn-heading, .ivn-prose :where(h1, h2, h3, h4, h5, h6)) :where(em, i, cite, strong, b) {
+  font-style: normal;
+  font-weight: inherit;
+  font-synthesis: none;
+}
+
+/* A4. Text (AR One Sans). data-size: body (default), lede, caption. */
+.ivn-text,
+.ivn-prose :where(p, ul, ol) {
+  margin: 0;
+  font-family: var(--font-family-text);
+  font-variation-settings: 'ARRR' var(--font-variation-arrr);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--ivn-type-body);
+  line-height: var(--ivn-type-body-line-height);
+  letter-spacing: var(--type-tracking-body);
+  color: var(--color-foreground);
+  max-inline-size: var(--ivn-type-measure);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  min-inline-size: 0;
+}
+.ivn-text[data-size='lede'] {
+  font-size: var(--ivn-type-lede);
+  line-height: var(--type-line-height-lede);
+  max-inline-size: var(--type-measure-lede);
+}
+.ivn-text[data-size='caption'] {
+  font-size: var(--ivn-type-caption);
+  line-height: var(--type-line-height-caption);
+  letter-spacing: var(--type-tracking-caption);
+  color: var(--color-muted-foreground); /* caption bawaannya muted */
+}
+/* Tone: written after size so it wins over the default caption color (same specificity). */
+.ivn-text[data-tone='default'],
+.ivn-label[data-tone='default'] {
+  color: var(--color-foreground);
+}
+.ivn-text[data-tone='muted'],
+.ivn-label[data-tone='muted'] {
+  color: var(--color-muted-foreground);
+}
+.ivn-text[data-tone='subtle'] {
+  color: var(--color-subtle-foreground);
+}
+.ivn-text[data-measure='none'] {
+  max-inline-size: none;
+}
+
+/* A5. Label (AR One Sans 500). Sentence case, no tracked capitals. */
+.ivn-label {
+  margin: 0;
+  font-family: var(--font-family-text);
+  font-variation-settings: 'ARRR' var(--font-variation-arrr);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--ivn-type-label);
+  line-height: var(--type-line-height-label);
+  letter-spacing: var(--type-tracking-label);
+  text-transform: none;
+  color: var(--color-foreground);
+}
+
+/* A6. Tabular numbers and truncation (Text and Label). */
+:is(.ivn-text, .ivn-label)[data-numeric='tabular'] {
+  /* AR One Sans has no tnum: number columns switch to the system mono font. */
+  font-family: var(--font-family-mono);
+  font-variation-settings: normal;
+  font-variant-numeric: var(--type-numeric-tabular);
+  letter-spacing: 0;
+}
+:is(.ivn-text, .ivn-label)[data-truncate] {
+  display: block;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:is(.ivn-text, .ivn-label):is([data-truncate='2'], [data-truncate='3']) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+}
+:is(.ivn-text, .ivn-label)[data-truncate='2'] {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+:is(.ivn-text, .ivn-label)[data-truncate='3'] {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* A7. Link. Always underlined (not color alone, WCAG 1.4.1). Hover thickens the line, the color stays. */
+.ivn-link,
+.ivn-prose :where(a[href]) {
+  color: var(--color-primary-ink);
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: var(--border-width-hairline);
+  text-underline-offset: var(--type-link-underline-offset);
+  text-decoration-skip-ink: auto;
+  border-radius: var(--radius-surface);
+  cursor: pointer;
+  transition: text-decoration-thickness var(--motion-duration-fast) var(--motion-easing-standard);
+}
+@media (hover: hover) {
+  .ivn-link:hover,
+  .ivn-prose :where(a[href]):hover {
+    text-decoration-thickness: var(--border-width-strong);
+  }
+}
+.ivn-link:active,
+.ivn-prose :where(a[href]):active {
+  text-decoration-thickness: var(--border-width-strong);
+}
+/* Inline links: solid ring only (the ripple cannot follow a link that wraps). */
+.ivn-link:focus-visible,
+.ivn-prose :where(a[href]):focus-visible {
+  outline: var(--focus-width) var(--focus-style) var(--ivn-focus-ring, var(--color-ring));
+  outline-offset: var(--focus-offset);
+}
+/* Current page (navigation, table of contents): text ink, thick line, cannot be clicked to itself. */
+.ivn-link[aria-current='page'],
+.ivn-prose :where(a[href][aria-current='page']) {
+  color: var(--color-foreground);
+  text-decoration-thickness: var(--border-width-strong);
+  cursor: default;
+}
+/* Standalone link (one box, for example "See all notes"): focus ripple + 24px target.
+   Also add the class .ivn-focus-ripple (React does it automatically). */
+.ivn-link[data-variant='standalone'] {
+  --ivn-host-radius: var(--radius-surface);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--size-touch-min);
+}
+
+/* A8. Inline code. Its size is relative to the text around it. */
+.ivn-code,
+.ivn-prose :where(:not(pre) > code) {
+  font-family: var(--font-family-mono);
+  font-variation-settings: normal;
+  font-size: var(--type-code-inline-size);
+  font-style: normal;
+  letter-spacing: 0;
+  color: var(--color-foreground);
+  background-color: var(--color-accent);
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-surface);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  overflow-wrap: anywhere;
+}
+/* Code inside a link uses the link ink (link over accent is in the contrast pairs, hover row). */
+:is(.ivn-link, .ivn-prose a[href]) :is(.ivn-code, code) {
+  color: inherit;
+}
+
+/* A9. Prose: a container for plain HTML (MDX, generator output). The container gives the spacing; children have no margins. */
+.ivn-prose {
+  font-size: var(--ivn-type-body);
+  line-height: var(--ivn-type-body-line-height);
+  color: var(--color-foreground);
+}
+.ivn-prose > * {
+  margin-block: 0;
+}
+.ivn-prose > * + * {
+  margin-block-start: var(--ivn-type-flow);
+}
+/* em is counted from the element with the margin: 1.75em heading above, 0.5em text below. */
+.ivn-prose > * + :is(h1, h2, h3, h4, h5, h6) {
+  margin-block-start: var(--space-flow-heading-before);
+}
+.ivn-prose > :is(h1, h2, h3, h4, h5, h6) + * {
+  margin-block-start: var(--space-flow-heading-after);
+}
+.ivn-prose :where(ul, ol) {
+  padding-inline-start: var(--space-6);
+}
+.ivn-prose :where(li + li) {
+  margin-block-start: var(--space-2);
+}
+.ivn-prose :where(li)::marker {
+  color: var(--color-muted-foreground);
+}
+
+/* A10. Screen reader only text (used by external Link, and usable anywhere). */
+.ivn-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A11. Reduced motion and forced colors. */
+@media (prefers-reduced-motion: reduce) {
+  .ivn-link,
+  .ivn-prose :where(a[href]) {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  /* The code background disappears in high contrast mode; a system line keeps its edge. */
+  .ivn-code,
+  .ivn-prose :where(:not(pre) > code) {
+    outline: var(--border-width-hairline) solid CanvasText;
+  }
+}

@@ -1,0 +1,23 @@
+/*
+  IVN fonts, self-hosted. Both are SIL Open Font License 1.1:
+  see ../fonts/OFL-Cinzel.txt and ../fonts/OFL-AROneSans.txt, and THIRD_PARTY.md.
+  Load this file before tokens.css. Paths are relative to this file (dist/css -> dist/fonts).
+*/
+
+/* Cinzel: headings only, >= 18px. Capitals and small capitals, no italic. */
+@font-face {
+  font-family: 'Cinzel';
+  src: url('../fonts/Cinzel-Variable.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* AR One Sans: text, UI, labels. Axes wght 400-700 and ARRR 10-60 (IVN fixes ARRR at 10). */
+@font-face {
+  font-family: 'AR One Sans';
+  src: url('../fonts/AROneSans-Variable.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,134 @@
+{
+  "name": "@ivn/foundations",
+  "version": "0.1.1",
+  "description": "IVN brand system for the web: CSS tokens and themes first, React on top.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./contrast": {
+      "import": {
+        "types": "./dist/contrast.d.ts",
+        "default": "./dist/contrast.js"
+      },
+      "require": {
+        "types": "./dist/contrast.d.cts",
+        "default": "./dist/contrast.cjs"
+      }
+    },
+    "./theme": {
+      "import": {
+        "types": "./dist/theme.d.ts",
+        "default": "./dist/theme.js"
+      },
+      "require": {
+        "types": "./dist/theme.d.cts",
+        "default": "./dist/theme.cjs"
+      }
+    },
+    "./icons": {
+      "import": {
+        "types": "./dist/icons.d.ts",
+        "default": "./dist/icons.js"
+      },
+      "require": {
+        "types": "./dist/icons.d.cts",
+        "default": "./dist/icons.cjs"
+      }
+    },
+    "./motion": {
+      "import": {
+        "types": "./dist/motion.d.ts",
+        "default": "./dist/motion.js"
+      },
+      "require": {
+        "types": "./dist/motion.d.cts",
+        "default": "./dist/motion.cjs"
+      }
+    },
+    "./tokens.css": "./dist/css/tokens.css",
+    "./theme.css": "./dist/css/theme.css",
+    "./typography.css": "./dist/css/typography.css",
+    "./layout.css": "./dist/css/layout.css",
+    "./logo.css": "./dist/css/logo.css",
+    "./button.css": "./dist/css/button.css",
+    "./surface.css": "./dist/css/surface.css",
+    "./icon.css": "./dist/css/icon.css",
+    "./form-field.css": "./dist/css/form-field.css",
+    "./page-frame.css": "./dist/css/page-frame.css",
+    "./disclosure.css": "./dist/css/disclosure.css",
+    "./tabs.css": "./dist/css/tabs.css",
+    "./table.css": "./dist/css/table.css",
+    "./code-block.css": "./dist/css/code-block.css",
+    "./dialog.css": "./dist/css/dialog.css",
+    "./toast.css": "./dist/css/toast.css",
+    "./callout.css": "./dist/css/callout.css",
+    "./celestial.css": "./dist/css/celestial.css",
+    "./divider.css": "./dist/css/divider.css",
+    "./reveal.css": "./dist/css/reveal.css",
+    "./motion.css": "./dist/css/motion.css",
+    "./fonts.css": "./dist/css/fonts.css",
+    "./tailwind.css": "./dist/css/tailwind.css",
+    "./theme.global.js": "./dist/theme.global.js",
+    "./motion.global.js": "./dist/motion.global.js",
+    "./vendor/gsap/*": "./dist/vendor/gsap/*",
+    "./tokens.json": "./dist/ivn-tokens.json",
+    "./fonts/*": "./dist/fonts/*",
+    "./icons/svg/*": "./dist/icons/svg/*",
+    "./recipes/*": "./dist/recipes/*",
+    "./llms.txt": "./dist/llms.txt",
+    "./package.json": "./package.json"
+  },
+  "scripts": {},
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "tailwindcss": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
+    "jsdom": "31.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "tsup": "9.0.0",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "gsap": "3.15.1"
+  }
+}

@@ -1,0 +1,418 @@
+/*
+  @ivn/foundations/page-frame.css: PageFrame.
+  Load order: fonts.css, tokens.css, theme.css, typography.css, layout.css, logo.css, button.css,
+  surface.css, icon.css, form-field.css, then this file.
+  Literals outside tokens: the @media numbers 960px (= breakpoint.md) and 1280px (= breakpoint.lg), transparent,
+  100% / 100dvh, 0 and the system colours under forced-colors.
+  ::before and ::after belong to the focus ripple: never used on an element with .ivn-focus-ripple.
+  Vertical nav lists (.ivn-navlist__link) take the solid ring only, no ripple.
+*/
+
+/* A1. Page hooks. The header has a fixed height (64px) so the menu panel, sticky columns, and anchor jumps
+   know where the header ends. Anchor jumps and Tab focus stop 24px below the header
+   (WCAG 2.4.11: focus not hidden by a sticky header). Without :has() (older browsers) an anchor can be
+   covered by the header: a polish issue, not a blocker, because the page can still scroll. */
+:root {
+  --ivn-page-header-height: var(--size-header);
+}
+:root:has(.ivn-page-header) {
+  scroll-padding-block-start: calc(var(--ivn-page-header-height) + var(--ivn-ripple-clearance, var(--space-6)));
+}
+
+/* A2. Skip link ("Skip to content"). Hidden until focused, then shown above the header
+   (z.overlay > z.header). It looks like an outline button (not filled: one filled button per view).
+   Also add .ivn-focus-ripple. */
+.ivn-skip-link {
+  --ivn-host-radius: var(--radius-control);
+  --ivn-host-border: var(--border-width-hairline);
+  position: fixed;
+  z-index: var(--z-overlay);
+  inset-block-start: var(--space-3);
+  inset-inline-start: max(var(--ivn-space-gutter), env(safe-area-inset-left, 0px));
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--size-control-sm);
+  padding-inline: var(--space-4);
+  border: var(--border-width-hairline) solid var(--color-input);
+  border-radius: var(--radius-control);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-family-text);
+  font-variation-settings: 'ARRR' var(--font-variation-arrr);
+  font-size: var(--type-role-product-body);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--type-line-height-label);
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--border-width-hairline);
+  text-underline-offset: var(--type-link-underline-offset);
+}
+.ivn-skip-link:not(:focus) {
+  inline-size: 1px;
+  block-size: 1px;
+  min-block-size: 0;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A3. Header. Sticky at the top, one row 64px tall (including the 1px bottom line).
+   The header is a stacking context (sticky + z-index) and paints its own background, so the focus ripple
+   (z-index -1) draws above the header background and may extend below the header line.
+   The header does NOT use overflow (the ripple needs 23px free). Its content is limited by .ivn-container. */
+.ivn-page-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-header);
+  isolation: isolate;
+  box-sizing: border-box;
+  block-size: var(--ivn-page-header-height);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  border-block-end: var(--border-width-hairline) solid var(--color-border);
+}
+.ivn-page-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  block-size: 100%;
+}
+.ivn-page-header__brand {
+  display: flex;
+  flex: none;
+}
+.ivn-page-header__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+/* A4. Main nav in the header (>= 960px). Links are 40px boxes with the focus ripple (.ivn-focus-ripple).
+   States: default muted; hover text ink + 1px underline; current (aria-current) text ink + 2px primary-ink
+   underline. The underline always exists as a shape (transparent by default), so there is no
+   layout shift between states. */
+.ivn-page-nav {
+  display: none;
+}
+.ivn-page-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ivn-page-nav__link {
+  --ivn-host-radius: var(--radius-surface);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--size-control-sm);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-surface);
+  color: var(--color-muted-foreground);
+  font-family: var(--font-family-text);
+  font-variation-settings: 'ARRR' var(--font-variation-arrr);
+  font-size: var(--type-role-product-body);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--type-line-height-label);
+  letter-spacing: var(--type-tracking-label);
+  white-space: nowrap;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: var(--border-width-hairline);
+  text-underline-offset: var(--type-link-underline-offset);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--motion-duration-fast) var(--motion-easing-standard),
+    text-decoration-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+@media (hover: hover) {
+  .ivn-page-nav__link:hover {
+    color: var(--color-foreground);
+    text-decoration-color: currentColor;
+  }
+}
+.ivn-page-nav__link:active {
+  color: var(--color-foreground);
+  text-decoration-color: currentColor;
+}
+.ivn-page-nav__link:is([aria-current='page'], [aria-current='true']) {
+  color: var(--color-foreground);
+  text-decoration-color: var(--color-primary-ink);
+  text-decoration-thickness: var(--border-width-strong);
+}
+.ivn-page-nav__link[aria-current='page'] {
+  cursor: default;
+}
+
+/* A5. Menu button (< 960px). The element is .ivn-button[data-icon-only][data-size='sm'] (outline)
+   plus this class, with popovertarget pointing to the panel. The menu and x icons swap through CSS from the
+   panel state, so it works without JavaScript. */
+.ivn-page-menu-button .ivn-button-icon[data-icon='close'] {
+  display: none;
+}
+.ivn-page-header:has(.ivn-page-menu:popover-open) .ivn-page-menu-button .ivn-button-icon[data-icon='open'] {
+  display: none;
+}
+.ivn-page-header:has(.ivn-page-menu:popover-open) .ivn-page-menu-button .ivn-button-icon[data-icon='close'] {
+  display: inline-flex;
+}
+
+/* A6. Menu panel (< 960px): popover="auto" in the top layer (it escapes the isolation of themed sections),
+   full width from below the header to the bottom of the screen, page background (no scrim, no shadow).
+   Escape and a click outside close it (built into popover). The page behind does not scroll. */
+.ivn-page-menu {
+  position: fixed;
+  inset: var(--ivn-page-header-height) 0 0 0;
+  box-sizing: border-box;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: var(--space-6) 0 var(--ivn-space-block);
+  border: 0;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  isolation: isolate;
+}
+.ivn-page-menu__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ivn-space-block);
+}
+.ivn-page-menu .ivn-navlist__link {
+  min-block-size: var(--size-control-md);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ivn-page-menu:popover-open {
+    transition: opacity var(--motion-duration-base) var(--motion-easing-out);
+  }
+  @starting-style {
+    .ivn-page-menu:popover-open {
+      opacity: 0;
+    }
+  }
+}
+@media (width < 960px) {
+  :root:has(.ivn-page-menu:popover-open) {
+    overflow: hidden;
+  }
+}
+
+/* A7. Vertical navigation lists (side nav, table of contents, menu panel content).
+   A 1px border rail on the start side; the current link covers the rail with a 2px primary-ink bar (shape, not
+   color alone). Focus: solid ring only: these lists sit in scrolling containers that would clip the ripple. */
+.ivn-navlist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-inline-start: var(--border-width-hairline) solid var(--color-border);
+}
+.ivn-navlist .ivn-navlist {
+  border-inline-start: 0;
+}
+.ivn-navlist__label {
+  margin: 0 0 var(--space-2);
+}
+.ivn-navlist__link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--space-8);
+  margin-inline-start: calc(-1 * var(--border-width-hairline));
+  padding-block: var(--space-1);
+  padding-inline: calc(var(--space-4) - var(--border-width-strong)) 0;
+  border-inline-start: var(--border-width-strong) solid transparent;
+  color: var(--color-muted-foreground);
+  font-family: var(--font-family-text);
+  font-variation-settings: 'ARRR' var(--font-variation-arrr);
+  font-size: var(--type-role-product-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--type-line-height-body-product);
+  overflow-wrap: anywhere;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: var(--border-width-hairline);
+  text-underline-offset: var(--type-link-underline-offset);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--motion-duration-fast) var(--motion-easing-standard),
+    text-decoration-color var(--motion-duration-fast) var(--motion-easing-standard),
+    border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.ivn-navlist__link[data-level='3'] {
+  padding-inline-start: calc(var(--space-8) - var(--border-width-strong));
+}
+@media (hover: hover) {
+  .ivn-navlist__link:hover {
+    color: var(--color-foreground);
+    text-decoration-color: currentColor;
+  }
+}
+.ivn-navlist__link:active {
+  color: var(--color-foreground);
+  text-decoration-color: currentColor;
+}
+.ivn-navlist__link:focus-visible {
+  outline: var(--focus-width) var(--focus-style) var(--ivn-focus-ring, var(--color-ring));
+  outline-offset: var(--focus-offset);
+}
+.ivn-navlist__link:is([aria-current='page'], [aria-current='true'], [aria-current='location']) {
+  color: var(--color-foreground);
+  border-inline-start-color: var(--color-primary-ink);
+}
+.ivn-navlist__link[aria-current='page'] {
+  cursor: default;
+}
+
+/* A8. Document page body: side nav column (>= 960px) and table of contents (>= 1280px) inside a Container.
+   Below 1280px the table of contents moves above the content as a <details> (.ivn-page-toc-inline).
+   The columns stick below the header and scroll on their own when taller than the screen. An 8px padding keeps
+   the focus ring (5px) from being clipped; a negative margin aligns the side nav rail with the logo edge. */
+.ivn-page-body > .ivn-page-main {
+  min-inline-size: 0;
+  padding-block: var(--ivn-space-block) var(--ivn-space-section);
+}
+.ivn-page-main:focus {
+  outline: none;
+}
+.ivn-page-sidenav,
+.ivn-page-toc {
+  display: none;
+  position: sticky;
+  inset-block-start: var(--ivn-page-header-height);
+  align-self: start;
+  box-sizing: border-box;
+  max-block-size: calc(100dvh - var(--ivn-page-header-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--ivn-space-block) var(--space-2);
+}
+.ivn-page-sidenav {
+  margin-inline-start: calc(-1 * var(--space-2));
+}
+.ivn-page-sidenav__inner,
+.ivn-page-menu__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.ivn-page-toc-inline {
+  margin-block-end: var(--ivn-space-block);
+  border-block: var(--border-width-hairline) solid var(--color-border);
+}
+.ivn-page-toc-inline > summary {
+  --ivn-host-radius: var(--radius-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-block-size: var(--size-control-sm);
+  border-radius: var(--radius-surface);
+  color: var(--color-foreground);
+  font-family: var(--font-family-text);
+  font-variation-settings: 'ARRR' var(--font-variation-arrr);
+  font-size: var(--type-role-product-body);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--type-line-height-label);
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ivn-page-toc-inline > summary::-webkit-details-marker {
+  display: none;
+}
+.ivn-page-toc-inline > summary > .ivn-icon {
+  color: var(--color-muted-foreground);
+  transition: rotate var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.ivn-page-toc-inline[open] > summary > .ivn-icon {
+  rotate: 180deg;
+}
+.ivn-page-toc-inline > .ivn-navlist {
+  margin-block: var(--space-2) var(--space-4);
+}
+@media (min-width: 960px) {
+  .ivn-page-nav {
+    display: block;
+  }
+  .ivn-page-menu-button,
+  .ivn-page-menu {
+    display: none;
+  }
+  .ivn-page-body[data-sidenav] {
+    display: grid;
+    grid-template-columns: var(--size-sidenav) minmax(0, 1fr);
+    column-gap: var(--ivn-space-gutter);
+  }
+  .ivn-page-body[data-sidenav] > .ivn-page-sidenav {
+    display: block;
+  }
+}
+@media (min-width: 1280px) {
+  .ivn-page-body[data-toc] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--size-toc);
+    column-gap: var(--ivn-space-gutter);
+  }
+  .ivn-page-body[data-sidenav][data-toc] {
+    grid-template-columns: var(--size-sidenav) minmax(0, 1fr) var(--size-toc);
+  }
+  .ivn-page-body[data-toc] > .ivn-page-toc {
+    display: block;
+  }
+  .ivn-page-toc-inline {
+    display: none;
+  }
+}
+
+/* A9. Footer: top line, muted ink, block rhythm. Its content is free (text through the type primitives). */
+.ivn-page-footer {
+  border-block-start: var(--border-width-hairline) solid var(--color-border);
+  padding-block: var(--ivn-space-block);
+  color: var(--color-muted-foreground);
+}
+
+/* A10. Reduced motion and forced colors. The ripple is already off through tokens.css; the solid ring stays. */
+@media (prefers-reduced-motion: reduce) {
+  .ivn-page-nav__link,
+  .ivn-navlist__link,
+  .ivn-page-toc-inline > summary > .ivn-icon {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .ivn-page-header,
+  .ivn-page-menu {
+    border-color: CanvasText;
+  }
+  .ivn-navlist {
+    border-inline-start-color: GrayText;
+  }
+  /* Chrome turns the transparent bar of inactive links into LinkText, which would cover the rail. */
+  .ivn-navlist__link {
+    border-inline-start-color: GrayText;
+  }
+  .ivn-navlist__link:is([aria-current='page'], [aria-current='true'], [aria-current='location']) {
+    border-inline-start-color: Highlight;
+  }
+  /* Chrome forces text-decoration-color, so every link is underlined in this mode. The current link is told apart
+     by a Highlight line (the same as the nav list bar), not only by the 2px thickness. */
+  .ivn-page-nav__link:is([aria-current='page'], [aria-current='true']) {
+    forced-color-adjust: none;
+    color: LinkText;
+    text-decoration-color: Highlight;
+  }
+  .ivn-page-toc-inline > summary > .ivn-icon {
+    color: CanvasText;
+  }
+}

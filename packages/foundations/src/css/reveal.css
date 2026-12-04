@@ -1,0 +1,71 @@
+/*
+  @ivn/foundations/reveal.css: Reveal.
+  Entry motion for content, CSS only, no JavaScript and no extra DOM. Two attributes on existing elements:
+    data-reveal="enter"   fades in and rises 8px once when the page loads (700ms, easing.out);
+    data-reveal="scroll"  fades in and rises 8px as the element enters from the bottom edge of its scroll area,
+                          tied to the scroll position (animation-timeline: view(), inside @supports);
+    data-reveal-stagger   puts the motion on every direct child instead (enter: delays 0, 80, 160ms).
+  The base state is always fully visible: the hidden state exists only in @keyframes ivn-reveal (fill-mode
+  backwards), and every rule sits inside one @media that needs screen, prefers-reduced-motion: no-preference and
+  forced-colors: none. Focus inside a block, and blocks inside dialog or [popover], drop the animation.
+  Load order: fonts.css, tokens.css, theme.css, typography.css, layout.css, ..., then this file.
+  No hex. Literals: 0, 1, 0%, 100% and the stagger multipliers 1 and 2. Keep animation-timeline and
+  animation-range after the animation shorthand in part A3 (the shorthand resets both).
+*/
+
+/* A1. One @media for everything. screen: print never matches, so print always shows everything.
+   prefers-reduced-motion: no-preference: with reduce, these rules do not exist, content is still and shown at once.
+   forced-colors: none: no fading in forced colors (half-transparent text breaks system colors). */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @keyframes ivn-reveal {
+    from {
+      opacity: 0;
+      translate: 0 var(--motion-reveal-distance);
+    }
+  }
+
+  /* A2. Enter when the page loads (enter): once, time based, 700ms easing.out.
+     fill-mode backwards = the "from" state also applies during the stagger delay; after it ends the animation
+     holds nothing (the element returns to its visible base state). */
+  [data-reveal='enter']:not([data-reveal-stagger]),
+  [data-reveal='enter'][data-reveal-stagger] > * {
+    animation: ivn-reveal var(--motion-duration-reveal) var(--motion-easing-out) backwards;
+  }
+  /* Stagger: the 2nd child waits 1 x 80ms, the 3rd and later 2 x 80ms (motion.reveal.max-items = 3:
+     at most three steps, the 4th child and later follow the third step). */
+  [data-reveal='enter'][data-reveal-stagger] > :nth-child(2) {
+    animation-delay: calc(var(--motion-duration-stagger) * 1);
+  }
+  [data-reveal='enter'][data-reveal-stagger] > :nth-child(n + 3) {
+    animation-delay: calc(var(--motion-duration-stagger) * 2);
+  }
+
+  /* A3. Appear on scroll (scroll): the animation is tied to the scroll position (view timeline), only in browsers
+     that support it. Outside @supports there is nothing (content shows normally).
+     Range: starts when the top edge of the element enters at the bottom edge of the scroll area (entry 0%), full at
+     the latest 160px later (motion.reveal.scroll-range) or when the element is fully inside (entry 100%), whichever
+     comes first. So a short element at the end of the document can still reach full (entry 100% is always reached
+     at maximum scroll), and an element already on screen at load is full at once with no motion.
+     fill-mode backwards: before the range = hidden (below the screen); after the range = holds
+     nothing. Order: the animation shorthand first, THEN animation-timeline and animation-range (the shorthand
+     resets both). */
+  @supports (animation-timeline: view()) {
+    [data-reveal='scroll']:not([data-reveal-stagger]),
+    [data-reveal='scroll'][data-reveal-stagger] > * {
+      animation: ivn-reveal auto var(--motion-easing-out) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(100%, var(--motion-reveal-scroll-range));
+    }
+  }
+
+  /* A4. Safeguards. (a) Focus: an element that holds focus shows fully at once (animation removed), including
+     the focus ring and ripple that would fade with their parent. (b) Inside dialogs and popovers (Dialog,
+     Toast, the PageFrame menu) reveal does not apply: those components have their own entry motion, and a view
+     timeline would bind to the dialog's scroll area. Specificity (0,2,0)+ beats A2/A3. */
+  [data-reveal]:not([data-reveal-stagger]):focus-within,
+  [data-reveal][data-reveal-stagger] > :focus-within,
+  :is(dialog, [popover]) [data-reveal]:not([data-reveal-stagger]),
+  :is(dialog, [popover]) [data-reveal][data-reveal-stagger] > * {
+    animation: none;
+  }
+}

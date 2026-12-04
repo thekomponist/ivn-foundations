@@ -1,0 +1,212 @@
+/*
+  @ivn/foundations/table.css: Table.
+  .ivn-table-wrap > .ivn-table-scroll[role=region][tabindex=0][aria-labelledby] > table.ivn-table > caption, thead,
+  tbody, tfoot. A plain <table> (from Markdown) inside .ivn-table-scroll gets the same look, and honours align.
+  Cells: data-numeric="tabular" (right, mono tabular, no wrap), data-align="end|center", data-nowrap.
+  data-size="md|sm" on the table locks the size; without it the size follows data-type-context.
+  Load order: fonts.css, tokens.css, theme.css, typography.css, layout.css, logo.css, button.css, surface.css,
+  icon.css, then this file. The scroller takes the solid ring; its ripple is drawn on the frame .ivn-table-wrap,
+  which does not scroll (needs :has()). Buttons and links with the ripple inside the scroller take
+  the solid ring only.
+  Every value comes from tokens; the literals are 0, 100%, -1, none, auto, nowrap, transparent, thin, baseline,
+  bottom, start, end, center, separate, top, and system colours under forced-colors.
+*/
+
+/* A1. Size follows the type context. data-size on the table overrides the context (as in Tabs). */
+:root,
+[data-type-context='editorial'] {
+  --ivn-table-font-size: var(--type-role-editorial-body);
+  --ivn-table-head-size: var(--type-role-editorial-label);
+  --ivn-table-pad-block: var(--space-3);
+  --ivn-table-pad-inline: var(--space-3);
+}
+[data-type-context='product'] {
+  --ivn-table-font-size: var(--type-role-product-body);
+  --ivn-table-head-size: var(--type-role-product-label);
+  --ivn-table-pad-block: var(--space-2);
+  --ivn-table-pad-inline: var(--space-2);
+}
+:is(.ivn-table, .ivn-table-scroll > table)[data-size='md'] {
+  --ivn-table-font-size: var(--type-role-editorial-body);
+  --ivn-table-head-size: var(--type-role-editorial-label);
+  --ivn-table-pad-block: var(--space-3);
+  --ivn-table-pad-inline: var(--space-3);
+}
+:is(.ivn-table, .ivn-table-scroll > table)[data-size='sm'] {
+  --ivn-table-font-size: var(--type-role-product-body);
+  --ivn-table-head-size: var(--type-role-product-label);
+  --ivn-table-pad-block: var(--space-2);
+  --ivn-table-pad-inline: var(--space-2);
+}
+
+/* A2. Frame: the host of the focus ripple (A6). It does not scroll, so the ripple is not clipped.
+   A negative space-2 margin balances the scroller padding (A3), so the table lines align with the content edge. */
+:where(.ivn-table-wrap) {
+  position: relative;
+}
+.ivn-table-wrap {
+  --ivn-host-radius: var(--radius-surface);
+  --ivn-ripple-start: calc(var(--focus-offset) + var(--focus-width));
+  --ivn-ripple-end: calc(var(--ivn-ripple-start) + var(--motion-focus-ripple-spread));
+  --ivn-ripple-r0: calc(var(--ivn-host-radius) + var(--ivn-ripple-start));
+  --ivn-ripple-corner: calc(var(--ivn-host-radius) + var(--ivn-ripple-end));
+  min-inline-size: 0;
+  margin-inline: calc(-1 * var(--space-2));
+}
+
+/* A3. Scroller: scrolls sideways only when the table is wider than its container. Focusable (tabindex=0) and
+   named (role=region + aria-labelledby to the caption). The space-2 side padding holds the solid ring of
+   links or buttons in an edge column (offset 3 + width 2 = 5px). The scroller's own ring is drawn outside its box,
+   so it is not clipped. Without :has() this ring stays; only the ripple (A6) is lost. */
+.ivn-table-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-surface);
+  scroll-padding-inline: var(--space-2);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-input) transparent;
+  overscroll-behavior-inline: contain;
+}
+.ivn-table-scroll:focus-visible {
+  outline: var(--focus-width) var(--focus-style) var(--ivn-focus-ring, var(--color-ring));
+  outline-offset: var(--focus-offset);
+}
+
+/* A4. Table. border-collapse: separate + spacing 0, so every line belongs to one cell (no collapse
+   winner rules) and lines stay connected. No background: the table uses the ink of the surface it sits on. */
+:is(.ivn-table, .ivn-table-scroll > table) {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-family-text);
+  font-variation-settings: 'ARRR' var(--font-variation-arrr);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--ivn-table-font-size);
+  line-height: var(--type-line-height-body-product);
+  letter-spacing: var(--type-tracking-body);
+  font-variant-numeric: var(--type-numeric-default);
+  color: var(--color-foreground);
+}
+:is(.ivn-table, .ivn-table-scroll > table) > caption {
+  caption-side: top;
+  padding-block-end: var(--space-3);
+  text-align: start;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--type-line-height-label);
+  color: var(--color-foreground);
+}
+:is(.ivn-table, .ivn-table-scroll > table) :is(th, td) {
+  padding: var(--ivn-table-pad-block) var(--ivn-table-pad-inline);
+  border-block-end: var(--border-width-hairline) solid var(--color-border);
+  text-align: start;
+  vertical-align: baseline;
+}
+/* Edge cells have no outer padding: the text of the first column aligns with the text above the table. */
+:is(.ivn-table, .ivn-table-scroll > table) :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+:is(.ivn-table, .ivn-table-scroll > table) :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+/* Column headings: label size, 600, muted, one line (columns are not squeezed to one word per line; the table scrolls). Their line is color.input (3:1), stronger than the row lines. */
+:is(.ivn-table, .ivn-table-scroll > table) > thead :is(th, td) {
+  font-size: var(--ivn-table-head-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--type-line-height-label);
+  letter-spacing: var(--type-tracking-label);
+  color: var(--color-muted-foreground);
+  vertical-align: bottom;
+  white-space: nowrap;
+  border-block-end-color: var(--color-input);
+}
+/* Row headings: full ink, 500. */
+:is(.ivn-table, .ivn-table-scroll > table) > tbody th {
+  font-weight: var(--font-weight-medium);
+}
+/* Footer (totals): 600, closing line color.input. */
+:is(.ivn-table, .ivn-table-scroll > table) > tfoot :is(th, td) {
+  font-weight: var(--font-weight-semibold);
+  border-block-end-color: var(--color-input);
+}
+
+/* A5. Alignment and numbers. data-numeric="tabular" = right aligned + mono tabular (typography.css A6), no wrapping.
+   Number column headings use data-align="end" (still AR One Sans). The align attribute from Markdown is honoured:
+   author styles beat the align presentation hint, so it has to be written again here. */
+:is(.ivn-table, .ivn-table-scroll > table)
+  :is(th, td):is([data-align='end'], [data-numeric='tabular'], [align='right']) {
+  text-align: end;
+}
+:is(.ivn-table, .ivn-table-scroll > table) :is(th, td):is([data-align='center'], [align='center']) {
+  text-align: center;
+}
+:is(.ivn-table, .ivn-table-scroll > table) :is(th, td)[data-numeric='tabular'] {
+  font-family: var(--font-family-mono);
+  font-variation-settings: normal;
+  font-variant-numeric: var(--type-numeric-tabular);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+/* Cells that must not wrap (dates, short codes, cells with a button). */
+:is(.ivn-table, .ivn-table-scroll > table) :is(th, td)[data-nowrap] {
+  white-space: nowrap;
+}
+/* Buttons in cells: button.css gives max-inline-size 100% and text-wrap balance. In an auto-layout table,
+   that percentage makes the minimum width of the button zero, so the label breaks per letter. Inside a cell, the
+   button is as wide as its label and does not wrap; if it does not fit, the table scrolls.
+   button.css also gives vertical-align: top, so the button label would sit ~9px below the text of other cells.
+   In a cell, the button follows the baseline: the label lines up with inline text, and the other cells follow it. */
+:is(.ivn-table, .ivn-table-scroll > table) :is(th, td) .ivn-button {
+  max-inline-size: none;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+/* A6. Focus ripple of the scroller on the frame (the same formula as .ivn-focus-ripple-within, but
+   only a scroller that is a direct child triggers it, not a link inside a cell). The frame has no border, so
+   --ivn-host-border is not used. The ivn-focus-ripple keyframes come from tokens.css. */
+@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
+  .ivn-table-wrap:has(> .ivn-table-scroll:focus-visible)::before,
+  .ivn-table-wrap:has(> .ivn-table-scroll:focus-visible)::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: calc(-1 * var(--ivn-ripple-end));
+    background: var(--ivn-focus-ring-crest, var(--color-ring-crest));
+    opacity: var(--motion-focus-ripple-opacity-end);
+    animation: ivn-focus-ripple var(--motion-focus-ripple-duration) var(--motion-easing-linear)
+      var(--motion-focus-ripple-iterations);
+  }
+  .ivn-table-wrap:has(> .ivn-table-scroll:focus-visible)::after {
+    animation-delay: calc(-1 * var(--motion-focus-ripple-duration) / var(--motion-focus-ripple-layers));
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .ivn-table-wrap:has(> .ivn-table-scroll:focus-visible)::before,
+  .ivn-table-wrap:has(> .ivn-table-scroll:focus-visible)::after {
+    content: none;
+  }
+}
+
+/* A7. A standalone button or link inside a cell: solid ring only, no ripple. The scroller would clip their
+   ripple and widen the scroll area. The same exception as for other scrolling containers (nav lists, tabs). */
+.ivn-table-scroll .ivn-focus-ripple:focus-visible::before,
+.ivn-table-scroll .ivn-focus-ripple:focus-visible::after,
+.ivn-table-scroll .ivn-focus-ripple-within:has(:focus-visible)::before,
+.ivn-table-scroll .ivn-focus-ripple-within:has(:focus-visible)::after {
+  content: none;
+}
+
+/* A8. Forced colors: Highlight ring (as in Form field), the heading line stays visible as CanvasText. */
+@media (forced-colors: active) {
+  .ivn-table-scroll:focus-visible {
+    outline-color: Highlight;
+  }
+  :is(.ivn-table, .ivn-table-scroll > table) :is(th, td) {
+    border-block-end-color: GrayText;
+  }
+  :is(.ivn-table, .ivn-table-scroll > table) > :is(thead, tfoot) :is(th, td) {
+    border-block-end-color: CanvasText;
+  }
+}

@@ -1,0 +1,204 @@
+/*
+  @ivn/foundations/celestial.css: the Celestial backdrop.
+  A star field (both variants) and, with "meridian", one still meridian line, one orbit arc and one focus dot,
+  drawn behind the content of one page section: <section class="ivn-section" data-celestial="stars|meridian">.
+  Stars are painted on the section's own ::before and ::after, which drift slowly like dust with transform only,
+  and only under prefers-reduced-motion: no-preference. The meridian sits on the section's background-image.
+  No extra DOM, images, canvas or JavaScript. Off under forced-colors and print.
+  The section gets position: relative and isolation: isolate; the layers use z-index: -1 and pointer-events: none.
+  One colour: --color-celestial of the surface (tokens.css; plate and card remapped in theme.css A2).
+  Load order: fonts.css, tokens.css, theme.css, typography.css, layout.css, ..., then this file.
+  No hex. Literals: star and line pattern sizes and positions (px), keyframe fractions of the drift distance,
+  and the @media width 641px (breakpoint.sm).
+*/
+
+/* A1. Container (both variants). The section becomes a containing block (position: relative) and a stacking context
+   (isolation: isolate) so the star layers (z-index: -1) draw ABOVE the section background but BELOW
+   all content. Sections with data-theme/data-surface are already isolated by theme.css A3; this adds it to
+   plain page sections. No overflow/clip: the layers never leave the section box (A2). */
+[data-celestial] {
+  --ivn-celestial-c: var(--color-celestial);
+  --ivn-celestial-d: var(--motion-celestial-drift-distance);
+  position: relative;
+  isolation: isolate;
+}
+
+/* A2. Star field: two pseudo-element layers, each with its own star tile.
+   Fifteen dots in three tile sizes (547x499, 761x677, 953x887 px; not multiples of each other) at irregular
+   positions (fixed seed, written as literals), about one star per 28,000 square px. Four dot sizes
+   (diameter 2, 2.5, 3, 3.5px), edges softened by 0.5px (anti-aliasing, not a glow). One color: --color-celestial.
+   ::before = tile 547 (6 dots) + 2 dots of tile 953. ::after = tile 761 (5 dots) + 2 dots of tile 953.
+   Each layer is inset by the drift distance (D) from all four section edges, and no keyframe shift is ever more
+   than D per axis: the layers always stay inside the section box (no sideways scroll, no overlap with other sections).
+   As a result a band 0..2D wide at the section edge sometimes has no stars; at this density it does not show. */
+[data-celestial]::before,
+[data-celestial]::after {
+  content: '';
+  position: absolute;
+  inset: var(--ivn-celestial-d);
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-position: 0 0;
+}
+[data-celestial]::before {
+  background-image:
+    radial-gradient(circle at 271px 346px, var(--ivn-celestial-c) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 38px 124px, var(--ivn-celestial-c) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 192px 62px, var(--ivn-celestial-c) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 438px 196px, var(--ivn-celestial-c) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 397px 57px, var(--ivn-celestial-c) 0 1.25px, transparent 1.75px),
+    radial-gradient(circle at 395px 422px, var(--ivn-celestial-c) 0 1.25px, transparent 1.75px),
+    radial-gradient(circle at 554px 593px, var(--ivn-celestial-c) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 77px 560px, var(--ivn-celestial-c) 0 1.5px, transparent 2px);
+  background-size:
+    547px 499px,
+    547px 499px,
+    547px 499px,
+    547px 499px,
+    547px 499px,
+    547px 499px,
+    953px 887px,
+    953px 887px;
+}
+[data-celestial]::after {
+  background-image:
+    radial-gradient(circle at 274px 622px, var(--ivn-celestial-c) 0 1.25px, transparent 1.75px),
+    radial-gradient(circle at 550px 311px, var(--ivn-celestial-c) 0 1.25px, transparent 1.75px),
+    radial-gradient(circle at 508px 595px, var(--ivn-celestial-c) 0 1.25px, transparent 1.75px),
+    radial-gradient(circle at 73px 309px, var(--ivn-celestial-c) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 722px 64px, var(--ivn-celestial-c) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 340px 798px, var(--ivn-celestial-c) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 111px 148px, var(--ivn-celestial-c) 0 1.75px, transparent 2.25px);
+  background-size:
+    761px 677px,
+    761px 677px,
+    761px 677px,
+    761px 677px,
+    761px 677px,
+    953px 887px,
+    953px 887px;
+}
+
+/* A3. Dust motion. Transform only, on its own pseudo-element layer (no repaint of the section).
+   Two different paths, each six segments in alternating directions (diagonal, vertical, horizontal), back to the start.
+   Durations 89 s and 127 s (prime numbers): the two layers together only repeat after 89 x 127 s (about 3 hours 8 minutes).
+   The drift curve (sine ease-in-out) applies per segment: the dust slows at each turn and speeds up again, with no
+   break in direction. Average speed: ::before about 2.0 px/s, ::after about 1.4 px/s (peak about 3.8 px/s).
+   Shifts are written as fractions of D (motion.celestial-drift.distance); every |fraction| <= 1.
+   Runs only when the user has not asked for reduced motion: under reduce there is no animation at all
+   (the stars stay visible, still at their start position). No will-change: a running transform animation already
+   gets its own compositor layer from the browser; a permanent will-change only holds memory. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-celestial]::before {
+    animation: ivn-celestial-drift-a var(--motion-celestial-drift-duration-a) var(--motion-celestial-drift-easing)
+      infinite;
+  }
+  [data-celestial]::after {
+    animation: ivn-celestial-drift-b var(--motion-celestial-drift-duration-b) var(--motion-celestial-drift-easing)
+      infinite;
+  }
+}
+@keyframes ivn-celestial-drift-a {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  18% {
+    transform: translate(calc(var(--ivn-celestial-d) * 0.6875), calc(var(--ivn-celestial-d) * -0.4375));
+  }
+  37% {
+    transform: translate(calc(var(--ivn-celestial-d) * -0.1875), calc(var(--ivn-celestial-d) * -0.9375));
+  }
+  55% {
+    transform: translate(calc(var(--ivn-celestial-d) * -0.875), calc(var(--ivn-celestial-d) * -0.25));
+  }
+  74% {
+    transform: translate(calc(var(--ivn-celestial-d) * -0.375), calc(var(--ivn-celestial-d) * 0.75));
+  }
+  88% {
+    transform: translate(calc(var(--ivn-celestial-d) * 0.5), calc(var(--ivn-celestial-d) * 0.625));
+  }
+}
+@keyframes ivn-celestial-drift-b {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  16% {
+    transform: translate(calc(var(--ivn-celestial-d) * -0.625), calc(var(--ivn-celestial-d) * 0.375));
+  }
+  35% {
+    transform: translate(calc(var(--ivn-celestial-d) * -0.9375), calc(var(--ivn-celestial-d) * -0.4375));
+  }
+  52% {
+    transform: translate(calc(var(--ivn-celestial-d) * 0.125), calc(var(--ivn-celestial-d) * -0.8125));
+  }
+  70% {
+    transform: translate(calc(var(--ivn-celestial-d) * 0.8125), calc(var(--ivn-celestial-d) * -0.1875));
+  }
+  86% {
+    transform: translate(calc(var(--ivn-celestial-d) * 0.375), calc(var(--ivn-celestial-d) * 0.8125));
+  }
+}
+
+/* A4. Meridian variant (>= 641px): one vertical meridian line + one orbit arc + one dot where they cross
+   (the only focal point of the layer). STILL, on the section's own background-image (below the star layers).
+   The line is on the end side (76%), matching a start-aligned composition. On phones (<= 640px) it is not
+   drawn, so a vertical line does not split full-width text. Same color as the stars. */
+[data-celestial='meridian'] {
+  --ivn-celestial-x: var(--ivn-celestial-dir-x, 76%);
+  --ivn-celestial-orbit: 30rem; /* arc radius (480px), centered on the bottom edge of the section on the meridian line */
+}
+/* Direction through the dir attribute: Next.js (Lightning CSS) rewrites :dir(rtl) as
+   :is(:lang(ar), ...), so dir="rtl" without an RTL lang is not caught. The variable is inherited, so the
+   nearest dir attribute wins (dir="ltr" inside dir="rtl" goes back to 76%). :dir(rtl) stays for
+   dir="auto" and CSS that is not processed again. */
+:where([dir='rtl']) {
+  --ivn-celestial-dir-x: 24%;
+}
+:where([dir='ltr']) {
+  --ivn-celestial-dir-x: 76%;
+}
+[data-celestial='meridian']:dir(rtl) {
+  --ivn-celestial-x: 24%;
+}
+@media (min-width: 641px) {
+  [data-celestial='meridian'] {
+    background-image:
+      radial-gradient(
+        circle at var(--ivn-celestial-x) calc(100% - var(--ivn-celestial-orbit)),
+        var(--ivn-celestial-c) 0 3px,
+        transparent 3.5px
+      ),
+      radial-gradient(
+        circle at var(--ivn-celestial-x) 100%,
+        transparent calc(var(--ivn-celestial-orbit) - 1px),
+        var(--ivn-celestial-c) calc(var(--ivn-celestial-orbit) - 0.5px) calc(var(--ivn-celestial-orbit) + 0.5px),
+        transparent calc(var(--ivn-celestial-orbit) + 1px)
+      ),
+      linear-gradient(var(--ivn-celestial-c), var(--ivn-celestial-c));
+    background-size:
+      100% 100%,
+      100% 100%,
+      1px 100%;
+    background-repeat: no-repeat;
+    background-position:
+      0 0,
+      0 0,
+      var(--ivn-celestial-x) 0;
+  }
+}
+
+/* A5. Forced colors and print: the layers are off (no pseudo-elements, no meridian),
+   the system Canvas / paper background stays. */
+@media (forced-colors: active), print {
+  [data-celestial] {
+    background-image: none;
+  }
+  [data-celestial]::before,
+  [data-celestial]::after {
+    content: none;
+    animation: none;
+  }
+}

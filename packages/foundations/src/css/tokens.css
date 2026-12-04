@@ -1,0 +1,806 @@
+/* Generated from the token source files at release time. Do not edit by hand. */
+/*
+  IVN tokens as plain CSS custom properties. Works in a single HTML file without a build step.
+  Themes: Night is the default (:root and [data-theme="night"]). Marble is [data-theme="marble"].
+  data-theme works on <html> or on any section, and sections can nest: every theme rule redeclares
+  all of its roles, so the nearest data-theme ancestor wins.
+  The file ends with the focus ripple rules (class .ivn-focus-ripple).
+*/
+
+:root {
+  /* Colour primitives. Components use theme roles, never these. */
+  --color-void: #05090F;
+  --color-abyss: #0B1526;
+  --color-deep: #1A2D4F;
+  --color-stone: #5C554C;
+  --color-sand: #D6C9B4;
+  --color-bronze: #7D5D2E;
+  --color-gold: #C8A46E;
+  --color-ivory: #F4EFE7;
+  --color-sand-dim: #AB9F8B;
+  --color-sand-bright: #E5D8C2;
+  --color-sand-shade: #BAAD99;
+  --color-stone-light: #6F685E;
+  --color-stone-deep: #554E46;
+  --color-stone-shade: #484239;
+  --color-bronze-deep: #684919;
+  --color-gold-bright: #F1CC95;
+  --color-ivory-shade: #E8E0D2;
+  --color-leaf-bright: #61AA72;
+  --color-leaf-deep: #005926;
+  --color-leaf-pale: #A7DCB1;
+  --color-ember-bright: #CE8D51;
+  --color-ember-deep: #734003;
+  --color-ember-pale: #F8C69B;
+  --color-azure-bright: #5BA0D9;
+  --color-azure-deep: #035081;
+  --color-azure-pale: #A4D5FF;
+  --color-garnet-bright: #DB827C;
+  --color-garnet-deep: #862F2D;
+  --color-garnet-pale: #FFC0B9;
+  --color-chart-night-mono-1: #8D6B33;
+  --color-chart-night-mono-2: #A6824B;
+  --color-chart-night-mono-3: #BF9A62;
+  --color-chart-night-mono-4: #D8B27A;
+  --color-chart-night-mono-5: #F1CC95;
+  --color-chart-night-analog-1: #C29647;
+  --color-chart-night-analog-2: #9F5531;
+  --color-chart-night-analog-3: #7C8F32;
+  --color-chart-marble-mono-1: #506FA3;
+  --color-chart-marble-mono-2: #395688;
+  --color-chart-marble-mono-3: #223E6E;
+  --color-chart-marble-mono-4: #0D2755;
+  --color-chart-marble-mono-5: #0B1526;
+  --color-chart-marble-analog-1: #02789D;
+  --color-chart-marble-analog-2: #3F40A6;
+  --color-chart-marble-analog-3: #8C58C0;
+
+  /* Breakpoints (min-width). CSS variables cannot be used in media queries; these are for reference and JS. */
+  --breakpoint-sm: 641px;
+  --breakpoint-md: 960px;
+  --breakpoint-lg: 1280px;
+
+  /* Borders */
+  --border-width-hairline: 1px;
+  --border-width-strong: 2px;
+
+  /* Focus ring */
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --focus-style: solid;
+
+  /* Opacity */
+  --opacity-disabled: 0.45;
+  --opacity-backdrop: 0.85;
+
+  /* Layers */
+  --z-base: 0;
+  --z-raised: 1;
+  --z-sticky: 100;
+  --z-header: 200;
+  --z-overlay: 1000;
+  --z-modal: 1100;
+  --z-toast: 1200;
+  --z-tooltip: 1300;
+
+  /* stroke */
+  --stroke-icon-regular: 2;
+  --stroke-icon-fine: 1.5;
+
+  /* Motion (CSS only) */
+  --motion-duration-instant: 0ms;
+  --motion-duration-fast: 120ms;
+  --motion-duration-base: 200ms;
+  --motion-duration-slow: 320ms;
+  --motion-duration-reveal: 700ms;
+  --motion-duration-stagger: 80ms;
+  --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-easing-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-easing-in: cubic-bezier(0.4, 0, 1, 1);
+  --motion-easing-linear: cubic-bezier(0, 0, 1, 1);
+  --motion-reveal-distance: 8px;
+  --motion-reveal-max-items: 3;
+  --motion-reveal-scroll-range: 160px;
+  --motion-focus-ripple-duration: 3600ms;
+  --motion-focus-ripple-iterations: infinite;
+  --motion-focus-ripple-layers: 2;
+  --motion-focus-ripple-spread: 18px;
+  --motion-focus-ripple-width: 1px;
+  --motion-focus-ripple-opacity-start: 0.5625;
+  --motion-focus-ripple-opacity-end: 0;
+  --motion-spinner-duration: 1000ms;
+  --motion-celestial-drift-duration-a: 89000ms;
+  --motion-celestial-drift-duration-b: 127000ms;
+  --motion-celestial-drift-distance: 32px;
+  --motion-celestial-drift-easing: cubic-bezier(0.37, 0, 0.63, 1);
+  --motion-calm-dust-count: 90;
+  --motion-calm-dust-fps: 30;
+  --motion-calm-dust-twinkle: 0.25;
+  --motion-calm-dust-twinkle-period-min: 5000ms;
+  --motion-calm-dust-twinkle-period-max: 9000ms;
+  --motion-calm-dust-accent-share: 0.12;
+  --motion-calm-dust-far-share: 0.55;
+  --motion-calm-dust-far-radius-min: 0.7px;
+  --motion-calm-dust-far-radius-max: 1.1px;
+  --motion-calm-dust-far-alpha: 0.5;
+  --motion-calm-dust-far-speed: 3;
+  --motion-calm-dust-far-depth: 0.05;
+  --motion-calm-dust-near-share: 0.45;
+  --motion-calm-dust-near-radius-min: 1.1px;
+  --motion-calm-dust-near-radius-max: 1.7px;
+  --motion-calm-dust-near-alpha: 0.8;
+  --motion-calm-dust-near-speed: 6;
+  --motion-calm-dust-near-depth: 0.15;
+  --motion-calm-line-draw: 1200ms;
+  --motion-calm-line-glint-length: 0.007;
+  --motion-calm-line-glint-travel: 3600ms;
+  --motion-calm-line-glint-rest: 6000ms;
+  --motion-calm-enter-text-distance: 12px;
+  --motion-calm-enter-text-duration: 700ms;
+  --motion-calm-enter-text-stagger: var(--motion-duration-stagger);
+  --motion-calm-enter-rows-distance: 8px;
+  --motion-calm-enter-rows-duration: 500ms;
+  --motion-calm-enter-rows-stagger: 60ms;
+  --motion-calm-enter-cards-distance: 16px;
+  --motion-calm-enter-cards-duration: 800ms;
+  --motion-calm-enter-cards-stagger: 100ms;
+  --motion-calm-enter-tab-distance: 8px;
+  --motion-calm-enter-tab-duration: var(--motion-duration-slow);
+  --motion-calm-enter-tab-stagger: 0ms;
+  --motion-calm-count-duration: 900ms;
+  --motion-calm-grow-duration: 900ms;
+  --motion-calm-depth-range: 160px;
+  --motion-calm-depth-scrub: 600ms;
+  --motion-calm-columns-range: 48px;
+  --motion-calm-columns-speed: 0;
+  --motion-calm-hover-lift: 2px;
+  --motion-calm-hover-duration: var(--motion-duration-base);
+  --motion-calm-press-scale: 0.98;
+  --motion-cinematic-dust-count: 180;
+  --motion-cinematic-dust-fps: 60;
+  --motion-cinematic-dust-twinkle: 0.55;
+  --motion-cinematic-dust-twinkle-period-min: 2500ms;
+  --motion-cinematic-dust-twinkle-period-max: 6000ms;
+  --motion-cinematic-dust-accent-share: 0.2;
+  --motion-cinematic-dust-far-share: 0.45;
+  --motion-cinematic-dust-far-radius-min: 0.6px;
+  --motion-cinematic-dust-far-radius-max: 1px;
+  --motion-cinematic-dust-far-alpha: 0.45;
+  --motion-cinematic-dust-far-speed: 4;
+  --motion-cinematic-dust-far-depth: 0.06;
+  --motion-cinematic-dust-mid-share: 0.35;
+  --motion-cinematic-dust-mid-radius-min: 1px;
+  --motion-cinematic-dust-mid-radius-max: 1.5px;
+  --motion-cinematic-dust-mid-alpha: 0.7;
+  --motion-cinematic-dust-mid-speed: 9;
+  --motion-cinematic-dust-mid-depth: 0.18;
+  --motion-cinematic-dust-near-share: 0.2;
+  --motion-cinematic-dust-near-radius-min: 1.5px;
+  --motion-cinematic-dust-near-radius-max: 2.4px;
+  --motion-cinematic-dust-near-alpha: 0.9;
+  --motion-cinematic-dust-near-speed: 16;
+  --motion-cinematic-dust-near-depth: 0.35;
+  --motion-cinematic-line-draw: 1800ms;
+  --motion-cinematic-line-glint-length: 0.014;
+  --motion-cinematic-line-glint-travel: 2600ms;
+  --motion-cinematic-line-glint-rest: 2200ms;
+  --motion-cinematic-enter-text-distance: 24px;
+  --motion-cinematic-enter-text-duration: 900ms;
+  --motion-cinematic-enter-text-stagger: 120ms;
+  --motion-cinematic-enter-rows-distance: 16px;
+  --motion-cinematic-enter-rows-duration: 600ms;
+  --motion-cinematic-enter-rows-stagger: 80ms;
+  --motion-cinematic-enter-cards-distance: 48px;
+  --motion-cinematic-enter-cards-duration: 1000ms;
+  --motion-cinematic-enter-cards-stagger: 150ms;
+  --motion-cinematic-enter-tab-distance: 16px;
+  --motion-cinematic-enter-tab-duration: 500ms;
+  --motion-cinematic-enter-tab-stagger: 60ms;
+  --motion-cinematic-count-duration: 1600ms;
+  --motion-cinematic-grow-duration: 1400ms;
+  --motion-cinematic-depth-range: 480px;
+  --motion-cinematic-depth-scrub: 1000ms;
+  --motion-cinematic-columns-range: 96px;
+  --motion-cinematic-columns-speed: 14;
+  --motion-cinematic-hover-lift: 4px;
+  --motion-cinematic-hover-duration: var(--motion-duration-slow);
+  --motion-cinematic-press-scale: 0.97;
+  --motion-dust-clearance: 20px;
+  --motion-dust-fade: 12px;
+  --motion-dust-reference-width: 1440px;
+  --motion-dust-reference-height: 900px;
+  --motion-dust-scale-min: 0.35;
+  --motion-dust-scale-max: 1.4;
+  --motion-dust-dpr-max: 2;
+  --motion-dust-zone-interval: 250ms;
+  --motion-scroll-trigger-start: 0.92;
+  --motion-line-hero-delay: 150ms;
+  --motion-line-dot-start: 0.6;
+  --motion-line-glint-jitter: 1500ms;
+  --motion-enter-load-delay: 100ms;
+
+  /* Corner radius */
+  --radius-none: 0px;
+  --radius-surface: 4px;
+  --radius-control: 15px;
+  --radius-pill: 9999px;
+
+  /* Spacing (4px scale, named rhythm, prose flow) */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --space-40: 160px;
+  --space-gutter-sm: 16px;
+  --space-gutter-md: 32px;
+  --space-gutter-lg: 56px;
+  --space-section-sm: 64px;
+  --space-section-md: 96px;
+  --space-section-lg: 128px;
+  --space-hero-top-sm: 64px;
+  --space-hero-bottom-sm: 96px;
+  --space-hero-top-md: 96px;
+  --space-hero-bottom-md: 128px;
+  --space-hero-top-lg: 128px;
+  --space-hero-bottom-lg: 160px;
+  --space-block-sm: 40px;
+  --space-block-lg: 64px;
+  --space-stack-sm: 16px;
+  --space-stack-lg: 24px;
+  --space-inline-sm: 8px;
+  --space-inline-lg: 16px;
+  --space-card-padding-sm: 24px;
+  --space-card-padding-lg: 32px;
+  --space-flow-paragraph: 1em;
+  --space-flow-paragraph-product: 0.75em;
+  --space-flow-heading-before: 1.75em;
+  --space-flow-heading-after: 0.5em;
+
+  /* Sizes */
+  --size-container: 1280px;
+  --size-touch-min: 24px;
+  --size-control-sm: 40px;
+  --size-control-md: 48px;
+  --size-logo-sm: 32px;
+  --size-logo-md: 40px;
+  --size-logo-lg: 64px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-icon-lg: 24px;
+  --size-check-sm: 20px;
+  --size-check-md: 24px;
+  --size-header: 64px;
+  --size-sidenav: 240px;
+  --size-toc: 208px;
+  --size-dialog-sm: 400px;
+  --size-dialog-md: 560px;
+  --size-dialog-lg: 720px;
+  --size-ornament-star: 11px;
+  --size-ornament-arm: 64px;
+
+  /* Font families, weights, variation, synthesis */
+  --font-family-display: Cinzel, Georgia, serif;
+  --font-family-text: "AR One Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-family-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  --font-weight-display-regular: 400;
+  --font-weight-display-medium: 500;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-variation-arrr: 10;
+  --font-synthesis-display: none;
+  --font-synthesis-text: style;
+
+  /* Type scale and roles */
+  --type-ratio-product: 1.2;
+  --type-ratio-editorial: 1.25;
+  --type-base-product: 15px;
+  --type-base-editorial: 18px;
+  --type-step-product-0: 15px;
+  --type-step-product-1: 18px;
+  --type-step-product-2: 22px;
+  --type-step-product-3: 26px;
+  --type-step-product-4: 31px;
+  --type-step-product-5: 37px;
+  --type-step-product--1: 13px;
+  --type-step-editorial-0: 18px;
+  --type-step-editorial-1: 23px;
+  --type-step-editorial-2: 28px;
+  --type-step-editorial-3: 35px;
+  --type-step-editorial-4: 44px;
+  --type-step-editorial-5: 55px;
+  --type-step-editorial-6: 69px;
+  --type-step-editorial--1: 14px;
+  --type-role-editorial-display: clamp(2.5rem, 1.7908rem + 3.1522vw, 4.3125rem);
+  --type-role-editorial-h1: clamp(2.1875rem, 1.6984rem + 2.1739vw, 3.4375rem);
+  --type-role-editorial-h2: clamp(1.75rem, 1.3587rem + 1.7391vw, 2.75rem);
+  --type-role-editorial-h3: 28px;
+  --type-role-editorial-h4: 23px;
+  --type-role-editorial-lede: 23px;
+  --type-role-editorial-body: 18px;
+  --type-role-editorial-label: 14px;
+  --type-role-editorial-caption: 14px;
+  --type-role-editorial-code: 16px;
+  --type-role-product-h1: 31px;
+  --type-role-product-h2: 26px;
+  --type-role-product-h3: 22px;
+  --type-role-product-h4: 18px;
+  --type-role-product-lede: 18px;
+  --type-role-product-body: 15px;
+  --type-role-product-label: 13px;
+  --type-role-product-caption: 13px;
+  --type-role-product-code: 14px;
+  --type-line-height-display: 1.1;
+  --type-line-height-h1: 1.15;
+  --type-line-height-h2: 1.2;
+  --type-line-height-h3: 1.25;
+  --type-line-height-h4: 1.3;
+  --type-line-height-lede: 1.5;
+  --type-line-height-body: 1.65;
+  --type-line-height-body-product: 1.5;
+  --type-line-height-label: 1.4;
+  --type-line-height-caption: 1.45;
+  --type-line-height-code: 1.6;
+  --type-tracking-display: 0.01em;
+  --type-tracking-heading: 0.01em;
+  --type-tracking-heading-small: 0.03em;
+  --type-tracking-body: 0em;
+  --type-tracking-label: 0.01em;
+  --type-tracking-caption: 0em;
+  --type-measure-body: 58ch;
+  --type-measure-body-product: 62ch;
+  --type-measure-lede: 48ch;
+  --type-measure-heading: 22ch;
+  --type-measure-display: 16ch;
+  --type-numeric-default: lining-nums;
+  --type-numeric-tabular: tabular-nums;
+  --type-code-inline-size: 0.9em;
+  --type-link-underline-offset: 0.18em;
+}
+
+:root,
+[data-theme="night"] {
+  /* Flat roles (shadcn-style names), aliases of the page surface */
+  --color-background: var(--color-surface-page-bg);
+  --color-foreground: var(--color-surface-page-fg);
+  --color-card: var(--color-surface-card-bg);
+  --color-card-foreground: var(--color-surface-card-fg);
+  --color-muted: var(--color-surface-plate-bg);
+  --color-muted-foreground: var(--color-surface-page-muted-fg);
+  --color-subtle-foreground: var(--color-surface-page-subtle-fg);
+  --color-accent: var(--color-surface-page-accent);
+  --color-accent-foreground: var(--color-surface-page-fg);
+  --color-border: var(--color-surface-page-border);
+  --color-input: var(--color-surface-page-input);
+  --color-ring: var(--color-surface-page-ring);
+  --color-ring-crest: var(--color-surface-page-ring-crest);
+  --color-primary: var(--color-surface-page-primary);
+  --color-primary-foreground: var(--color-surface-page-primary-fg);
+  --color-primary-hover: var(--color-surface-page-primary-hover);
+  --color-primary-ink: var(--color-surface-page-link);
+  --color-ornament: var(--color-surface-page-ornament);
+  --color-logo: var(--color-surface-page-logo);
+  --color-celestial: var(--color-surface-page-celestial);
+
+  /* Surface "page" and its ink set */
+  --color-surface-page-bg: var(--color-void);
+  --color-surface-page-fg: var(--color-ivory);
+  --color-surface-page-muted-fg: var(--color-sand);
+  --color-surface-page-subtle-fg: var(--color-sand-dim);
+  --color-surface-page-link: var(--color-gold);
+  --color-surface-page-ring: var(--color-gold);
+  --color-surface-page-ring-crest: var(--color-gold-bright);
+  --color-surface-page-border: var(--color-deep);
+  --color-surface-page-input: var(--color-stone-light);
+  --color-surface-page-primary: var(--color-gold-bright);
+  --color-surface-page-primary-fg: var(--color-void);
+  --color-surface-page-primary-hover: var(--color-gold);
+  --color-surface-page-accent: var(--color-abyss);
+  --color-surface-page-ornament: var(--color-gold);
+  --color-surface-page-logo: var(--color-gold);
+  --color-surface-page-celestial: var(--color-deep);
+
+  /* Surface "plate" and its ink set */
+  --color-surface-plate-bg: var(--color-abyss);
+  --color-surface-plate-fg: var(--color-ivory);
+  --color-surface-plate-muted-fg: var(--color-sand);
+  --color-surface-plate-subtle-fg: var(--color-sand-dim);
+  --color-surface-plate-link: var(--color-gold);
+  --color-surface-plate-ring: var(--color-gold);
+  --color-surface-plate-ring-crest: var(--color-gold-bright);
+  --color-surface-plate-border: var(--color-deep);
+  --color-surface-plate-input: var(--color-stone-light);
+  --color-surface-plate-primary: var(--color-gold-bright);
+  --color-surface-plate-primary-fg: var(--color-abyss);
+  --color-surface-plate-primary-hover: var(--color-gold);
+  --color-surface-plate-accent: var(--color-deep);
+  --color-surface-plate-ornament: var(--color-gold);
+  --color-surface-plate-logo: var(--color-gold);
+  --color-surface-plate-celestial: var(--color-deep);
+
+  /* Surface "card" and its ink set */
+  --color-surface-card-bg: var(--color-sand);
+  --color-surface-card-fg: var(--color-abyss);
+  --color-surface-card-muted-fg: var(--color-deep);
+  --color-surface-card-subtle-fg: var(--color-stone-deep);
+  --color-surface-card-link: var(--color-bronze-deep);
+  --color-surface-card-ring: var(--color-bronze-deep);
+  --color-surface-card-ring-crest: var(--color-abyss);
+  --color-surface-card-border: var(--color-sand-shade);
+  --color-surface-card-input: var(--color-stone);
+  --color-surface-card-primary: var(--color-abyss);
+  --color-surface-card-primary-fg: var(--color-ivory);
+  --color-surface-card-primary-hover: var(--color-deep);
+  --color-surface-card-accent: var(--color-sand-bright);
+  --color-surface-card-ornament: var(--color-bronze-deep);
+  --color-surface-card-logo: var(--color-abyss);
+  --color-surface-card-celestial: var(--color-sand);
+
+  /* Status (always with an icon and a label) */
+  --color-status-success-fill: var(--color-leaf-bright);
+  --color-status-success-ink: var(--color-leaf-bright);
+  --color-status-success-on-fill: var(--color-void);
+  --color-status-success-card-fill: var(--color-leaf-deep);
+  --color-status-success-card-ink: var(--color-leaf-deep);
+  --color-status-success-card-on-fill: var(--color-ivory);
+  --color-status-warn-fill: var(--color-ember-bright);
+  --color-status-warn-ink: var(--color-ember-bright);
+  --color-status-warn-on-fill: var(--color-void);
+  --color-status-warn-card-fill: var(--color-ember-deep);
+  --color-status-warn-card-ink: var(--color-ember-deep);
+  --color-status-warn-card-on-fill: var(--color-ivory);
+  --color-status-info-fill: var(--color-azure-bright);
+  --color-status-info-ink: var(--color-azure-bright);
+  --color-status-info-on-fill: var(--color-void);
+  --color-status-info-card-fill: var(--color-azure-deep);
+  --color-status-info-card-ink: var(--color-azure-deep);
+  --color-status-info-card-on-fill: var(--color-ivory);
+  --color-status-danger-fill: var(--color-garnet-bright);
+  --color-status-danger-ink: var(--color-garnet-bright);
+  --color-status-danger-on-fill: var(--color-void);
+  --color-status-danger-card-fill: var(--color-garnet-deep);
+  --color-status-danger-card-ink: var(--color-garnet-deep);
+  --color-status-danger-card-on-fill: var(--color-ivory);
+
+  /* Chart series, fixed order */
+  --color-chart-mono-1: var(--color-chart-night-mono-1);
+  --color-chart-mono-2: var(--color-chart-night-mono-2);
+  --color-chart-mono-3: var(--color-chart-night-mono-3);
+  --color-chart-mono-4: var(--color-chart-night-mono-4);
+  --color-chart-mono-5: var(--color-chart-night-mono-5);
+  --color-chart-analog-1: var(--color-chart-night-analog-1);
+  --color-chart-analog-2: var(--color-chart-night-analog-2);
+  --color-chart-analog-3: var(--color-chart-night-analog-3);
+}
+
+[data-theme="marble"] {
+  /* Flat roles (shadcn-style names), aliases of the page surface */
+  --color-background: var(--color-surface-page-bg);
+  --color-foreground: var(--color-surface-page-fg);
+  --color-card: var(--color-surface-card-bg);
+  --color-card-foreground: var(--color-surface-card-fg);
+  --color-muted: var(--color-surface-plate-bg);
+  --color-muted-foreground: var(--color-surface-page-muted-fg);
+  --color-subtle-foreground: var(--color-surface-page-subtle-fg);
+  --color-accent: var(--color-surface-page-accent);
+  --color-accent-foreground: var(--color-surface-page-fg);
+  --color-border: var(--color-surface-page-border);
+  --color-input: var(--color-surface-page-input);
+  --color-ring: var(--color-surface-page-ring);
+  --color-ring-crest: var(--color-surface-page-ring-crest);
+  --color-primary: var(--color-surface-page-primary);
+  --color-primary-foreground: var(--color-surface-page-primary-fg);
+  --color-primary-hover: var(--color-surface-page-primary-hover);
+  --color-primary-ink: var(--color-surface-page-link);
+  --color-ornament: var(--color-surface-page-ornament);
+  --color-logo: var(--color-surface-page-logo);
+  --color-celestial: var(--color-surface-page-celestial);
+
+  /* Surface "page" and its ink set */
+  --color-surface-page-bg: var(--color-ivory);
+  --color-surface-page-fg: var(--color-abyss);
+  --color-surface-page-muted-fg: var(--color-stone-deep);
+  --color-surface-page-subtle-fg: var(--color-stone-light);
+  --color-surface-page-link: var(--color-bronze);
+  --color-surface-page-ring: var(--color-bronze);
+  --color-surface-page-ring-crest: var(--color-abyss);
+  --color-surface-page-border: var(--color-sand);
+  --color-surface-page-input: var(--color-stone);
+  --color-surface-page-primary: var(--color-abyss);
+  --color-surface-page-primary-fg: var(--color-ivory);
+  --color-surface-page-primary-hover: var(--color-deep);
+  --color-surface-page-accent: var(--color-ivory-shade);
+  --color-surface-page-ornament: var(--color-bronze);
+  --color-surface-page-logo: var(--color-abyss);
+  --color-surface-page-celestial: var(--color-ivory);
+
+  /* Surface "plate" and its ink set */
+  --color-surface-plate-bg: var(--color-sand);
+  --color-surface-plate-fg: var(--color-abyss);
+  --color-surface-plate-muted-fg: var(--color-deep);
+  --color-surface-plate-subtle-fg: var(--color-stone-deep);
+  --color-surface-plate-link: var(--color-bronze-deep);
+  --color-surface-plate-ring: var(--color-bronze-deep);
+  --color-surface-plate-ring-crest: var(--color-abyss);
+  --color-surface-plate-border: var(--color-sand-shade);
+  --color-surface-plate-input: var(--color-stone);
+  --color-surface-plate-primary: var(--color-abyss);
+  --color-surface-plate-primary-fg: var(--color-ivory);
+  --color-surface-plate-primary-hover: var(--color-deep);
+  --color-surface-plate-accent: var(--color-sand-bright);
+  --color-surface-plate-ornament: var(--color-bronze-deep);
+  --color-surface-plate-logo: var(--color-abyss);
+  --color-surface-plate-celestial: var(--color-ivory);
+
+  /* Surface "card" and its ink set */
+  --color-surface-card-bg: var(--color-stone);
+  --color-surface-card-fg: var(--color-ivory);
+  --color-surface-card-muted-fg: var(--color-sand-bright);
+  --color-surface-card-subtle-fg: var(--color-sand-bright);
+  --color-surface-card-link: var(--color-gold-bright);
+  --color-surface-card-ring: var(--color-gold-bright);
+  --color-surface-card-ring-crest: var(--color-ivory);
+  --color-surface-card-border: var(--color-stone-light);
+  --color-surface-card-input: var(--color-sand);
+  --color-surface-card-primary: var(--color-ivory);
+  --color-surface-card-primary-fg: var(--color-abyss);
+  --color-surface-card-primary-hover: var(--color-sand);
+  --color-surface-card-accent: var(--color-stone-shade);
+  --color-surface-card-ornament: var(--color-gold-bright);
+  --color-surface-card-logo: var(--color-ivory);
+  --color-surface-card-celestial: var(--color-stone);
+
+  /* Status (always with an icon and a label) */
+  --color-status-success-fill: var(--color-leaf-deep);
+  --color-status-success-ink: var(--color-leaf-deep);
+  --color-status-success-on-fill: var(--color-ivory);
+  --color-status-success-card-fill: var(--color-leaf-pale);
+  --color-status-success-card-ink: var(--color-leaf-pale);
+  --color-status-success-card-on-fill: var(--color-abyss);
+  --color-status-warn-fill: var(--color-ember-deep);
+  --color-status-warn-ink: var(--color-ember-deep);
+  --color-status-warn-on-fill: var(--color-ivory);
+  --color-status-warn-card-fill: var(--color-ember-pale);
+  --color-status-warn-card-ink: var(--color-ember-pale);
+  --color-status-warn-card-on-fill: var(--color-abyss);
+  --color-status-info-fill: var(--color-azure-deep);
+  --color-status-info-ink: var(--color-azure-deep);
+  --color-status-info-on-fill: var(--color-ivory);
+  --color-status-info-card-fill: var(--color-azure-pale);
+  --color-status-info-card-ink: var(--color-azure-pale);
+  --color-status-info-card-on-fill: var(--color-abyss);
+  --color-status-danger-fill: var(--color-garnet-deep);
+  --color-status-danger-ink: var(--color-garnet-deep);
+  --color-status-danger-on-fill: var(--color-ivory);
+  --color-status-danger-card-fill: var(--color-garnet-pale);
+  --color-status-danger-card-ink: var(--color-garnet-pale);
+  --color-status-danger-card-on-fill: var(--color-abyss);
+
+  /* Chart series, fixed order */
+  --color-chart-mono-1: var(--color-chart-marble-mono-1);
+  --color-chart-mono-2: var(--color-chart-marble-mono-2);
+  --color-chart-mono-3: var(--color-chart-marble-mono-3);
+  --color-chart-mono-4: var(--color-chart-marble-mono-4);
+  --color-chart-mono-5: var(--color-chart-marble-mono-5);
+  --color-chart-analog-1: var(--color-chart-marble-analog-1);
+  --color-chart-analog-2: var(--color-chart-marble-analog-2);
+  --color-chart-analog-3: var(--color-chart-marble-analog-3);
+}
+
+/* Focus ripple. */
+/*
+  Focus ripple. Plain CSS, no JavaScript, no library. Values come from tokens.
+
+  Use:  <button class="ivn-focus-ripple">...</button>
+  - Floor: a solid ring (focus.width, focus.style, surface ring colour, focus.offset) in every frame of
+    :focus-visible. It is the only focus indicator that counts.
+  - Decoration: two thin ring-crest lines keep expanding outward from the outer edge of the ring and
+    fade out while the element has :focus-visible (keyboard focus only).
+    The two lines are one line at two phases, half a cycle apart:
+      ::before = line 1 (animation ivn-focus-ripple, no delay),
+      ::after  = line 2 (the same animation, delay -duration / layers).
+    Each pseudo-element is a still box at the end of the spread (inset -23px, laid out once). The line
+    is a clip-path: shape(evenodd ...) of that box: two rounded rectangles, the outer one k from the
+    box edge and the inner one k + width, with k going from spread to 0. Only clip-path and opacity
+    animate, so there is no layout per frame, and the path is drawn anti-aliased at fractional
+    positions, so the line moves in sub-pixel steps.
+  - The rules for the pseudo-elements sit inside @supports (clip-path: shape(...)). A browser without
+    shape() would fill the whole box with ring-crest; with @supports it shows the solid ring only.
+  - No ripple under prefers-reduced-motion: reduce or forced-colors: active. The solid ring stays.
+  - The ripple sits at z-index -1: above the background of the nearest stacking context, behind the
+    element and its neighbours. So every surface (page, plate, card) must be a stacking context
+    (isolation: isolate). Without that the ripple hides behind the surface background (fails safe).
+  - Ring colours come from the surface the element sits on. They default to the page roles of the
+    nearest data-theme (--color-ring, --color-ring-crest). On another surface set both hooks on that
+    surface, for example on a card:
+      --ivn-focus-ring: var(--color-surface-card-ring);
+      --ivn-focus-ring-crest: var(--color-surface-card-ring-crest);
+  - Rounded hosts set --ivn-host-radius (for example var(--radius-control)). It must be at most half
+    the shortest side of the element: a larger value (a 9999px pill) makes the paths cross, so a pill
+    sets it to half its height.
+  - Hosts with a border set --ivn-host-border to its width (default 0px), so line 1 is born at the outer
+    edge of the solid ring and not in the gap between the host and the ring.
+  - Leave 23px (ring 5px + spread 18px) free of clipping ancestors (overflow other than visible).
+  - Not for elements without pseudo-elements (input, select, textarea, img, iframe), elements that
+    already use ::before or ::after, elements that create their own stacking context, or inline links
+    that wrap over lines: use a plain solid outline in the ring colour there (it passes the Floor).
+  opacity only sets the alpha of a token colour; no colour literal is used.
+  The number of lines (2, motion.focus-ripple.layers) is built into this technique: one line per
+  pseudo-element. The token sets the delay of line 2.
+*/
+
+/* Low specificity, so a host that is already absolute, fixed or sticky keeps its position. */
+:where(.ivn-focus-ripple) {
+  position: relative;
+}
+.ivn-focus-ripple {
+  /* Outer edge of the solid ring (5px), end of the spread (23px), outer radius of a line at birth,
+     and the corner point (= outer radius at the end of the spread; k + radius stays this value).
+     All four are measured from the PADDING edge of the host, where the pseudo-elements are placed,
+     while the solid ring (outline-offset) is measured from the BORDER edge. A host with a border sets
+     --ivn-host-border (default 0px; Button sets border.width.hairline): the border is ADDED to
+     the start, and the padding edge radius is host-radius - border (measured in Chrome).
+     With 0px the four values stay the same, so Logo, Link and the theme switch do not change. */
+  --ivn-ripple-start: calc(var(--focus-offset) + var(--focus-width) + var(--ivn-host-border, 0px));
+  --ivn-ripple-end: calc(var(--ivn-ripple-start) + var(--motion-focus-ripple-spread));
+  --ivn-ripple-r0: calc(var(--ivn-host-radius, 0px) - var(--ivn-host-border, 0px) + var(--ivn-ripple-start));
+  --ivn-ripple-corner: calc(var(--ivn-host-radius, 0px) - var(--ivn-host-border, 0px) + var(--ivn-ripple-end));
+}
+
+/* Floor: the solid ring, shown at once (no transition), in every frame. */
+.ivn-focus-ripple:focus-visible {
+  outline: var(--focus-width) var(--focus-style) var(--ivn-focus-ring, var(--color-ring));
+  outline-offset: var(--focus-offset);
+}
+
+/* One line: outer edge k from the box edge (k = spread -> 0), outer radius r0 -> corner, 1px thick. */
+@keyframes ivn-focus-ripple {
+  from {
+    opacity: var(--motion-focus-ripple-opacity-start);
+    clip-path: shape(
+      evenodd from var(--ivn-ripple-corner) var(--motion-focus-ripple-spread),
+      hline to calc(100% - var(--ivn-ripple-corner)),
+      arc to calc(100% - var(--motion-focus-ripple-spread)) var(--ivn-ripple-corner) of var(--ivn-ripple-r0) cw,
+      vline to calc(100% - var(--ivn-ripple-corner)),
+      arc to calc(100% - var(--ivn-ripple-corner)) calc(100% - var(--motion-focus-ripple-spread)) of
+        var(--ivn-ripple-r0) cw,
+      hline to var(--ivn-ripple-corner),
+      arc to var(--motion-focus-ripple-spread) calc(100% - var(--ivn-ripple-corner)) of var(--ivn-ripple-r0) cw,
+      vline to var(--ivn-ripple-corner),
+      arc to var(--ivn-ripple-corner) var(--motion-focus-ripple-spread) of var(--ivn-ripple-r0) cw,
+      close,
+      move to var(--ivn-ripple-corner) calc(var(--motion-focus-ripple-spread) + var(--motion-focus-ripple-width)),
+      hline to calc(100% - var(--ivn-ripple-corner)),
+      arc to calc(100% - calc(var(--motion-focus-ripple-spread) + var(--motion-focus-ripple-width)))
+        var(--ivn-ripple-corner) of calc(var(--ivn-ripple-r0) - var(--motion-focus-ripple-width)) cw,
+      vline to calc(100% - var(--ivn-ripple-corner)),
+      arc to calc(100% - var(--ivn-ripple-corner))
+        calc(100% - calc(var(--motion-focus-ripple-spread) + var(--motion-focus-ripple-width))) of
+        calc(var(--ivn-ripple-r0) - var(--motion-focus-ripple-width)) cw,
+      hline to var(--ivn-ripple-corner),
+      arc to calc(var(--motion-focus-ripple-spread) + var(--motion-focus-ripple-width))
+        calc(100% - var(--ivn-ripple-corner)) of calc(var(--ivn-ripple-r0) - var(--motion-focus-ripple-width)) cw,
+      vline to var(--ivn-ripple-corner),
+      arc to var(--ivn-ripple-corner) calc(var(--motion-focus-ripple-spread) + var(--motion-focus-ripple-width)) of
+        calc(var(--ivn-ripple-r0) - var(--motion-focus-ripple-width)) cw,
+      close
+    );
+  }
+  to {
+    opacity: var(--motion-focus-ripple-opacity-end);
+    clip-path: shape(
+      evenodd from var(--ivn-ripple-corner) 0px,
+      hline to calc(100% - var(--ivn-ripple-corner)),
+      arc to 100% var(--ivn-ripple-corner) of var(--ivn-ripple-corner) cw,
+      vline to calc(100% - var(--ivn-ripple-corner)),
+      arc to calc(100% - var(--ivn-ripple-corner)) 100% of var(--ivn-ripple-corner) cw,
+      hline to var(--ivn-ripple-corner),
+      arc to 0px calc(100% - var(--ivn-ripple-corner)) of var(--ivn-ripple-corner) cw,
+      vline to var(--ivn-ripple-corner),
+      arc to var(--ivn-ripple-corner) 0px of var(--ivn-ripple-corner) cw,
+      close,
+      move to var(--ivn-ripple-corner) var(--motion-focus-ripple-width),
+      hline to calc(100% - var(--ivn-ripple-corner)),
+      arc to calc(100% - var(--motion-focus-ripple-width)) var(--ivn-ripple-corner) of
+        calc(var(--ivn-ripple-corner) - var(--motion-focus-ripple-width)) cw,
+      vline to calc(100% - var(--ivn-ripple-corner)),
+      arc to calc(100% - var(--ivn-ripple-corner)) calc(100% - var(--motion-focus-ripple-width)) of
+        calc(var(--ivn-ripple-corner) - var(--motion-focus-ripple-width)) cw,
+      hline to var(--ivn-ripple-corner),
+      arc to var(--motion-focus-ripple-width) calc(100% - var(--ivn-ripple-corner)) of
+        calc(var(--ivn-ripple-corner) - var(--motion-focus-ripple-width)) cw,
+      vline to var(--ivn-ripple-corner),
+      arc to var(--ivn-ripple-corner) var(--motion-focus-ripple-width) of
+        calc(var(--ivn-ripple-corner) - var(--motion-focus-ripple-width)) cw,
+      close
+    );
+  }
+}
+
+/* Decoration: ::before = line 1, ::after = line 2 (half a cycle ahead, negative delay, so both lines
+   are already in flight on the first frame). A still box at the end of the spread.
+   @supports is required: without shape() the box would be filled completely. */
+@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
+  .ivn-focus-ripple:focus-visible::before,
+  .ivn-focus-ripple:focus-visible::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: calc(-1 * var(--ivn-ripple-end));
+    background: var(--ivn-focus-ring-crest, var(--color-ring-crest));
+    opacity: var(--motion-focus-ripple-opacity-end);
+    animation: ivn-focus-ripple var(--motion-focus-ripple-duration) var(--motion-easing-linear)
+      var(--motion-focus-ripple-iterations);
+  }
+  .ivn-focus-ripple:focus-visible::after {
+    animation-delay: calc(-1 * var(--motion-focus-ripple-duration) / var(--motion-focus-ripple-layers));
+  }
+}
+
+/* No ripple: reduced motion and forced colours. The solid ring above stays (system colour in forced colours). */
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .ivn-focus-ripple:focus-visible::before,
+  .ivn-focus-ripple:focus-visible::after {
+    content: none;
+  }
+}
+
+/*
+  .ivn-focus-ripple-within: the same ring and ripple on a WRAPPER of a control that
+  has no pseudo-elements (input, select, textarea, checkbox), triggered by :has(:focus-visible) on the wrapper
+  instead of :focus-visible on the element. Same formula, keyframes, @supports, reduced motion and forced
+  colours as .ivn-focus-ripple above, which does not change. The wrapper has no border (the border is on the
+  input), so the default --ivn-host-border 0px is right. Without :has() the rules below are dropped and the
+  component CSS gives the control a plain solid ring (form-field.css A6).
+  Use:  <div class="ivn-field-control ivn-focus-ripple-within"><input class="ivn-field-input" ...></div>
+*/
+:where(.ivn-focus-ripple-within) {
+  position: relative;
+}
+.ivn-focus-ripple-within {
+  --ivn-ripple-start: calc(var(--focus-offset) + var(--focus-width) + var(--ivn-host-border, 0px));
+  --ivn-ripple-end: calc(var(--ivn-ripple-start) + var(--motion-focus-ripple-spread));
+  --ivn-ripple-r0: calc(var(--ivn-host-radius, 0px) - var(--ivn-host-border, 0px) + var(--ivn-ripple-start));
+  --ivn-ripple-corner: calc(var(--ivn-host-radius, 0px) - var(--ivn-host-border, 0px) + var(--ivn-ripple-end));
+}
+.ivn-focus-ripple-within:has(:focus-visible) {
+  outline: var(--focus-width) var(--focus-style) var(--ivn-focus-ring, var(--color-ring));
+  outline-offset: var(--focus-offset);
+}
+@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
+  .ivn-focus-ripple-within:has(:focus-visible)::before,
+  .ivn-focus-ripple-within:has(:focus-visible)::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: calc(-1 * var(--ivn-ripple-end));
+    background: var(--ivn-focus-ring-crest, var(--color-ring-crest));
+    opacity: var(--motion-focus-ripple-opacity-end);
+    animation: ivn-focus-ripple var(--motion-focus-ripple-duration) var(--motion-easing-linear)
+      var(--motion-focus-ripple-iterations);
+  }
+  .ivn-focus-ripple-within:has(:focus-visible)::after {
+    animation-delay: calc(-1 * var(--motion-focus-ripple-duration) / var(--motion-focus-ripple-layers));
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .ivn-focus-ripple-within:has(:focus-visible)::before,
+  .ivn-focus-ripple-within:has(:focus-visible)::after {
+    content: none;
+  }
+}

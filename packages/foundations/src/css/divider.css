@@ -1,0 +1,118 @@
+/*
+  @ivn/foundations/divider.css: Divider.
+  .ivn-divider: a 1px hairline (border, so it stays visible in forced colours) with no margin of its own.
+    <hr class="ivn-divider">                                horizontal line, tone neutral (--color-border);
+    data-tone="ornament"                                    the gold / bronze line (--color-ornament, 3:1);
+    data-orientation="vertical"                             between inline items (always aria-hidden);
+    data-variant="star" + <span class="ivn-divider-star">   arm, four-point star, arm, centred, always tone ornament.
+  A plain <hr> in .ivn-prose (Markdown ---) takes the same line, and the Prose flow puts
+  space.flow.heading-before on both sides of it. In Prose, lines stop at the reading measure (--ivn-type-measure)
+  and the star is centred on the reading column. Hooks: --ivn-divider-color, --ivn-divider-span.
+  Load order: fonts.css, tokens.css, theme.css, typography.css, layout.css, then this file (part A5 must come after
+  the Prose flow rules in typography.css).
+  No hex. Literals: 0, 0px, 1, 2, 38%, 50%, 62%, 100% and 1em.
+*/
+
+/* A1. Horizontal line (default) and the plain line in Prose (Markdown `---` without a class).
+   Margin reset in :where(): Stack (`.ivn-stack > *`) and the Prose flow still win, the UA hr (0.5em auto) loses. */
+:where(.ivn-divider, .ivn-prose > hr) {
+  margin: 0;
+}
+:is(.ivn-divider, .ivn-prose > hr) {
+  --ivn-divider-color: var(--color-border);
+  box-sizing: content-box;
+  display: block;
+  block-size: 0;
+  padding: 0;
+  border: 0;
+  border-block-start: var(--border-width-hairline) solid currentColor;
+  color: var(--ivn-divider-color);
+  background: none;
+  overflow: visible;
+}
+
+/* A2. Ornament tone: a gold (Night) / bronze (Marble) line, mapped again per surface by theme.css.
+   Passes 3:1 on all six surfaces, so it may be the only marker of a structure. */
+.ivn-divider[data-tone='ornament'] {
+  --ivn-divider-color: var(--color-ornament);
+}
+
+/* A3. Vertical: between inline items (Stack row, flex). Always decorative (aria-hidden).
+   In flex: as tall as the row (align-self stretch). In plain text: 1em, centered on the line. */
+.ivn-divider[data-orientation='vertical'] {
+  display: inline-block;
+  inline-size: 0;
+  block-size: auto;
+  min-block-size: 1em;
+  align-self: stretch;
+  vertical-align: middle;
+  border-block-start: 0;
+  border-inline-start: var(--border-width-hairline) solid currentColor;
+}
+
+/* A4. Star ornament: arm - star - arm, centered, always ornament tone.
+   Markup: <div class="ivn-divider" data-variant="star" ...><span class="ivn-divider-star"></span></div>.
+   margin-inline auto (block, grid) + justify-self/align-self center (grid, flex) = centered in every container.
+   Specificity (0,2,0) beats `.ivn-stack > * { margin: 0 }`.
+   --ivn-divider-span: the full width of the ornament (arm + gap + star + gap + arm), reused in A5. */
+.ivn-divider[data-variant='star'] {
+  --ivn-divider-color: var(--color-ornament);
+  --ivn-divider-span: calc(2 * var(--size-ornament-arm) + 2 * var(--space-2) + var(--size-ornament-star));
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  inline-size: var(--ivn-divider-span);
+  max-inline-size: 100%;
+  block-size: auto;
+  border: 0;
+  margin-inline: auto;
+  justify-self: center;
+  align-self: center;
+}
+.ivn-divider[data-variant='star']::before,
+.ivn-divider[data-variant='star']::after {
+  content: '';
+  flex: 1 1 0;
+  min-inline-size: 0;
+  border-block-start: var(--border-width-hairline) solid currentColor;
+}
+/* Four-point star: an 8-point polygon, tips at the middle of the four sides of the box, inner corners at 38%/62%
+   (inner radius 12% x root 2 = 17% of the outer radius 50%: slim, sharp arms, straight sides).
+   Flat currentColor fill; no radius, shadow, gradient, or animation. An odd size (11px), so the 1px line
+   passes exactly through the middle row of the star and its left and right tips line up with the arms. */
+.ivn-divider-star {
+  flex: none;
+  inline-size: var(--size-ornament-star);
+  block-size: var(--size-ornament-star);
+  background-color: currentColor;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+/* A5. Spacing in Prose: a thematic break gives the same space as the space before a heading, on both sides.
+   Loaded after typography.css, so it wins over `.ivn-prose > * + *` and heading rules of the same weight. */
+.ivn-prose > :is(hr, .ivn-divider),
+.ivn-prose > :is(hr, .ivn-divider) + * {
+  margin-block-start: var(--space-flow-heading-before);
+}
+/* In Prose, the divider follows the reading column (the paragraph measure, --ivn-type-measure from typography.css),
+   not the container width: the line stops at the text edge and the star sits in the middle of the text column. In a
+   container narrower than the measure, min() uses 100%, so it is the same as outside Prose. */
+.ivn-prose > :is(hr, .ivn-divider:not([data-variant='star'])) {
+  max-inline-size: var(--ivn-type-measure);
+}
+.ivn-prose > .ivn-divider[data-variant='star'] {
+  margin-inline: max(0px, (min(100%, var(--ivn-type-measure)) - var(--ivn-divider-span)) / 2) auto;
+}
+
+/* A6. Forced colors: the browser forces border lines to a system color; a star with a background would become
+   Canvas (invisible), so the star opts out of forcing and uses an explicit CanvasText (clip-path stays). */
+@media (forced-colors: active) {
+  :is(.ivn-divider, .ivn-prose > hr) {
+    color: CanvasText;
+  }
+  .ivn-divider-star {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}

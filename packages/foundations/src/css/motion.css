@@ -1,0 +1,260 @@
+/*
+  @ivn/foundations/motion.css: atmosphere motion, parts A0 to A7. Not part of the core CSS: load it
+  only on pages that use motion, after the package CSS (tokens, theme, button, surface, celestial):
+    <link rel="stylesheet" href=".../motion.css">
+  The script side is @ivn/foundations/motion (React) or motion.global.js (plain HTML). Without the script
+  nothing here hides content.
+*/
+
+/* A0. Level. An attribute on <html> (the whole page) or on one section (motion of that section's content only;
+   the dust always follows <html>). No attribute = calm. */
+:root,
+[data-motion-level='calm'] {
+  --ivn-motion-lift: var(--motion-calm-hover-lift);
+  --ivn-motion-press-scale: var(--motion-calm-press-scale);
+  --ivn-motion-hover-duration: var(--motion-calm-hover-duration);
+}
+[data-motion-level='cinematic'] {
+  --ivn-motion-lift: var(--motion-cinematic-hover-lift);
+  --ivn-motion-press-scale: var(--motion-cinematic-press-scale);
+  --ivn-motion-hover-duration: var(--motion-cinematic-hover-duration);
+}
+
+/* A1. Dust canvas. Made by the script only with <body data-motion-dust>. Fixed to the screen, above the <html>
+   background, below the content (main and footer have z raised). Opaque surfaces (plate, card, header, themed
+   sections) cover it, so the dust only shows on the page background. Without the script there is no canvas.
+   The script reads the colors from hooks on :root (getComputedStyle), per theme:
+   Night  far muted-foreground (sand), near foreground (ivory), accent ornament (gold).
+   Marble far muted-foreground (stone-deep), near ornament (bronze), accent ornament (bronze). */
+:root,
+[data-theme='night'] {
+  --ivn-motion-dust-far: var(--color-muted-foreground);
+  --ivn-motion-dust-near: var(--color-foreground);
+  --ivn-motion-dust-accent: var(--color-ornament);
+}
+[data-theme='marble'] {
+  --ivn-motion-dust-far: var(--color-muted-foreground);
+  --ivn-motion-dust-near: var(--color-ornament);
+  --ivn-motion-dust-accent: var(--color-ornament);
+}
+.ivn-motion-dust {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: var(--z-base);
+  pointer-events: none;
+}
+body[data-motion-dust] > :where(main, footer) {
+  position: relative;
+  z-index: var(--z-raised);
+}
+
+/* A2. Lines. A decorative SVG (aria-hidden, focusable=false) only in zones without text. The base path is always
+   visible (also without the script). The glint is not drawn without the script (dasharray 0); the script sets its
+   length and offset. */
+.ivn-motion-line-base {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.ivn-motion-line-glint {
+  fill: none;
+  stroke: var(--color-ornament);
+  stroke-width: 1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 0 100000;
+}
+.ivn-motion-focus-dot {
+  fill: var(--color-ornament);
+}
+/* A hairline drawn from the start side (data-motion-draw on a non-SVG element = scaleX from 0). */
+.ivn-motion-rule {
+  display: block;
+  block-size: 0;
+  border: 0;
+  border-block-start: var(--border-width-hairline) solid var(--color-border);
+  margin: 0;
+  transform-origin: 0 50%;
+}
+.ivn-motion-rule:dir(rtl),
+:where([dir='rtl']) .ivn-motion-rule {
+  transform-origin: 100% 50%;
+}
+.ivn-motion-rule[data-tone='ornament'] {
+  border-block-start-color: var(--color-ornament);
+  inline-size: var(--space-16);
+}
+
+/* A3. Content. Counting numbers: the width is reserved from the final value (the script sets --ivn-motion-ch), so
+   counting up shifts nothing. Layered columns: without motion = a plain grid, every card visible. */
+[data-motion-count] {
+  display: inline-block;
+  min-inline-size: calc(var(--ivn-motion-ch, 0) * 1ch);
+  font-variant-numeric: tabular-nums;
+}
+.ivn-motion-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+.ivn-motion-column,
+.ivn-motion-track {
+  display: grid;
+  gap: var(--space-4);
+}
+/* Only while columns run by themselves (cinematic, >= 641px): fixed height = the natural height when built, a hard
+   cut with no fade (text is never half transparent). The script sets data-motion-marquee and makes clones
+   aria-hidden + inert. */
+.ivn-motion-columns[data-motion-marquee] {
+  block-size: var(--ivn-motion-column-height);
+  overflow: clip;
+}
+.ivn-motion-columns[data-motion-marquee] .ivn-motion-column {
+  align-content: start;
+}
+
+/* A4. Touch response. Interactive elements only, one effect per kind of element, ease-out with no overshoot,
+   transform and color only.
+   - data-motion-hover="lift" (clickable card: .ivn-surface + .ivn-surface-link in the title): rises + ornament border; press: scale.
+   - data-motion-hover="underline" (list links): the underline draws from the start side.
+   - .ivn-button: press = scale. */
+[data-motion-hover='underline'] {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% var(--border-width-hairline);
+}
+[data-motion-hover='underline']:dir(rtl),
+:where([dir='rtl']) [data-motion-hover='underline'] {
+  background-position: 100% 100%;
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .ivn-surface[data-motion-hover='lift'] {
+    transition-property: transform, border-color;
+    transition-duration: var(--ivn-motion-hover-duration);
+    transition-timing-function: var(--motion-easing-out);
+  }
+  [data-motion-hover='underline'] {
+    transition: background-size var(--ivn-motion-hover-duration) var(--motion-easing-out);
+  }
+  .ivn-button {
+    transition-property: transform, background-color, color, border-color;
+    transition-duration: var(--motion-duration-fast);
+    transition-timing-function: var(--motion-easing-out);
+  }
+  @media (hover: hover) {
+    .ivn-surface[data-motion-hover='lift']:hover {
+      transform: translateY(calc(var(--ivn-motion-lift) * -1));
+      border-color: var(--color-ornament);
+    }
+    [data-motion-hover='underline']:hover {
+      background-size: 100% var(--border-width-hairline);
+    }
+  }
+  .ivn-surface[data-motion-hover='lift']:has(.ivn-surface-link:focus-visible) {
+    border-color: var(--color-ornament);
+  }
+  .ivn-button:active:not([aria-disabled='true']) {
+    transform: scale(var(--ivn-motion-press-scale));
+  }
+  .ivn-surface[data-motion-hover='lift']:active {
+    transform: translateY(0) scale(var(--ivn-motion-press-scale));
+  }
+}
+
+/* A5. Handoff with Celestial. While the dust canvas exists, the script sets data-motion-active on <html> and
+   data-motion-celestial="replaced" on every [data-celestial] that sits on the page background (no opaque
+   background of its own up to <body>, the same rule as the zones). There the CSS stars are switched off so they
+   do not double the dust. Sections with their own background (plate, themed sections) are not marked: the canvas
+   is covered there, and the CSS stars stay. The Celestial meridian and arc (section background) are not touched.
+   Without the script, with JavaScript off, or in forced colors: no attribute, Celestial shows as it is (fallback). */
+:root[data-motion-active] [data-celestial][data-motion-celestial='replaced']::before,
+:root[data-motion-active] [data-celestial][data-motion-celestial='replaced']::after {
+  content: none;
+  animation: none;
+}
+/* Programmatic pause (IVNMotion.pause(), no UI): the script sets data-motion-paused on <html>; the drift of the
+   remaining CSS stars (sections with their own background) stops too, so a pause stops all automatic motion. */
+:root[data-motion-paused] [data-celestial]::before,
+:root[data-motion-paused] [data-celestial]::after {
+  animation-play-state: paused;
+}
+
+/* A6. Reduced motion, forced colors, print. The script builds no motion here (the dust is drawn once and stays
+   still, except forced/print: there is no canvas). Extra guarantee: nothing stays hidden even if the script fails
+   halfway. */
+@media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+  [data-motion-enter],
+  [data-motion-enter] > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+@media (forced-colors: active), print {
+  .ivn-motion-dust,
+  .ivn-motion-lines {
+    display: none;
+  }
+}
+
+/* A7. Hero lines. An SVG meridian + orbit that draw in and then carry a glint, a direct child of the hero
+   section (<section class="ivn-section">), in the last 40% of its width. The meridian is at x = 160/400 of the
+   viewBox, so at 60% + 0.4 x 40% = 76% of the section width, the same as the Celestial meridian (celestial.css A4).
+   - One meridian: a section with hero lines uses data-celestial="stars" (not "meridian"). If it keeps
+     "meridian", the Celestial meridian, arc, and dot (section background-image) are switched off here, with or
+     without the script: the SVG replaces them, because its base path is always visible.
+   - Without JS: the base path (border) and the focal dot stay still, like the Celestial meridian. No glint.
+   - < 960px (breakpoint.md): not drawn. At 641-959px the display title and lede pass 60% of the section width
+     (measured at 768px: text up to 624px, SVG from 461px), so phones and tablets use the stars only.
+     Stricter than Celestial (its still meridian shows from 641px).
+   - Forced colors and print: not drawn (like Celestial and A6).
+   - Text zone: the hero content is start-aligned. A line checker found no overlap at 960, 1000, 1024, 1280, 1440
+     (explainer and case study recipes, scrolled 0-600px). Hero content wider than the recipes (long title, a right
+     column) must be checked again. */
+.ivn-section:has(> .ivn-motion-hero-lines) {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.ivn-section[data-celestial='meridian']:has(> .ivn-motion-hero-lines) {
+  background-image: none;
+}
+.ivn-motion-hero-lines {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 40%;
+  block-size: 100%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* RTL: the drawing inside <g class="ivn-motion-hero-lines__art"> is mirrored around the center of the viewBox,
+   so the meridian lands at 24% of the section, like Celestial in RTL. The mirror sits on the <g>, not on the SVG
+   or the paths: GSAP writes transform on the SVG (depth) and on the circle (dot appears), and clears the scale
+   property of what it animates. Without the <g> (v0.1 markup) the drawing is not mirrored.
+   Direction comes through a variable inherited from [dir], next to :dir(rtl), since Lightning CSS rewrites
+   :dir(). */
+.ivn-motion-hero-lines__art {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  scale: var(--ivn-motion-hero-mirror, 1) 1;
+}
+:where([dir='rtl']) {
+  --ivn-motion-hero-mirror: -1;
+}
+:where([dir='ltr']) {
+  --ivn-motion-hero-mirror: 1;
+}
+.ivn-motion-hero-lines:dir(rtl) {
+  --ivn-motion-hero-mirror: -1;
+}
+@media (max-width: 959px), (forced-colors: active), print {
+  .ivn-motion-hero-lines {
+    display: none;
+  }
+}

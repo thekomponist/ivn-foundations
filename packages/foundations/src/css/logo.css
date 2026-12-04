@@ -1,0 +1,74 @@
+/*
+  @ivn/foundations/logo.css: Logo.
+  .ivn-logo[data-size=sm|md|lg][data-tone=ink] (a logo mark as inline SVG) and .ivn-logo-link[aria-current].
+  Load order: theme boot script, fonts.css, tokens.css, theme.css, typography.css, layout.css, then this file.
+  --color-logo per surface lives in theme.css. The @media number (960px = breakpoint.md) is literal
+  because var() does not work in media queries.
+  The IVN mark itself is a trademark of IVN and is not included in this repository (see LICENSE).
+*/
+
+/* A2. Mark. The element is an <svg> with a viewBox and the shapes of your mark.
+   Height from tokens; the width follows the viewBox. No margin: the container gives the spacing.
+   The default size is responsive: sm (32) below 960px, md (40) from 960px. data-size locks one size. */
+.ivn-logo {
+  --ivn-logo-size: var(--size-logo-sm);
+  display: inline-block;
+  flex: none;
+  vertical-align: top;
+  block-size: var(--ivn-logo-size);
+  inline-size: auto;
+  margin: 0;
+  overflow: visible;
+  color: var(--color-logo);
+  fill: currentColor;
+}
+@media (min-width: 960px) {
+  .ivn-logo:not([data-size]) {
+    --ivn-logo-size: var(--size-logo-md);
+  }
+}
+.ivn-logo[data-size='sm'] {
+  --ivn-logo-size: var(--size-logo-sm);
+}
+.ivn-logo[data-size='md'] {
+  --ivn-logo-size: var(--size-logo-md);
+}
+.ivn-logo[data-size='lg'] {
+  --ivn-logo-size: var(--size-logo-lg);
+}
+/* Tone: brand (default) = --color-logo; ink = the text ink of the surface. */
+.ivn-logo[data-tone='ink'] {
+  color: var(--color-foreground);
+}
+
+/* A3. Logo as a link to the home page. The link box = the mark box (no padding), so the left edge of the mark
+   lines up with the content edge (start aligned). Target at least 24 x 32 at the smallest size (WCAG 2.5.8).
+   Focus: also add the class .ivn-focus-ripple (solid ring + ripple). React adds it automatically.
+   Hover and active: no change (the mark color is an anchor color and does not shift). */
+.ivn-logo-link {
+  --ivn-host-radius: var(--radius-surface);
+  display: inline-flex;
+  vertical-align: top;
+  border-radius: var(--radius-surface);
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ivn-logo-link[aria-current='page'] {
+  cursor: default;
+}
+
+/* A4. Forced colors mode (Windows High Contrast): the mark uses a system color, the link uses LinkText.
+   The ink selector is written explicitly: .ivn-logo[data-tone='ink'] in A2 has specificity (0,2,0) and would
+   beat .ivn-logo (0,1,0), so an ink mark would keep its token color.
+   .ivn-logo-link .ivn-logo (0,2,0) comes after it, so it still wins for a mark inside a link. */
+@media (forced-colors: active) {
+  .ivn-logo,
+  .ivn-logo[data-tone='ink'] {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+  .ivn-logo-link .ivn-logo {
+    color: LinkText;
+  }
+}

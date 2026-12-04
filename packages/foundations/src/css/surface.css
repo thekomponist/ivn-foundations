@@ -1,0 +1,137 @@
+/*
+  @ivn/foundations/surface.css: Surface.
+  .ivn-surface with [data-surface=card|plate] (theme surfaces; no attribute = outline) and
+  [data-padding=compact|none]; the clickable card: a.ivn-surface-link.ivn-focus-ripple inside the heading, with
+  an empty span.ivn-surface-link-area[aria-hidden] as its last child.
+  Load order: theme boot script, fonts.css, tokens.css, theme.css, typography.css, layout.css, logo.css,
+  button.css, then this file. Colours come from theme.css (data-surface), not from this file. Every value comes
+  from tokens; the only literals are CSS keywords, 0px and system colours under forced-colors. The 960px in
+  @media is breakpoint.md (var() does not work in media queries).
+*/
+
+/* A1. Shape. The 1px line is always there (also on a card), so all three variants have the same size and the edge
+   stays in forced-colors. Line color = the border of that surface itself (decorative).
+   position: relative = the containing block of the SurfaceLink click area (A4). It makes no stacking context:
+   stacking contexts come only from theme.css (data-surface/data-theme). */
+.ivn-surface {
+  --ivn-surface-padding: var(--space-card-padding-sm);
+  /* Ring color OUTSIDE the card (on the parent surface). An outline does not open a surface, so the inherited
+     ripple hooks already belong to the parent. */
+  --ivn-surface-outer-ring: var(--ivn-focus-ring, var(--color-ring));
+  --ivn-surface-outer-ring-crest: var(--ivn-focus-ring-crest, var(--color-ring-crest));
+  position: relative;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--ivn-surface-padding);
+  border: var(--border-width-hairline) solid var(--color-border);
+  border-radius: var(--radius-surface);
+  transition: border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+/* Plate and card open a surface, so the ripple hooks on this element already belong to that surface
+   (theme.css A3). The ring of a clickable card draws on the parent surface, page or plate.
+   The page role of the nearest theme passes on both (contrast pairs, group "surface outer"). */
+.ivn-surface[data-surface] {
+  --ivn-surface-outer-ring: var(--color-surface-page-ring);
+  --ivn-surface-outer-ring-crest: var(--color-surface-page-ring-crest);
+}
+
+/* A2. Padding: the container gives the spacing. Content adds no margin at the edges. */
+@media (min-width: 960px) {
+  .ivn-surface {
+    --ivn-surface-padding: var(--space-card-padding-lg);
+  }
+}
+.ivn-surface[data-padding='compact'] {
+  --ivn-surface-padding: var(--space-4);
+}
+@media (min-width: 960px) {
+  .ivn-surface[data-padding='compact'] {
+    --ivn-surface-padding: var(--space-6);
+  }
+}
+.ivn-surface[data-padding='none'] {
+  --ivn-surface-padding: 0px;
+}
+.ivn-surface > :first-child {
+  margin-block-start: 0;
+}
+.ivn-surface > :last-child {
+  margin-block-end: 0;
+}
+
+/* A3. Clickable card: ONE main link (usually in the title) whose click area is stretched over the
+   whole card through an empty span inside the link. The link's pseudo-elements belong to the focus ripple,
+   so the click area uses a span, not ::after.
+     <article class="ivn-surface" data-surface="card">
+       <h3 class="ivn-heading"><a class="ivn-surface-link ivn-focus-ripple" href="...">Title<span
+         class="ivn-surface-link-area" aria-hidden="true"></span></a></h3>
+       <p class="ivn-text">...</p>
+     </article>
+   The link is NOT positioned (static), so the area span and both ripple lines are placed against the card:
+   the ring and ripple go around the whole card, with the same hook formula as a button. */
+.ivn-surface-link {
+  --ivn-host-radius: var(--radius-surface);
+  --ivn-host-border: var(--border-width-hairline);
+  --ivn-focus-ring: var(--ivn-surface-outer-ring);
+  --ivn-focus-ring-crest: var(--ivn-surface-outer-ring-crest);
+  position: static;
+  color: inherit;
+  text-decoration-line: none;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: var(--border-width-hairline);
+  text-underline-offset: var(--type-link-underline-offset);
+  text-decoration-skip-ink: auto;
+  cursor: pointer;
+}
+.ivn-surface-link-area {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--radius-surface) - var(--border-width-hairline));
+}
+/* The solid ring is drawn by the area span, around the card: 3px from the card line
+   (the span sits at the padding edge, so offset + line). The ring around the title text is switched off. */
+.ivn-surface-link.ivn-focus-ripple:focus-visible {
+  outline: none;
+}
+.ivn-surface-link:focus-visible > .ivn-surface-link-area {
+  outline: var(--focus-width) var(--focus-style) var(--ivn-focus-ring);
+  outline-offset: calc(var(--focus-offset) + var(--border-width-hairline));
+}
+
+/* A4. Hover and active: the card line becomes ornament (the gold/bronze of that surface) and the title is
+   underlined. The background does NOT change (Marble subtle-fg on ivory-shade is 4.19, a fail). No motion.
+   "Clickable card" = a Surface that holds .ivn-surface-link and does NOT hold another Surface, so a
+   plate that wraps several clickable cards does not light up (a clickable card never holds a Surface). */
+@media (hover: hover) {
+  .ivn-surface:has(.ivn-surface-link):not(:has(.ivn-surface)):hover {
+    border-color: var(--color-ornament);
+  }
+  .ivn-surface:has(.ivn-surface-link):not(:has(.ivn-surface)):hover .ivn-surface-link {
+    text-decoration-line: underline;
+  }
+}
+.ivn-surface:has(.ivn-surface-link:active):not(:has(.ivn-surface)) {
+  border-color: var(--color-ornament);
+}
+.ivn-surface-link:active {
+  text-decoration-line: underline;
+}
+
+/* A5. Reduced motion and forced colors. The ripple is already off through tokens.css; the solid ring stays. */
+@media (prefers-reduced-motion: reduce) {
+  .ivn-surface {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .ivn-surface {
+    border-color: CanvasText;
+  }
+  .ivn-surface:has(.ivn-surface-link):not(:has(.ivn-surface)) {
+    border-color: LinkText;
+  }
+  .ivn-surface-link:focus-visible > .ivn-surface-link-area {
+    outline-color: Highlight;
+  }
+}

@@ -1,0 +1,126 @@
+/*
+  @ivn/foundations/disclosure.css: Disclosure.
+  <details class="ivn-disclosure"> > <summary class="ivn-disclosure-summary ivn-focus-ripple"> > .ivn-disclosure-label
+  + svg.ivn-icon.ivn-disclosure-icon (chevron-down icon), then .ivn-disclosure-content. Native open and close, no
+  JavaScript. data-size="md|sm" on the root locks the size; without it the size follows the type context.
+  Load order: fonts.css, tokens.css, theme.css, typography.css, layout.css, logo.css, button.css, surface.css,
+  icon.css, then this file. The ring and ripple of the summary are .ivn-focus-ripple in tokens.css.
+  Every value comes from tokens; the literals are none, 0, 1em, 180deg, transparent and system colours under
+  forced-colors.
+*/
+
+/* A1. Size follows the type context through the button hooks (--ivn-control-height, --ivn-control-font-size).
+   The context block is repeated as in form-field.css, so the disclosure works without button.css. */
+:root,
+[data-type-context='editorial'] {
+  --ivn-control-height: var(--size-control-md);
+  --ivn-control-font-size: var(--type-role-editorial-body);
+  --ivn-disclosure-content-pad: var(--space-6);
+}
+[data-type-context='product'] {
+  --ivn-control-height: var(--size-control-sm);
+  --ivn-control-font-size: var(--type-role-product-body);
+  --ivn-disclosure-content-pad: var(--space-4);
+}
+.ivn-disclosure[data-size='md'] {
+  --ivn-control-height: var(--size-control-md);
+  --ivn-control-font-size: var(--type-role-editorial-body);
+  --ivn-disclosure-content-pad: var(--space-6);
+}
+.ivn-disclosure[data-size='sm'] {
+  --ivn-control-height: var(--size-control-sm);
+  --ivn-control-font-size: var(--type-role-product-body);
+  --ivn-disclosure-content-pad: var(--space-4);
+}
+
+/* A2. Container: a hairline above and below. Disclosures next to each other share one line
+   (not spacing: the spacing still comes from the container, and next to each other means gap 0 in that container). */
+.ivn-disclosure {
+  border-block: var(--border-width-hairline) solid var(--color-border);
+}
+.ivn-disclosure + .ivn-disclosure {
+  border-block-start: none;
+}
+
+/* A3. Summary row (summary): the browser's built-in button. No built-in triangle marker. */
+.ivn-disclosure-summary {
+  --ivn-host-radius: var(--radius-surface);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  /* One line = exactly the control height: padding = (height - 1lh) / 2 (editorial 11.4px, product 9.5px). */
+  min-block-size: var(--ivn-control-height);
+  padding-block: calc((var(--ivn-control-height) - var(--type-line-height-label) * 1em) / 2);
+  box-sizing: border-box;
+  border-radius: var(--radius-surface);
+  list-style: none;
+  cursor: pointer;
+  color: var(--color-foreground);
+  font-family: var(--font-family-text);
+  font-size: var(--ivn-control-font-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--type-line-height-label);
+  overflow-wrap: anywhere;
+}
+.ivn-disclosure-summary::-webkit-details-marker {
+  display: none;
+}
+.ivn-disclosure-label {
+  min-inline-size: 0;
+  text-decoration-line: none;
+  text-decoration-thickness: var(--border-width-hairline);
+  text-underline-offset: var(--type-link-underline-offset);
+}
+.ivn-disclosure-icon {
+  /* A 1em icon centered on the first line of text: (1lh - 1em) / 2 from the top of the line. */
+  margin-block-start: calc((var(--type-line-height-label) * 1em - 1em) / 2);
+  color: var(--color-muted-foreground);
+  transition-property: transform, color;
+  transition-duration: var(--motion-duration-base);
+  transition-timing-function: var(--motion-easing-standard);
+}
+/* A4. States. Hover only on devices that have hover. */
+@media (hover: hover) {
+  .ivn-disclosure-summary:hover .ivn-disclosure-label {
+    text-decoration-line: underline;
+  }
+  .ivn-disclosure-summary:hover .ivn-disclosure-icon {
+    color: var(--color-primary-ink);
+  }
+}
+.ivn-disclosure[open] > .ivn-disclosure-summary .ivn-disclosure-icon {
+  transform: rotate(180deg);
+}
+
+/* A5. Content: no side padding (aligned with the label), bottom space from the context. */
+.ivn-disclosure-content {
+  padding-block-end: var(--ivn-disclosure-content-pad);
+  color: var(--color-foreground);
+}
+
+/* A6. Reduced motion and forced colors. The ripple is already switched off by tokens.css (.ivn-focus-ripple). */
+@media (prefers-reduced-motion: reduce) {
+  .ivn-disclosure-icon {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .ivn-disclosure,
+  .ivn-disclosure + .ivn-disclosure {
+    border-color: CanvasText;
+  }
+  .ivn-disclosure-icon,
+  .ivn-disclosure-summary:hover .ivn-disclosure-icon {
+    color: CanvasText;
+    stroke: CanvasText;
+  }
+  /* The label in the same system colour as the chevron (Chrome showed it blue); the
+     hover underline follows currentColor. */
+  .ivn-disclosure-summary {
+    color: CanvasText;
+  }
+  .ivn-disclosure-summary:focus-visible {
+    outline-color: Highlight;
+  }
+}
