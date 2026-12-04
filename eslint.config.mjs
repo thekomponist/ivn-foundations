@@ -13,6 +13,10 @@ export default tseslint.config(
       'skill/**',
       'releases/**',
       '**/*.generated.ts',
+      '_site/**',
+      // copies of release files (theme and motion scripts, GSAP), kept unchanged
+      'site/*.global.js',
+      'site/vendor/**',
     ],
   },
   js.configs.recommended,
@@ -25,6 +29,11 @@ export default tseslint.config(
     // page.evaluate callbacks run in the browser
     files: ['scripts/lib/browser.mjs', 'scripts/lib/surface-markup.mjs'],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
+  {
+    // the showcase site's own script runs in the browser
+    files: ['site/**/*.js'],
+    languageOptions: { globals: { ...globals.browser } },
   },
   {
     files: ['packages/foundations/src/**/*.{ts,tsx}'],

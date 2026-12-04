@@ -13,7 +13,8 @@
     "lint": "eslint . && prettier --check . && tsc -p packages/foundations",
     "typecheck": "tsc -p packages/foundations",
     "format": "prettier --write .",
-    "doctor": "node scripts/doctor.mjs"
+    "doctor": "node scripts/doctor.mjs",
+    "pages": "node scripts/pages.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

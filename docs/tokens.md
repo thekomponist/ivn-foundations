@@ -300,8 +300,8 @@ Named rhythm. The suffix `-sm` covers phones and tablets. The suffix `-md` is th
 | --- | --- | --- | --- | --- |
 | `--space-gutter-*` | 16px | 32px | 56px | The sides of the page. |
 | `--space-section-*` | 64px | 96px | 128px | Vertical padding of a section. |
-| `--space-hero-top-*` | 64px | uses sm | 128px | Top of a hero. |
-| `--space-hero-bottom-*` | 96px | uses sm | 160px | Bottom of a hero, larger than the top on purpose. |
+| `--space-hero-top-*` | 64px | 96px | 128px | Top of a hero. |
+| `--space-hero-bottom-*` | 96px | 128px | 160px | Bottom of a hero, larger than the top on purpose. |
 | `--space-block-*` | 40px | uses sm | 64px | Distance between blocks inside a section. |
 | `--space-stack-*` | 16px | uses sm | 24px | Distance between items inside a block. |
 | `--space-inline-*` | 8px | uses sm | 16px | Distance between buttons or tags on one line. |

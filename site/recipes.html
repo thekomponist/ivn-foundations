@@ -1,0 +1,277 @@
+<!doctype html>
+<!--
+  IVN Foundations showcase. Plain HTML with no build step: this page links the package CSS straight from
+  packages/foundations/src, so viewing its source shows how to use the package.
+  All paths are relative, so the site works from any folder, including a subfolder on GitHub Pages.
+-->
+<html lang="en" data-theme="night">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Recipes: IVN Foundations</title>
+    <meta name="description" content="Three complete IVN pages to copy: an explainer, a tool page, and a case study.">
+    <!-- Theme first and blocking: restores Night or Marble before the first frame and wires the theme switch.
+         A copy of dist/theme.global.js from the 0.1.1 release. -->
+    <script src="theme.global.js"></script>
+    <link rel="stylesheet" href="../packages/foundations/src/css/fonts.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/tokens.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/theme.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/typography.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/layout.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/logo.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/button.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/surface.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/icon.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/form-field.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/page-frame.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/disclosure.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/tabs.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/table.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/code-block.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/dialog.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/toast.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/callout.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/celestial.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/divider.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/reveal.css">
+    <!-- The site's own styles: layout of the theme panels and the token samples, tokens only. -->
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="ivn-skip-link ivn-focus-ripple" href="#main">Skip to content</a>
+    <header class="ivn-page-header">
+      <div class="ivn-container ivn-page-header__inner">
+        <div class="ivn-page-header__brand">
+          <a class="ivn-logo-link ivn-focus-ripple" href="./" aria-label="IVN Foundations home"
+            ><svg class="ivn-logo" viewBox="188 114 772 852" height="32" aria-hidden="true" focusable="false">
+              <!-- The IVN mark, from assets/logo/ivn-mark-gold.svg. Its color comes from --color-logo. -->
+              <path d="M936.63,564.53c-7.23,0-13.69,3.28-17.99,8.43h-90.08l-63.9-98.94c-2.27-3.52-6.31-5.52-10.48-5.18 c-4.18,0.34-7.84,2.94-9.52,6.78l-55.32,126.16l-19.13-33.25c-2.27-3.94-6.66-6.18-11.19-5.63c-4.52,0.53-8.3,3.69-9.6,8.05 l-95.47,319.85l-47.15-708.64c-0.38-5.71-4.93-10.25-10.64-10.61c-5.73-0.41-10.8,3.56-11.9,9.18l-81.47,416.01l-53.09-124.64 c-1.76-4.12-5.77-6.84-10.25-6.92c-4.39-0.09-8.6,2.46-10.52,6.51l-49.71,104.87h-47.54c-4-7.18-11.67-12.04-20.47-12.04 c-12.94,0-23.43,10.49-23.43,23.43c0,12.94,10.49,23.43,23.43,23.43c8.81,0,16.47-4.86,20.47-12.04h54.75 c4.4,0,8.41-2.54,10.29-6.51l41.95-88.5l57.7,135.46c1.96,4.6,6.7,7.38,11.67,6.87c4.98-0.52,9.03-4.23,9.99-9.14l71.84-366.84 l45.56,684.73c0.37,5.5,4.62,9.95,10.1,10.56c0.43,0.05,0.86,0.07,1.28,0.07c4.98,0,9.45-3.27,10.91-8.13l105.97-355.05 l17.17,29.84c2.14,3.73,6.24,5.92,10.49,5.69c4.29-0.23,8.09-2.86,9.81-6.8l55.86-127.42l55.77,86.35c2.1,3.25,5.7,5.21,9.57,5.21 h92.19c3.21,9.11,11.87,15.66,22.09,15.66c12.94,0,23.43-10.49,23.43-23.43C960.07,575.02,949.57,564.53,936.63,564.53z"/> <ellipse transform="matrix(0.9871 -0.1602 0.1602 0.9871 -14.8839 81.2469)" cx="496.5" cy="132.94" rx="19" ry="19"/>
+            </svg></a
+          >
+        </div>
+        <nav class="ivn-page-nav" aria-label="Main">
+          <ul class="ivn-page-nav__list" role="list">
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="tokens.html">Tokens</a></li>
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="typography.html">Typography</a></li>
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="components.html">Components</a></li>
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="atmosphere.html">Atmosphere</a></li>
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="recipes.html" aria-current="page">Recipes</a></li>
+          </ul>
+        </nav>
+        <div class="ivn-page-header__actions">
+          <div class="ivn-theme-switch" role="group" aria-label="Theme" data-size="sm">
+            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="night" aria-pressed="true">
+              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Night
+            </button>
+            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="marble" aria-pressed="false">
+              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Marble
+            </button>
+          </div>
+          <button type="button" class="ivn-button ivn-focus-ripple ivn-page-menu-button" data-size="sm" data-icon-only
+                  popovertarget="ivn-page-menu" aria-label="Menu">
+            <span class="ivn-button-icon" data-icon="open" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></span>
+            <span class="ivn-button-icon" data-icon="close" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+          </button>
+        </div>
+      </div>
+      <div class="ivn-page-menu" id="ivn-page-menu" popover>
+        <div class="ivn-container ivn-page-menu__inner">
+          <nav aria-label="Main">
+            <ul class="ivn-navlist" role="list">
+              <li><a class="ivn-navlist__link" href="./">Home</a></li>
+              <li><a class="ivn-navlist__link" href="principles.html">Principles</a></li>
+              <li><a class="ivn-navlist__link" href="tokens.html">Tokens</a></li>
+              <li><a class="ivn-navlist__link" href="typography.html">Typography</a></li>
+              <li><a class="ivn-navlist__link" href="components.html">Components</a></li>
+              <li><a class="ivn-navlist__link" href="atmosphere.html">Atmosphere</a></li>
+              <li><a class="ivn-navlist__link" href="recipes.html" aria-current="page">Recipes</a></li>
+              <li><a class="ivn-navlist__link" href="use.html">Use it</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="ivn-section" aria-labelledby="page-title">
+        <div class="ivn-container">
+          <div class="ivn-stack" data-reveal="enter" data-reveal-stagger>
+            <hgroup class="ivn-stack" data-gap="3">
+              <p class="ivn-label" data-tone="muted">Recipes</p>
+              <h1 class="ivn-heading" id="page-title">Three complete pages to copy</h1>
+            </hgroup>
+            <p class="ivn-text" data-size="lede">A recipe is a whole page built from the components: plain HTML that uses only the package CSS. Open each one live, in Night or Marble.</p>
+            <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/recipes-explainer.md">Read the recipe pages</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ivn-section" aria-labelledby="explainer">
+        <div class="ivn-container">
+          <div class="ivn-split" data-ratio="6-6">
+            <div class="ivn-stack">
+              <hgroup class="ivn-stack" data-gap="2">
+                <p class="ivn-label" data-tone="muted">R-01</p>
+                <h2 class="ivn-heading" id="explainer">Explainer</h2>
+              </hgroup>
+              <p class="ivn-text">A long page read from top to bottom: a hero, sections with a table of contents, tables, code, and a diagram.</p>
+              <div class="ivn-stack" data-direction="row" data-gap="inline">
+                <a class="ivn-button ivn-focus-ripple" href="../preview/recipes/explainer.html">
+                  <span class="ivn-button-label">Open the explainer preview</span>
+                  <span class="ivn-button-icon" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                </a>
+              </div>
+            </div>
+            <div class="ivn-stack">
+              <p class="ivn-label" data-tone="muted">What the page holds</p>
+              <div class="ivn-prose">
+                <ul>
+                  <li>A hero with stars, the moving hero lines, and content that enters on load</li>
+                  <li>A document body with an article and a table of contents from 1280px</li>
+                  <li>Prose sections, a table, a code block, a diagram, and a disclosure</li>
+                  <li>One star divider before the closing section</li>
+                </ul>
+              </div>
+              <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/packages/foundations/recipes/explainer.html">Read the explainer template source</a>
+              <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/recipes-explainer.md">Read the explainer recipe page</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ivn-section" aria-labelledby="tool">
+        <div class="ivn-container">
+          <div class="ivn-split" data-ratio="6-6">
+            <div class="ivn-stack">
+              <hgroup class="ivn-stack" data-gap="2">
+                <p class="ivn-label" data-tone="muted">R-02</p>
+                <h2 class="ivn-heading" id="tool">Tool</h2>
+              </hgroup>
+              <p class="ivn-text">A page where the reader fills in a form, runs it, and reads the result. Status is always written in words.</p>
+              <div class="ivn-stack" data-direction="row" data-gap="inline">
+                <a class="ivn-button ivn-focus-ripple" href="../preview/recipes/tool.html">
+                  <span class="ivn-button-label">Open the tool preview</span>
+                  <span class="ivn-button-icon" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                </a>
+              </div>
+            </div>
+            <div class="ivn-stack">
+              <p class="ivn-label" data-tone="muted">What the page holds</p>
+              <div class="ivn-prose">
+                <ul>
+                  <li>A form on a card with one filled Run button and an outline Clear button</li>
+                  <li>Result states: empty, loading, input error, failed run, and success</li>
+                  <li>A side column with short instructions and keyboard shortcuts</li>
+                  <li>Toasts for the result of a run</li>
+                </ul>
+              </div>
+              <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/packages/foundations/recipes/tool.html">Read the tool template source</a>
+              <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/recipes-tool.md">Read the tool recipe page</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ivn-section" aria-labelledby="case-study">
+        <div class="ivn-container">
+          <div class="ivn-split" data-ratio="6-6">
+            <div class="ivn-stack">
+              <hgroup class="ivn-stack" data-gap="2">
+                <p class="ivn-label" data-tone="muted">R-03</p>
+                <h2 class="ivn-heading" id="case-study">Case study</h2>
+              </hgroup>
+              <p class="ivn-text">A case built around a simulation: a hero, the problem, a slot for your canvas, and tabs for results and method.</p>
+              <div class="ivn-stack" data-direction="row" data-gap="inline">
+                <a class="ivn-button ivn-focus-ripple" href="../preview/recipes/case-study.html">
+                  <span class="ivn-button-label">Open the case study preview</span>
+                  <span class="ivn-button-icon" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                </a>
+              </div>
+            </div>
+            <div class="ivn-stack">
+              <p class="ivn-label" data-tone="muted">What the page holds</p>
+              <div class="ivn-prose">
+                <ul>
+                  <li>A hero with a filled link to the simulation and a link to the method</li>
+                  <li>A plate section in the product type context with the simulation slot</li>
+                  <li>Pause, Reset, and a scenario select; reduced motion starts paused</li>
+                  <li>Tabs for the results table and the method</li>
+                </ul>
+              </div>
+              <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/packages/foundations/recipes/case-study.html">Read the case study template source</a>
+              <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/recipes-case-study.md">Read the case study recipe page</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ivn-section" data-surface="plate" aria-labelledby="copy">
+        <div class="ivn-container">
+          <div class="ivn-stack" data-gap="block">
+            <div class="ivn-stack">
+              <h2 class="ivn-heading" id="copy">Copy a recipe</h2>
+              <p class="ivn-text">
+                A recipe links <code class="ivn-code">../css/</code>, <code class="ivn-code">../theme.global.js</code>, and
+                <code class="ivn-code">../motion.global.js</code>, so it sits one folder below them. Keep this layout, then
+                replace every sample text. Change the content, not the look.
+              </p>
+            </div>
+            <div class="ivn-code-block">
+              <div class="ivn-code-block-bar">
+                <span class="ivn-label ivn-code-block-title" data-tone="muted" id="code-recipe-title">Folder layout</span>
+                <button type="button" class="ivn-button ivn-focus-ripple ivn-code-block-copy" data-variant="ghost" data-size="sm"
+                        aria-describedby="code-recipe-title">
+                  <span class="ivn-button-label">
+                    <span data-copy-show="idle"><span class="ivn-button-icon" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></span>Copy</span>
+                    <span data-copy-show="done"><span class="ivn-button-icon" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Copied</span>
+                    <span data-copy-show="error"><span class="ivn-button-icon" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg></span>Couldn't copy</span>
+                  </span>
+                </button>
+                <span class="ivn-visually-hidden" role="status" data-site-copy-status></span>
+              </div>
+              <pre class="ivn-code-block-pre"><code tabindex="0">your-site/
+  css/                  packages/foundations/src/css
+  fonts/                packages/foundations/src/fonts
+  theme.global.js       the boot script
+  motion.global.js      the motion engine
+  vendor/gsap/          gsap.min.js, ScrollTrigger.min.js
+  pages/
+    explainer.html      packages/foundations/recipes/explainer.html</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ivn-page-footer">
+      <div class="ivn-container">
+        <div class="ivn-stack" data-gap="block">
+          <nav class="ivn-stack" aria-labelledby="footer-pages" data-gap="3">
+            <p class="ivn-label" data-tone="muted" id="footer-pages">All pages</p>
+            <ul class="ivn-stack" role="list" data-direction="row" data-gap="inline">
+              <li><a class="ivn-link" href="./">Home</a></li>
+              <li><a class="ivn-link" href="principles.html">Principles</a></li>
+              <li><a class="ivn-link" href="tokens.html">Tokens</a></li>
+              <li><a class="ivn-link" href="typography.html">Typography</a></li>
+              <li><a class="ivn-link" href="components.html">Components</a></li>
+              <li><a class="ivn-link" href="atmosphere.html">Atmosphere</a></li>
+              <li><a class="ivn-link" href="recipes.html" aria-current="page">Recipes</a></li>
+              <li><a class="ivn-link" href="use.html">Use it</a></li>
+            </ul>
+          </nav>
+          <div class="ivn-stack" data-gap="3">
+            <p class="ivn-text" data-size="caption">
+              IVN Foundations 0.1.1. The code is under the MIT license. The IVN name and mark are trademarks of IVN, and no
+              right to use them is granted.
+            </p>
+            <p class="ivn-text" data-size="caption">
+              <a class="ivn-link" href="https://github.com/thekomponist/ivn-foundations">Source on GitHub</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>

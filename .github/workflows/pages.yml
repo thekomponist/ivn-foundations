@@ -1,0 +1,51 @@
+# Publishes the showcase site to GitHub Pages: https://thekomponist.github.io/ivn-foundations/
+# The site is plain HTML with no build. scripts/pages.mjs only copies files into _site/ (see that file).
+# One-time setup in the repository: Settings > Pages > Build and deployment > Source: GitHub Actions.
+
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'packages/foundations/src/css/**'
+      - 'packages/foundations/src/fonts/**'
+      - 'packages/foundations/recipes/**'
+      - 'scripts/pages.mjs'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Put the site together
+        run: node scripts/pages.mjs _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

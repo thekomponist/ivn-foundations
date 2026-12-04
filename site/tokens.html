@@ -1,0 +1,705 @@
+<!doctype html>
+<!--
+  IVN Foundations showcase. Plain HTML with no build step: this page links the package CSS straight from
+  packages/foundations/src, so viewing its source shows how to use the package.
+  All paths are relative, so the site works from any folder, including a subfolder on GitHub Pages.
+-->
+<html lang="en" data-theme="night">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Tokens: IVN Foundations</title>
+    <meta name="description" content="IVN Foundations tokens: surfaces and ink in Night and Marble, space, corners, motion, and measured contrast.">
+    <!-- Theme first and blocking: restores Night or Marble before the first frame and wires the theme switch.
+         A copy of dist/theme.global.js from the 0.1.1 release. -->
+    <script src="theme.global.js"></script>
+    <link rel="stylesheet" href="../packages/foundations/src/css/fonts.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/tokens.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/theme.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/typography.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/layout.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/logo.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/button.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/surface.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/icon.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/form-field.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/page-frame.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/disclosure.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/tabs.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/table.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/code-block.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/dialog.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/toast.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/callout.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/celestial.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/divider.css">
+    <link rel="stylesheet" href="../packages/foundations/src/css/reveal.css">
+    <!-- The site's own styles: layout of the theme panels and the token samples, tokens only. -->
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="ivn-skip-link ivn-focus-ripple" href="#main">Skip to content</a>
+    <header class="ivn-page-header">
+      <div class="ivn-container ivn-page-header__inner">
+        <div class="ivn-page-header__brand">
+          <a class="ivn-logo-link ivn-focus-ripple" href="./" aria-label="IVN Foundations home"
+            ><svg class="ivn-logo" viewBox="188 114 772 852" height="32" aria-hidden="true" focusable="false">
+              <!-- The IVN mark, from assets/logo/ivn-mark-gold.svg. Its color comes from --color-logo. -->
+              <path d="M936.63,564.53c-7.23,0-13.69,3.28-17.99,8.43h-90.08l-63.9-98.94c-2.27-3.52-6.31-5.52-10.48-5.18 c-4.18,0.34-7.84,2.94-9.52,6.78l-55.32,126.16l-19.13-33.25c-2.27-3.94-6.66-6.18-11.19-5.63c-4.52,0.53-8.3,3.69-9.6,8.05 l-95.47,319.85l-47.15-708.64c-0.38-5.71-4.93-10.25-10.64-10.61c-5.73-0.41-10.8,3.56-11.9,9.18l-81.47,416.01l-53.09-124.64 c-1.76-4.12-5.77-6.84-10.25-6.92c-4.39-0.09-8.6,2.46-10.52,6.51l-49.71,104.87h-47.54c-4-7.18-11.67-12.04-20.47-12.04 c-12.94,0-23.43,10.49-23.43,23.43c0,12.94,10.49,23.43,23.43,23.43c8.81,0,16.47-4.86,20.47-12.04h54.75 c4.4,0,8.41-2.54,10.29-6.51l41.95-88.5l57.7,135.46c1.96,4.6,6.7,7.38,11.67,6.87c4.98-0.52,9.03-4.23,9.99-9.14l71.84-366.84 l45.56,684.73c0.37,5.5,4.62,9.95,10.1,10.56c0.43,0.05,0.86,0.07,1.28,0.07c4.98,0,9.45-3.27,10.91-8.13l105.97-355.05 l17.17,29.84c2.14,3.73,6.24,5.92,10.49,5.69c4.29-0.23,8.09-2.86,9.81-6.8l55.86-127.42l55.77,86.35c2.1,3.25,5.7,5.21,9.57,5.21 h92.19c3.21,9.11,11.87,15.66,22.09,15.66c12.94,0,23.43-10.49,23.43-23.43C960.07,575.02,949.57,564.53,936.63,564.53z"/> <ellipse transform="matrix(0.9871 -0.1602 0.1602 0.9871 -14.8839 81.2469)" cx="496.5" cy="132.94" rx="19" ry="19"/>
+            </svg></a
+          >
+        </div>
+        <nav class="ivn-page-nav" aria-label="Main">
+          <ul class="ivn-page-nav__list" role="list">
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="tokens.html" aria-current="page">Tokens</a></li>
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="typography.html">Typography</a></li>
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="components.html">Components</a></li>
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="atmosphere.html">Atmosphere</a></li>
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="recipes.html">Recipes</a></li>
+          </ul>
+        </nav>
+        <div class="ivn-page-header__actions">
+          <div class="ivn-theme-switch" role="group" aria-label="Theme" data-size="sm">
+            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="night" aria-pressed="true">
+              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Night
+            </button>
+            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="marble" aria-pressed="false">
+              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Marble
+            </button>
+          </div>
+          <button type="button" class="ivn-button ivn-focus-ripple ivn-page-menu-button" data-size="sm" data-icon-only
+                  popovertarget="ivn-page-menu" aria-label="Menu">
+            <span class="ivn-button-icon" data-icon="open" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></span>
+            <span class="ivn-button-icon" data-icon="close" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+          </button>
+        </div>
+      </div>
+      <div class="ivn-page-menu" id="ivn-page-menu" popover>
+        <div class="ivn-container ivn-page-menu__inner">
+          <nav aria-label="Main">
+            <ul class="ivn-navlist" role="list">
+              <li><a class="ivn-navlist__link" href="./">Home</a></li>
+              <li><a class="ivn-navlist__link" href="principles.html">Principles</a></li>
+              <li><a class="ivn-navlist__link" href="tokens.html" aria-current="page">Tokens</a></li>
+              <li><a class="ivn-navlist__link" href="typography.html">Typography</a></li>
+              <li><a class="ivn-navlist__link" href="components.html">Components</a></li>
+              <li><a class="ivn-navlist__link" href="atmosphere.html">Atmosphere</a></li>
+              <li><a class="ivn-navlist__link" href="recipes.html">Recipes</a></li>
+              <li><a class="ivn-navlist__link" href="use.html">Use it</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="ivn-section" aria-labelledby="page-title">
+        <div class="ivn-container">
+          <div class="ivn-stack" data-reveal="enter" data-reveal-stagger>
+            <hgroup class="ivn-stack" data-gap="3">
+              <p class="ivn-label" data-tone="muted">Tokens</p>
+              <h1 class="ivn-heading" id="page-title">The values behind every page</h1>
+            </hgroup>
+            <p class="ivn-text" data-size="lede">
+              Colors, space, corners, and motion, as CSS variables. The color variables change by themselves when the
+              theme changes.
+            </p>
+            <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/tokens.md">Read the full token reference</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ivn-section" aria-labelledby="surfaces">
+        <div class="ivn-container">
+          <div class="ivn-stack" data-gap="block">
+            <div class="ivn-stack">
+              <h2 class="ivn-heading" id="surfaces">Surfaces and ink</h2>
+              <p class="ivn-text">
+                Each theme has three surfaces: page, plate, and card. Every surface owns its ink, so text, links, and lines
+                on it come from the same set. Gold is the accent on Night; Marble uses bronze for the same jobs.
+              </p>
+            </div>
+            <div class="ivn-stack site-example" data-gap="stack">
+              <script type="text/html" data-site-source>
+            <div class="ivn-stack" data-gap="4">
+              <div class="site-swatch ivn-stack" data-gap="3">
+                <p class="ivn-label">Page</p>
+                <p class="ivn-text">
+                  Body text. <span class="site-ink-muted">Muted text.</span>
+                  <span class="site-ink-subtle">Subtle text.</span>
+                  <a class="ivn-link" href="#contrast">Link</a>
+                </p>
+                <ul class="site-chips" role="list">
+                  <li class="site-chip"><span class="site-chip-mark" data-role="ring" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Focus ring</span></li>
+                  <li class="site-chip"><span class="site-chip-mark" data-role="input" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Input line</span></li>
+                  <li class="site-chip"><span class="site-chip-mark" data-role="primary" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Primary fill</span></li>
+                  <li class="site-chip"><span class="site-chip-mark" data-role="ornament" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Ornament</span></li>
+                  <li class="site-chip"><span class="site-chip-mark" data-role="accent" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Hover background</span></li>
+                  <li class="site-chip"><span class="site-chip-mark" data-role="border" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Hairline</span></li>
+                </ul>
+                <div class="ivn-stack" data-direction="row" data-gap="4">
+                  <span class="site-status ivn-text" data-size="caption" data-tone="success"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>Success</span>
+                  <span class="site-status ivn-text" data-size="caption" data-tone="warn"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Warning</span>
+                  <span class="site-status ivn-text" data-size="caption" data-tone="info"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Information</span>
+                  <span class="site-status ivn-text" data-size="caption" data-tone="danger"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>Error</span>
+                </div>
+              </div>
+              <div class="site-swatch ivn-stack" data-gap="3" data-surface="plate">
+                <p class="ivn-label">Plate</p>
+                <p class="ivn-text">
+                  Body text. <span class="site-ink-muted">Muted text.</span>
+                  <span class="site-ink-subtle">Subtle text.</span>
+                  <a class="ivn-link" href="#contrast">Link</a>
+                </p>
+                <ul class="site-chips" role="list">
+                  <li class="site-chip"><span class="site-chip-mark" data-role="ring" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Focus ring</span></li>
+                  <li class="site-chip"><span class="site-chip-mark" data-role="input" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Input line</span></li>
+                  <li class="site-chip"><span class="site-chip-mark" data-role="primary" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Primary fill</span></li>
+                  <li class="site-chip"><span class="site-chip-mark" data-role="ornament" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Ornament</span></li>
+                  <li class="site-chip"><span class="site-chip-mark" data-role="accent" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Hover background</span></li>
+                  <li class="site-chip"><span class="site-chip-mark" data-role="border" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Hairline</span></li>
+                </ul>
+              </div>
+              <div class="site-swatch ivn-stack" data-gap="3" data-surface="card">
+                <p class="ivn-label">Card</p>
+                <p class="ivn-text">
+                  Body text. <span class="site-ink-muted">Muted text.</span>
+                  <span class="site-ink-subtle">Subtle text.</span>
+                  <a class="ivn-link" href="#contrast">Link</a>
+                </p>
+                <ul class="site-chips" role="list">
+                  <li class="site-chip"><span class="site-chip-mark" data-role="ring" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Focus ring</span></li>
+                  <li class="site-chip"><span class="site-chip-mark" data-role="input" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Input line</span></li>
+                  <li class="site-chip"><span class="site-chip-mark" data-role="primary" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Primary fill</span></li>
+                  <li class="site-chip"><span class="site-chip-mark" data-role="ornament" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Ornament</span></li>
+                  <li class="site-chip"><span class="site-chip-mark" data-role="accent" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Hover background</span></li>
+                  <li class="site-chip"><span class="site-chip-mark" data-role="border" aria-hidden="true"></span><span class="ivn-text" data-size="caption">Hairline</span></li>
+                </ul>
+              </div>
+            </div>
+              </script>
+              <div class="ivn-split" data-ratio="6-6" data-align="stretch">
+              <div class="ivn-stack site-panel" data-theme="night">
+                <p class="ivn-label" data-tone="muted">Night</p>
+                <div class="ivn-stack" data-site-render="night"></div>
+              </div>
+              <div class="ivn-stack site-panel" data-theme="marble">
+                <p class="ivn-label" data-tone="muted">Marble</p>
+                <div class="ivn-stack" data-site-render="marble"></div>
+              </div>
+            </div>
+              
+            </div>
+            <div class="ivn-table-wrap">
+              <div class="ivn-table-scroll" role="region" tabindex="0" aria-labelledby="surfaces-caption">
+                <table class="ivn-table">
+                  <caption id="surfaces-caption">Anchor color of each surface</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Surface</th>
+                      <th scope="col">Night</th>
+                      <th scope="col">Marble</th>
+                      <th scope="col">Use for</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">page</th><td>Void</td><td>Ivory</td><td>The page background</td></tr>
+                    <tr><th scope="row">plate</th><td>Abyss</td><td>Sand</td><td>Bands, closing strips, and code blocks</td></tr>
+                    <tr><th scope="row">card</th><td>Sand</td><td>Stone</td><td>Cards. Always the inverse of the page</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ivn-section" aria-labelledby="space">
+        <div class="ivn-container">
+          <div class="ivn-stack" data-gap="block">
+            <div class="ivn-stack">
+              <h2 class="ivn-heading" id="space">Space</h2>
+              <p class="ivn-text">
+                Steps of 4px: <code class="ivn-code">--space-n</code> is n times 4px. The named rhythm changes with the
+                screen width: phones, tablets from 641px, and desktop from 960px.
+              </p>
+            </div>
+            <div class="ivn-split" data-ratio="6-6">
+              <div class="ivn-table-wrap">
+                <div class="ivn-table-scroll" role="region" tabindex="0" aria-labelledby="space-caption">
+                  <table class="ivn-table">
+                    <caption id="space-caption">Space scale</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Variable</th>
+                        <th scope="col" data-align="end">px</th>
+                        <th scope="col">Length</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-1</code></th><td data-align="end" data-numeric="tabular">4</td><td><span class="site-bar" style="inline-size: var(--space-1)"></span></td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-2</code></th><td data-align="end" data-numeric="tabular">8</td><td><span class="site-bar" style="inline-size: var(--space-2)"></span></td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-3</code></th><td data-align="end" data-numeric="tabular">12</td><td><span class="site-bar" style="inline-size: var(--space-3)"></span></td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-4</code></th><td data-align="end" data-numeric="tabular">16</td><td><span class="site-bar" style="inline-size: var(--space-4)"></span></td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-5</code></th><td data-align="end" data-numeric="tabular">20</td><td><span class="site-bar" style="inline-size: var(--space-5)"></span></td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-6</code></th><td data-align="end" data-numeric="tabular">24</td><td><span class="site-bar" style="inline-size: var(--space-6)"></span></td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-7</code></th><td data-align="end" data-numeric="tabular">28</td><td><span class="site-bar" style="inline-size: var(--space-7)"></span></td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-8</code></th><td data-align="end" data-numeric="tabular">32</td><td><span class="site-bar" style="inline-size: var(--space-8)"></span></td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-10</code></th><td data-align="end" data-numeric="tabular">40</td><td><span class="site-bar" style="inline-size: var(--space-10)"></span></td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-12</code></th><td data-align="end" data-numeric="tabular">48</td><td><span class="site-bar" style="inline-size: var(--space-12)"></span></td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-14</code></th><td data-align="end" data-numeric="tabular">56</td><td><span class="site-bar" style="inline-size: var(--space-14)"></span></td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-16</code></th><td data-align="end" data-numeric="tabular">64</td><td><span class="site-bar" style="inline-size: var(--space-16)"></span></td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-20</code></th><td data-align="end" data-numeric="tabular">80</td><td><span class="site-bar" style="inline-size: var(--space-20)"></span></td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-24</code></th><td data-align="end" data-numeric="tabular">96</td><td><span class="site-bar" style="inline-size: var(--space-24)"></span></td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-32</code></th><td data-align="end" data-numeric="tabular">128</td><td><span class="site-bar" style="inline-size: var(--space-32)"></span></td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-40</code></th><td data-align="end" data-numeric="tabular">160</td><td><span class="site-bar" style="inline-size: var(--space-40)"></span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="ivn-table-wrap">
+                <div class="ivn-table-scroll" role="region" tabindex="0" aria-labelledby="rhythm-caption">
+                  <table class="ivn-table">
+                    <caption id="rhythm-caption">Named rhythm in px</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Variables</th>
+                        <th scope="col" data-align="end">Phone</th>
+                        <th scope="col" data-align="end">Tablet</th>
+                        <th scope="col" data-align="end">Desktop</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-gutter-*</code></th><td data-align="end" data-numeric="tabular">16</td><td data-align="end" data-numeric="tabular">32</td><td data-align="end" data-numeric="tabular">56</td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-section-*</code></th><td data-align="end" data-numeric="tabular">64</td><td data-align="end" data-numeric="tabular">96</td><td data-align="end" data-numeric="tabular">128</td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-hero-top-*</code></th><td data-align="end" data-numeric="tabular">64</td><td data-align="end" data-numeric="tabular">96</td><td data-align="end" data-numeric="tabular">128</td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-hero-bottom-*</code></th><td data-align="end" data-numeric="tabular">96</td><td data-align="end" data-numeric="tabular">128</td><td data-align="end" data-numeric="tabular">160</td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-block-*</code></th><td data-align="end" data-numeric="tabular">40</td><td data-align="end" data-numeric="tabular">40</td><td data-align="end" data-numeric="tabular">64</td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-stack-*</code></th><td data-align="end" data-numeric="tabular">16</td><td data-align="end" data-numeric="tabular">16</td><td data-align="end" data-numeric="tabular">24</td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-inline-*</code></th><td data-align="end" data-numeric="tabular">8</td><td data-align="end" data-numeric="tabular">8</td><td data-align="end" data-numeric="tabular">16</td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--space-card-padding-*</code></th><td data-align="end" data-numeric="tabular">24</td><td data-align="end" data-numeric="tabular">24</td><td data-align="end" data-numeric="tabular">32</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ivn-section" aria-labelledby="corners">
+        <div class="ivn-container">
+          <div class="ivn-stack" data-gap="block">
+            <div class="ivn-stack">
+              <h2 class="ivn-heading" id="corners">Corners</h2>
+              <p class="ivn-text">Controls are soft and surfaces are firm. Only controls get the large radius.</p>
+            </div>
+            <ul class="ivn-stack" role="list" data-direction="row" data-gap="8">
+              <li class="ivn-stack" data-gap="2">
+                <span class="site-corner" style="border-radius: var(--radius-none)" aria-hidden="true"></span>
+                <code class="ivn-code">--radius-none</code>
+                <span class="ivn-text" data-size="caption">0px. Plates, bands, tables</span>
+              </li>
+              <li class="ivn-stack" data-gap="2">
+                <span class="site-corner" style="border-radius: var(--radius-surface)" aria-hidden="true"></span>
+                <code class="ivn-code">--radius-surface</code>
+                <span class="ivn-text" data-size="caption">4px. Cards, code blocks, callouts</span>
+              </li>
+              <li class="ivn-stack" data-gap="2">
+                <span class="site-corner" style="border-radius: var(--radius-control)" aria-hidden="true"></span>
+                <code class="ivn-code">--radius-control</code>
+                <span class="ivn-text" data-size="caption">15px. Buttons, inputs, selects</span>
+              </li>
+              <li class="ivn-stack" data-gap="2">
+                <span class="site-corner" style="border-radius: var(--radius-pill)" aria-hidden="true"></span>
+                <code class="ivn-code">--radius-pill</code>
+                <span class="ivn-text" data-size="caption">9999px. Tags, badges, small dots</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="ivn-section" aria-labelledby="motion">
+        <div class="ivn-container">
+          <div class="ivn-stack" data-gap="block">
+            <div class="ivn-stack">
+              <h2 class="ivn-heading" id="motion">Motion</h2>
+              <p class="ivn-text">
+                Motion is CSS only and never carries meaning. Hover changes color, never size. Under the system setting
+                for reduced motion, animation turns off and only the solid focus ring stays.
+              </p>
+            </div>
+            <div class="ivn-split" data-ratio="6-6">
+              <div class="ivn-table-wrap">
+                <div class="ivn-table-scroll" role="region" tabindex="0" aria-labelledby="duration-caption">
+                  <table class="ivn-table">
+                    <caption id="duration-caption">Durations</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Variable</th>
+                        <th scope="col" data-align="end">ms</th>
+                        <th scope="col">Use for</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--motion-duration-instant</code></th><td data-align="end" data-numeric="tabular">0</td><td>No transition</td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--motion-duration-fast</code></th><td data-align="end" data-numeric="tabular">120</td><td>Color and line change on hover</td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--motion-duration-base</code></th><td data-align="end" data-numeric="tabular">200</td><td>Small open and close</td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--motion-duration-slow</code></th><td data-align="end" data-numeric="tabular">320</td><td>Large surface change</td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--motion-duration-reveal</code></th><td data-align="end" data-numeric="tabular">700</td><td>Reveal of headings and paragraphs</td></tr>
+                      <tr><th scope="row" data-nowrap><code class="ivn-code">--motion-duration-stagger</code></th><td data-align="end" data-numeric="tabular">80</td><td>Delay between items in one reveal</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="ivn-stack site-motion" id="motion-sample">
+                <p class="ivn-label" data-tone="muted">Easings</p>
+                <div class="ivn-stack" data-gap="2">
+                  <p class="ivn-text" data-size="caption"><code class="ivn-code">--motion-easing-standard</code>. State changes</p>
+                  <div class="site-track"><span class="site-dot" style="--site-easing: var(--motion-easing-standard)"></span></div>
+                </div>
+                <div class="ivn-stack" data-gap="2">
+                  <p class="ivn-text" data-size="caption"><code class="ivn-code">--motion-easing-out</code>. Entering and reveals</p>
+                  <div class="site-track"><span class="site-dot" style="--site-easing: var(--motion-easing-out)"></span></div>
+                </div>
+                <div class="ivn-stack" data-gap="2">
+                  <p class="ivn-text" data-size="caption"><code class="ivn-code">--motion-easing-in</code>. Leaving</p>
+                  <div class="site-track"><span class="site-dot" style="--site-easing: var(--motion-easing-in)"></span></div>
+                </div>
+                <div class="ivn-stack" data-gap="2">
+                  <p class="ivn-text" data-size="caption"><code class="ivn-code">--motion-easing-linear</code>. Only the focus ripple</p>
+                  <div class="site-track"><span class="site-dot" style="--site-easing: var(--motion-easing-linear)"></span></div>
+                </div>
+                <p class="ivn-text site-motion-note" data-size="caption">
+                  Your system asks for reduced motion, so the dots move without animation.
+                </p>
+                <div class="ivn-stack" data-direction="row">
+                  <button class="ivn-button ivn-focus-ripple" type="button" data-site-motion-play aria-controls="motion-sample">
+                    <span class="ivn-button-label">Move the dots</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ivn-section" aria-labelledby="contrast">
+        <div class="ivn-container">
+          <div class="ivn-stack" data-gap="block">
+            <div class="ivn-stack">
+              <h2 class="ivn-heading" id="contrast">Contrast</h2>
+              <p class="ivn-text">
+                Every pair of ink and background in both themes, with the WCAG 2.2 contrast ratio. Text needs 4.5:1, and
+                UI marks such as rings and input lines need 3:1. Decorative lines have no target.
+              </p>
+              <p class="ivn-text" data-tone="muted">
+                The pairs come from the contrast table in the package (<code class="ivn-code">src/contrast</code>). Each
+                ratio is computed from the expected colors of that table and cut, not rounded, to two decimals.
+              </p>
+            </div>
+            <!-- Ratios: packages/foundations/src/contrast/pairs.generated.ts, computed with contrastRatio from
+                 packages/foundations/src/contrast/color.ts. -->
+            <div class="ivn-tabs">
+              <div class="ivn-tabs-scroll">
+                <div class="ivn-tabs-list" role="tablist" aria-label="Contrast groups">
+                  <button class="ivn-tab" type="button" role="tab" id="contrast-tab-page"
+                          aria-selected="true" aria-controls="contrast-panel-page" tabindex="0">
+                    <span class="ivn-tab-label">Page</span>
+                  </button>
+                  <button class="ivn-tab" type="button" role="tab" id="contrast-tab-plate"
+                          aria-selected="false" aria-controls="contrast-panel-plate" tabindex="-1">
+                    <span class="ivn-tab-label">Plate</span>
+                  </button>
+                  <button class="ivn-tab" type="button" role="tab" id="contrast-tab-card"
+                          aria-selected="false" aria-controls="contrast-panel-card" tabindex="-1">
+                    <span class="ivn-tab-label">Card</span>
+                  </button>
+                  <button class="ivn-tab" type="button" role="tab" id="contrast-tab-status"
+                          aria-selected="false" aria-controls="contrast-panel-status" tabindex="-1">
+                    <span class="ivn-tab-label">Status</span>
+                  </button>
+                  <button class="ivn-tab" type="button" role="tab" id="contrast-tab-other"
+                          aria-selected="false" aria-controls="contrast-panel-other" tabindex="-1">
+                    <span class="ivn-tab-label">Other</span>
+                  </button>
+                </div>
+              </div>
+              <div class="ivn-tabs-panel ivn-focus-ripple" role="tabpanel" id="contrast-panel-page"
+                   aria-labelledby="contrast-tab-page" tabindex="0">
+                <div class="ivn-table-wrap">
+                  <div class="ivn-table-scroll" role="region" tabindex="0" aria-labelledby="contrast-page-caption">
+                    <table class="ivn-table" data-size="sm">
+                      <caption id="contrast-page-caption">Contrast on the page surface</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Ink</th>
+                          <th scope="col">Background</th>
+                          <th scope="col">Kind</th>
+                          <th scope="col" data-align="end">Needs</th>
+                          <th scope="col" data-align="end">Night</th>
+                          <th scope="col" data-align="end">Marble</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">17.43</td><td data-align="end" data-numeric="tabular">15.96</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-muted-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">12.23</td><td data-align="end" data-numeric="tabular">7.15</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-subtle-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">7.66</td><td data-align="end" data-numeric="tabular">4.80</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-link</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">8.54</td><td data-align="end" data-numeric="tabular">5.27</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-accent</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">15.96</td><td data-align="end" data-numeric="tabular">13.94</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-muted-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-accent</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">11.19</td><td data-align="end" data-numeric="tabular">6.24</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-link</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-accent</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">7.82</td><td data-align="end" data-numeric="tabular">4.60</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-ring</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">8.54</td><td data-align="end" data-numeric="tabular">5.27</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-ring-crest</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">13.12</td><td data-align="end" data-numeric="tabular">15.96</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-input</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">3.62</td><td data-align="end" data-numeric="tabular">6.41</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-primary</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">13.12</td><td data-align="end" data-numeric="tabular">15.96</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-primary-hover</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">8.54</td><td data-align="end" data-numeric="tabular">11.97</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-primary-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-primary</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">13.12</td><td data-align="end" data-numeric="tabular">15.96</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-primary-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-primary-hover</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">8.54</td><td data-align="end" data-numeric="tabular">11.97</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-border</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>Decorative</td><td data-align="end" data-numeric="tabular">None</td><td data-align="end" data-numeric="tabular">1.45</td><td data-align="end" data-numeric="tabular">1.42</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-ornament</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">8.54</td><td data-align="end" data-numeric="tabular">5.27</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-logo</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">8.54</td><td data-align="end" data-numeric="tabular">15.96</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="ivn-tabs-panel ivn-focus-ripple" role="tabpanel" id="contrast-panel-plate"
+                   aria-labelledby="contrast-tab-plate" tabindex="0" hidden>
+                <div class="ivn-table-wrap">
+                  <div class="ivn-table-scroll" role="region" tabindex="0" aria-labelledby="contrast-plate-caption">
+                    <table class="ivn-table" data-size="sm">
+                      <caption id="contrast-plate-caption">Contrast on the plate surface</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Ink</th>
+                          <th scope="col">Background</th>
+                          <th scope="col">Kind</th>
+                          <th scope="col" data-align="end">Needs</th>
+                          <th scope="col" data-align="end">Night</th>
+                          <th scope="col" data-align="end">Marble</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">15.96</td><td data-align="end" data-numeric="tabular">11.19</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-muted-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">11.19</td><td data-align="end" data-numeric="tabular">8.40</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-subtle-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">7.01</td><td data-align="end" data-numeric="tabular">5.01</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-link</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">7.82</td><td data-align="end" data-numeric="tabular">5.03</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-accent</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">11.97</td><td data-align="end" data-numeric="tabular">12.99</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-muted-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-accent</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">8.40</td><td data-align="end" data-numeric="tabular">9.74</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-link</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-accent</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">5.86</td><td data-align="end" data-numeric="tabular">5.84</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-ring</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">7.82</td><td data-align="end" data-numeric="tabular">5.03</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-ring-crest</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">12.01</td><td data-align="end" data-numeric="tabular">11.19</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-input</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">3.32</td><td data-align="end" data-numeric="tabular">4.50</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-primary</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">12.01</td><td data-align="end" data-numeric="tabular">11.19</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-primary-hover</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">7.82</td><td data-align="end" data-numeric="tabular">8.40</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-primary-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-primary</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">12.01</td><td data-align="end" data-numeric="tabular">15.96</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-primary-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-primary-hover</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">7.82</td><td data-align="end" data-numeric="tabular">11.97</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-border</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>Decorative</td><td data-align="end" data-numeric="tabular">None</td><td data-align="end" data-numeric="tabular">1.33</td><td data-align="end" data-numeric="tabular">1.35</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-ornament</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">7.82</td><td data-align="end" data-numeric="tabular">5.03</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-logo</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">7.82</td><td data-align="end" data-numeric="tabular">11.19</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="ivn-tabs-panel ivn-focus-ripple" role="tabpanel" id="contrast-panel-card"
+                   aria-labelledby="contrast-tab-card" tabindex="0" hidden>
+                <div class="ivn-table-wrap">
+                  <div class="ivn-table-scroll" role="region" tabindex="0" aria-labelledby="contrast-card-caption">
+                    <table class="ivn-table" data-size="sm">
+                      <caption id="contrast-card-caption">Contrast on the card surface</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Ink</th>
+                          <th scope="col">Background</th>
+                          <th scope="col">Kind</th>
+                          <th scope="col" data-align="end">Needs</th>
+                          <th scope="col" data-align="end">Night</th>
+                          <th scope="col" data-align="end">Marble</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">11.19</td><td data-align="end" data-numeric="tabular">6.41</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-muted-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">8.40</td><td data-align="end" data-numeric="tabular">5.22</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-subtle-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">5.01</td><td data-align="end" data-numeric="tabular">5.22</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-link</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">5.03</td><td data-align="end" data-numeric="tabular">4.83</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-accent</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">12.99</td><td data-align="end" data-numeric="tabular">8.67</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-muted-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-accent</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">9.74</td><td data-align="end" data-numeric="tabular">7.06</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-link</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-accent</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">5.84</td><td data-align="end" data-numeric="tabular">6.53</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-ring</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">5.03</td><td data-align="end" data-numeric="tabular">4.83</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-ring-crest</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">11.19</td><td data-align="end" data-numeric="tabular">6.41</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-input</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">4.50</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-primary</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">11.19</td><td data-align="end" data-numeric="tabular">6.41</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-primary-hover</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">8.40</td><td data-align="end" data-numeric="tabular">4.50</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-primary-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-primary</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">15.96</td><td data-align="end" data-numeric="tabular">15.96</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-primary-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-primary-hover</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">11.97</td><td data-align="end" data-numeric="tabular">11.19</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-border</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>Decorative</td><td data-align="end" data-numeric="tabular">None</td><td data-align="end" data-numeric="tabular">1.35</td><td data-align="end" data-numeric="tabular">1.33</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-ornament</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">5.03</td><td data-align="end" data-numeric="tabular">4.83</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-logo</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">11.19</td><td data-align="end" data-numeric="tabular">6.41</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="ivn-tabs-panel ivn-focus-ripple" role="tabpanel" id="contrast-panel-status"
+                   aria-labelledby="contrast-tab-status" tabindex="0" hidden>
+                <div class="ivn-table-wrap">
+                  <div class="ivn-table-scroll" role="region" tabindex="0" aria-labelledby="contrast-status-caption">
+                    <table class="ivn-table" data-size="sm">
+                      <caption id="contrast-status-caption">Contrast on the status roles</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Ink</th>
+                          <th scope="col">Background</th>
+                          <th scope="col">Kind</th>
+                          <th scope="col" data-align="end">Needs</th>
+                          <th scope="col" data-align="end">Night</th>
+                          <th scope="col" data-align="end">Marble</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-success-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">7.12</td><td data-align="end" data-numeric="tabular">7.46</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-success-fill</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">7.12</td><td data-align="end" data-numeric="tabular">7.46</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-success-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">6.52</td><td data-align="end" data-numeric="tabular">5.23</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-success-fill</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">6.52</td><td data-align="end" data-numeric="tabular">5.23</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-success-on-fill</code></th><td data-nowrap><code class="ivn-code">--color-status-success-fill</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">7.12</td><td data-align="end" data-numeric="tabular">7.46</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-success-card-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">5.23</td><td data-align="end" data-numeric="tabular">4.72</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-success-card-fill</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">5.23</td><td data-align="end" data-numeric="tabular">4.72</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-success-card-on-fill</code></th><td data-nowrap><code class="ivn-code">--color-status-success-card-fill</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">7.46</td><td data-align="end" data-numeric="tabular">11.75</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-warn-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">7.17</td><td data-align="end" data-numeric="tabular">7.44</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-warn-fill</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">7.17</td><td data-align="end" data-numeric="tabular">7.44</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-warn-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">6.57</td><td data-align="end" data-numeric="tabular">5.22</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-warn-fill</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">6.57</td><td data-align="end" data-numeric="tabular">5.22</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-warn-on-fill</code></th><td data-nowrap><code class="ivn-code">--color-status-warn-fill</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">7.17</td><td data-align="end" data-numeric="tabular">7.44</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-warn-card-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">5.22</td><td data-align="end" data-numeric="tabular">4.73</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-warn-card-fill</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">5.22</td><td data-align="end" data-numeric="tabular">4.73</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-warn-card-on-fill</code></th><td data-nowrap><code class="ivn-code">--color-status-warn-card-fill</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">7.44</td><td data-align="end" data-numeric="tabular">11.78</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-info-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">7.10</td><td data-align="end" data-numeric="tabular">7.43</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-info-fill</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">7.10</td><td data-align="end" data-numeric="tabular">7.43</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-info-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">6.50</td><td data-align="end" data-numeric="tabular">5.21</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-info-fill</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">6.50</td><td data-align="end" data-numeric="tabular">5.21</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-info-on-fill</code></th><td data-nowrap><code class="ivn-code">--color-status-info-fill</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">7.10</td><td data-align="end" data-numeric="tabular">7.43</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-info-card-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">5.21</td><td data-align="end" data-numeric="tabular">4.73</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-info-card-fill</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">5.21</td><td data-align="end" data-numeric="tabular">4.73</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-info-card-on-fill</code></th><td data-nowrap><code class="ivn-code">--color-status-info-card-fill</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">7.43</td><td data-align="end" data-numeric="tabular">11.77</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-danger-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">7.12</td><td data-align="end" data-numeric="tabular">7.46</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-danger-fill</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">7.12</td><td data-align="end" data-numeric="tabular">7.46</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-danger-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">6.52</td><td data-align="end" data-numeric="tabular">5.23</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-danger-fill</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">6.52</td><td data-align="end" data-numeric="tabular">5.23</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-danger-on-fill</code></th><td data-nowrap><code class="ivn-code">--color-status-danger-fill</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">7.12</td><td data-align="end" data-numeric="tabular">7.46</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-danger-card-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">5.23</td><td data-align="end" data-numeric="tabular">4.71</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-danger-card-fill</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">5.23</td><td data-align="end" data-numeric="tabular">4.71</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-danger-card-on-fill</code></th><td data-nowrap><code class="ivn-code">--color-status-danger-card-fill</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">7.46</td><td data-align="end" data-numeric="tabular">11.73</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-danger-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-accent</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">6.52</td><td data-align="end" data-numeric="tabular">6.51</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-danger-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-accent</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">4.89</td><td data-align="end" data-numeric="tabular">6.07</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-danger-card-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-accent</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">6.07</td><td data-align="end" data-numeric="tabular">6.38</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="ivn-tabs-panel ivn-focus-ripple" role="tabpanel" id="contrast-panel-other"
+                   aria-labelledby="contrast-tab-other" tabindex="0" hidden>
+                <div class="ivn-table-wrap">
+                  <div class="ivn-table-scroll" role="region" tabindex="0" aria-labelledby="contrast-other-caption">
+                    <table class="ivn-table" data-size="sm">
+                      <caption id="contrast-other-caption">Contrast on the other roles</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Ink</th>
+                          <th scope="col">Background</th>
+                          <th scope="col">Kind</th>
+                          <th scope="col" data-align="end">Needs</th>
+                          <th scope="col" data-align="end">Night</th>
+                          <th scope="col" data-align="end">Marble</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-muted-foreground</code></th><td data-nowrap><code class="ivn-code">--color-muted</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">11.19</td><td data-align="end" data-numeric="tabular">5.01</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-ring</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">7.82</td><td data-align="end" data-numeric="tabular">3.70</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-ring-crest</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">12.01</td><td data-align="end" data-numeric="tabular">11.19</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-ornament</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">8.54</td><td data-align="end" data-numeric="tabular">7.17</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-celestial</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>Decorative</td><td data-align="end" data-numeric="tabular">None</td><td data-align="end" data-numeric="tabular">1.45</td><td data-align="end" data-numeric="tabular">1.00</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-celestial</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">11.97</td><td data-align="end" data-numeric="tabular">15.96</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-muted-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-celestial</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">8.40</td><td data-align="end" data-numeric="tabular">7.15</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-subtle-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-celestial</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">5.26</td><td data-align="end" data-numeric="tabular">4.80</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-link</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-celestial</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">5.86</td><td data-align="end" data-numeric="tabular">5.27</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-ring</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-celestial</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">5.86</td><td data-align="end" data-numeric="tabular">5.27</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-success-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-celestial</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">4.89</td><td data-align="end" data-numeric="tabular">7.46</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-warn-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-celestial</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">4.92</td><td data-align="end" data-numeric="tabular">7.44</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-info-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-celestial</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">4.87</td><td data-align="end" data-numeric="tabular">7.43</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-danger-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-celestial</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">4.89</td><td data-align="end" data-numeric="tabular">7.46</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-page-input</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-celestial</code></td><td>Decorative</td><td data-align="end" data-numeric="tabular">None</td><td data-align="end" data-numeric="tabular">2.49</td><td data-align="end" data-numeric="tabular">6.41</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-celestial</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>Decorative</td><td data-align="end" data-numeric="tabular">None</td><td data-align="end" data-numeric="tabular">1.33</td><td data-align="end" data-numeric="tabular">1.42</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-celestial</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">11.97</td><td data-align="end" data-numeric="tabular">15.96</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-muted-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-celestial</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">8.40</td><td data-align="end" data-numeric="tabular">11.97</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-subtle-fg</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-celestial</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">5.26</td><td data-align="end" data-numeric="tabular">7.15</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-link</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-celestial</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">5.86</td><td data-align="end" data-numeric="tabular">7.17</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-ring</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-celestial</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">5.86</td><td data-align="end" data-numeric="tabular">7.17</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-success-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-celestial</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">4.89</td><td data-align="end" data-numeric="tabular">7.46</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-warn-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-celestial</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">4.92</td><td data-align="end" data-numeric="tabular">7.44</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-info-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-celestial</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">4.87</td><td data-align="end" data-numeric="tabular">7.43</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-status-danger-ink</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-celestial</code></td><td>Text</td><td data-align="end" data-numeric="tabular">4.50</td><td data-align="end" data-numeric="tabular">4.89</td><td data-align="end" data-numeric="tabular">7.46</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-plate-input</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-celestial</code></td><td>Decorative</td><td data-align="end" data-numeric="tabular">None</td><td data-align="end" data-numeric="tabular">2.49</td><td data-align="end" data-numeric="tabular">6.41</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-surface-card-celestial</code></th><td data-nowrap><code class="ivn-code">--color-surface-card-bg</code></td><td>Decorative</td><td data-align="end" data-numeric="tabular">None</td><td data-align="end" data-numeric="tabular">1.00</td><td data-align="end" data-numeric="tabular">1.00</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-chart-mono-1</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">4.07</td><td data-align="end" data-numeric="tabular">4.42</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-chart-mono-1</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">3.72</td><td data-align="end" data-numeric="tabular">3.10</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-chart-mono-2</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">5.62</td><td data-align="end" data-numeric="tabular">6.41</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-chart-mono-2</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">5.14</td><td data-align="end" data-numeric="tabular">4.50</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-chart-mono-3</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">7.61</td><td data-align="end" data-numeric="tabular">9.25</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-chart-mono-3</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">6.97</td><td data-align="end" data-numeric="tabular">6.49</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-chart-mono-4</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">10.04</td><td data-align="end" data-numeric="tabular">12.75</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-chart-mono-4</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">9.19</td><td data-align="end" data-numeric="tabular">8.94</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-chart-mono-5</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">13.12</td><td data-align="end" data-numeric="tabular">15.96</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-chart-mono-5</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">12.01</td><td data-align="end" data-numeric="tabular">11.19</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-chart-analog-1</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">7.36</td><td data-align="end" data-numeric="tabular">4.39</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-chart-analog-1</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">6.73</td><td data-align="end" data-numeric="tabular">3.08</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-chart-analog-2</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">3.62</td><td data-align="end" data-numeric="tabular">7.35</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-chart-analog-2</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">3.32</td><td data-align="end" data-numeric="tabular">5.15</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-chart-analog-3</code></th><td data-nowrap><code class="ivn-code">--color-surface-page-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">5.54</td><td data-align="end" data-numeric="tabular">4.29</td></tr>
+                        <tr><th scope="row" data-nowrap><code class="ivn-code">--color-chart-analog-3</code></th><td data-nowrap><code class="ivn-code">--color-surface-plate-bg</code></td><td>UI mark</td><td data-align="end" data-numeric="tabular">3.00</td><td data-align="end" data-numeric="tabular">5.07</td><td data-align="end" data-numeric="tabular">3.01</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ivn-page-footer">
+      <div class="ivn-container">
+        <div class="ivn-stack" data-gap="block">
+          <nav class="ivn-stack" aria-labelledby="footer-pages" data-gap="3">
+            <p class="ivn-label" data-tone="muted" id="footer-pages">All pages</p>
+            <ul class="ivn-stack" role="list" data-direction="row" data-gap="inline">
+              <li><a class="ivn-link" href="./">Home</a></li>
+              <li><a class="ivn-link" href="principles.html">Principles</a></li>
+              <li><a class="ivn-link" href="tokens.html" aria-current="page">Tokens</a></li>
+              <li><a class="ivn-link" href="typography.html">Typography</a></li>
+              <li><a class="ivn-link" href="components.html">Components</a></li>
+              <li><a class="ivn-link" href="atmosphere.html">Atmosphere</a></li>
+              <li><a class="ivn-link" href="recipes.html">Recipes</a></li>
+              <li><a class="ivn-link" href="use.html">Use it</a></li>
+            </ul>
+          </nav>
+          <div class="ivn-stack" data-gap="3">
+            <p class="ivn-text" data-size="caption">
+              IVN Foundations 0.1.1. The code is under the MIT license. The IVN name and mark are trademarks of IVN, and no
+              right to use them is granted.
+            </p>
+            <p class="ivn-text" data-size="caption">
+              <a class="ivn-link" href="https://github.com/thekomponist/ivn-foundations">Source on GitHub</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>

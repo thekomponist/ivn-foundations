@@ -3,6 +3,9 @@ node_modules/
 coverage/
 package-lock.json
 releases/
+_site/
+site/*.global.js
+site/vendor/
 
 *.md
 *.txt
