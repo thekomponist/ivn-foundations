@@ -63,3 +63,16 @@ test('typography: the prose is trimmed', async ({ page }) => {
   );
   expect(words).toBeLessThan(130);
 });
+
+test('typography: each example folds its HTML into "Show the HTML", closed at first', async ({ page }) => {
+  await openPage(page, 'typography.html');
+  const folds = page.locator('main details.fx-source');
+  await expect(folds).toHaveCount(5);
+  await expect(page.locator('main details.fx-source[open]')).toHaveCount(0);
+  await expect(page.locator('[data-site-render] .fx-source')).toHaveCount(0);
+  const first = folds.first();
+  await expect(first.locator('code[data-site-code]')).toBeHidden();
+  await first.locator('summary').click();
+  await expect(first.locator('code[data-site-code]')).toBeVisible();
+  await expect(first.locator('code[data-site-code]')).toContainText('Sample heading');
+});
