@@ -92,11 +92,16 @@
     }
   }
 
-  // The pointer leans the sphere; it relaxes back when the pointer leaves the window.
+  // The pointer leans the sphere; it relaxes back when the pointer leaves the window. The canvas box is measured
+  // once and again only after a scroll or a resize, not on every pointer move.
+  let box = null;
+  const stale = () => (box = null);
+  window.addEventListener('scroll', stale, { passive: true });
+  window.addEventListener('resize', stale, { passive: true });
   window.addEventListener(
     'pointermove',
     (event) => {
-      const r = canvas.getBoundingClientRect();
+      const r = box || (box = canvas.getBoundingClientRect());
       const nx = Math.max(-1, Math.min(1, (event.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2)));
       const ny = Math.max(-1, Math.min(1, (event.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2)));
       tilt.ty = nx * maxTilt;

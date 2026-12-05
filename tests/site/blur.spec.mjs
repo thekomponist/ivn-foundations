@@ -58,3 +58,27 @@ test('a focused link inside a blurred block is clear', async ({ page }) => {
   await page.locator('#fx-focus-link').focus();
   expect(isClear(await look(page.locator('#fx-focus-block')))).toBe(true);
 });
+
+test('a heading reached through a link is clear, even right under the header', async ({ page }) => {
+  await openPage(page, 'components.html');
+  await page.locator('main nav a[href="#tabs"]').click();
+  await expect(page).toHaveURL(/#tabs$/);
+  // A little further down the jumped-to heading slides under the header, where other headings blur out.
+  await page.mouse.wheel(0, 40);
+  await page.waitForTimeout(300);
+  const heading = page.locator('#tabs');
+  await expect.poll(async () => isClear(await look(heading))).toBe(true);
+});
+
+test('after a resize the blocks are worked out again without a scroll', async ({ page }) => {
+  await openPage(page, 'tokens.html', { width: 1280, height: 800 });
+  const heading = page.locator('#space');
+  await heading.evaluate((el) =>
+    window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - window.innerHeight / 2),
+  );
+  await expect.poll(async () => isClear(await look(heading))).toBe(true);
+  // A much shorter window puts the same heading near its bottom edge, where it should be blurred again.
+  const y = await heading.evaluate((el) => el.getBoundingClientRect().top);
+  await page.setViewportSize({ width: 1280, height: Math.round(y + 40) });
+  await expect.poll(async () => (await look(heading)).filter, { timeout: 4000 }).toMatch(/blur\((?!0px)/);
+});

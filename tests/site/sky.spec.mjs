@@ -61,3 +61,23 @@ test('no console errors with the sky', async ({ page }) => {
   await page.waitForTimeout(300);
   expect(errors).toEqual([]);
 });
+
+test('the sky measures itself once per scroll or resize, not on every pointer move', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__skyRects = 0;
+    const own = HTMLCanvasElement.prototype.getBoundingClientRect;
+    HTMLCanvasElement.prototype.getBoundingClientRect = function () {
+      if (this.matches('canvas[data-fx-sky]') && window.__skyCounting) window.__skyRects += 1;
+      return own.call(this);
+    };
+  });
+  await openPage(page, 'index.html');
+  await page.evaluate(() => (window.__skyCounting = true));
+  for (let i = 0; i < 20; i += 1) await page.mouse.move(200 + i * 20, 300);
+  expect(await page.evaluate(() => window.__skyRects)).toBeLessThanOrEqual(1);
+  await page.mouse.wheel(0, 200);
+  await page.waitForTimeout(200);
+  await page.evaluate(() => (window.__skyRects = 0));
+  for (let i = 0; i < 10; i += 1) await page.mouse.move(300 + i * 20, 250);
+  expect(await page.evaluate(() => window.__skyRects)).toBe(1);
+});

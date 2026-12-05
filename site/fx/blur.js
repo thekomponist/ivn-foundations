@@ -37,8 +37,10 @@
     });
   }
 
+  let values = lengths();
+
   function build() {
-    const values = lengths();
+    values = lengths();
     triggers = blocks.map((el) => {
       apply(el, values);
       return ScrollTrigger.create({
@@ -50,6 +52,14 @@
       });
     });
   }
+
+  // A resize moves every block without a scroll, so the look is worked out again once ScrollTrigger has measured
+  // the new layout (and the lengths again, in case a breakpoint changed them).
+  ScrollTrigger.addEventListener('refresh', () => {
+    if (!triggers.length) return;
+    values = lengths();
+    blocks.forEach((el) => apply(el, values));
+  });
 
   function clear() {
     triggers.forEach((t) => t.kill());

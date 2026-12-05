@@ -170,7 +170,9 @@ body[data-fx-airy] {
   }
 }
 
-/* A5. Blur on scroll ([data-fx-blur], blur.js sets the inline look). Whatever holds focus is always shown clear. */
+/* A5. Blur on scroll ([data-fx-blur], blur.js sets the inline look). A block that is the target of a link (a jump
+   from a table of contents lands it right under the header) or that holds focus is always shown clear. */
+[data-fx-blur]:target,
 [data-fx-blur]:focus-within {
   filter: none !important;
   opacity: 1 !important;
