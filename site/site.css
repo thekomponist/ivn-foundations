@@ -131,25 +131,3 @@
     display: block;
   }
 }
-
-/* Home hero: the meridian orbit drawn as a whole circle. The package draws the arc centered on the bottom edge
-   of the section, so only its upper half shows; here the center moves to the middle of the section and the
-   radius shrinks so the whole circle fits. The focal dot stays where the line meets the top of the circle. */
-@media (min-width: 641px) {
-  .site-hero[data-celestial='meridian'] {
-    --ivn-celestial-orbit: min(17rem, 22vw); /* stays inside the right edge on narrow screens */
-    background-image:
-      radial-gradient(
-        circle at var(--ivn-celestial-x) calc(50% - var(--ivn-celestial-orbit)),
-        var(--ivn-celestial-c) 0 3px,
-        transparent 3.5px
-      ),
-      radial-gradient(
-        circle at var(--ivn-celestial-x) 50%,
-        transparent calc(var(--ivn-celestial-orbit) - 1px),
-        var(--ivn-celestial-c) calc(var(--ivn-celestial-orbit) - 0.5px) calc(var(--ivn-celestial-orbit) + 0.5px),
-        transparent calc(var(--ivn-celestial-orbit) + 1px)
-      ),
-      linear-gradient(var(--ivn-celestial-c), var(--ivn-celestial-c));
-  }
-}

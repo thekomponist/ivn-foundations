@@ -36,6 +36,9 @@
     <link rel="stylesheet" href="../packages/foundations/src/css/reveal.css">
     <!-- The site's own styles: layout of the theme panels and the token samples, tokens only. -->
     <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="fx/fx.css">
+    <script src="fx/core.js" defer></script>
+    <script src="fx/stardust.js" defer></script>
     <script src="site.js" defer></script>
   </head>
   <body>
@@ -306,31 +309,25 @@ npm run doctor -- path/to/page.html</code></pre>
       </section>
     </main>
 
-    <footer class="ivn-page-footer">
+    <footer class="ivn-page-footer fx-footer">
       <div class="ivn-container">
-        <div class="ivn-stack" data-gap="block">
-          <nav class="ivn-stack" aria-labelledby="footer-pages" data-gap="3">
-            <p class="ivn-label" data-tone="muted" id="footer-pages">All pages</p>
-            <ul class="ivn-stack" role="list" data-direction="row" data-gap="inline">
-              <li><a class="ivn-link" href="./">Home</a></li>
-              <li><a class="ivn-link" href="principles.html">Principles</a></li>
-              <li><a class="ivn-link" href="tokens.html">Tokens</a></li>
-              <li><a class="ivn-link" href="typography.html">Typography</a></li>
-              <li><a class="ivn-link" href="components.html">Components</a></li>
-              <li><a class="ivn-link" href="atmosphere.html">Atmosphere</a></li>
-              <li><a class="ivn-link" href="recipes.html">Recipes</a></li>
-              <li><a class="ivn-link" href="use.html" aria-current="page">Use it</a></li>
-            </ul>
-          </nav>
-          <div class="ivn-stack" data-gap="3">
-            <p class="ivn-text" data-size="caption">
-              IVN Foundations 0.1.1. The code is under the MIT license. The IVN name and mark are trademarks of IVN, and no
-              right to use them is granted.
-            </p>
-            <p class="ivn-text" data-size="caption">
-              <a class="ivn-link" href="https://github.com/thekomponist/ivn-foundations">Source on GitHub</a>
-            </p>
-          </div>
+        <canvas class="fx-stardust" data-fx-stardust aria-hidden="true"></canvas>
+        <nav class="fx-footer__nav" aria-label="All pages">
+          <ul class="ivn-text" data-size="caption" role="list">
+            <li><a class="ivn-link" href="./">Home</a></li>
+            <li><a class="ivn-link" href="principles.html">Principles</a></li>
+            <li><a class="ivn-link" href="tokens.html">Tokens</a></li>
+            <li><a class="ivn-link" href="typography.html">Typography</a></li>
+            <li><a class="ivn-link" href="components.html">Components</a></li>
+            <li><a class="ivn-link" href="atmosphere.html">Atmosphere</a></li>
+            <li><a class="ivn-link" href="recipes.html">Recipes</a></li>
+            <li><a class="ivn-link" href="use.html" aria-current="page">Use it</a></li>
+            <li><a class="ivn-link" href="https://github.com/thekomponist/ivn-foundations">GitHub</a></li>
+          </ul>
+        </nav>
+        <div class="fx-footer__legal">
+          <p class="ivn-text fx-footer__license" data-size="caption">Code under the MIT license. The IVN name and mark are not licensed.</p>
+          <p class="ivn-text fx-footer__copyright" data-size="caption">© 2026 · IVN Foundations 0.1.1</p>
         </div>
       </div>
     </footer>

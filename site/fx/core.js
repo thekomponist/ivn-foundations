@@ -1,0 +1,172 @@
+// IVN showcase effects: shared core (window.IVNFx). Load before the other site/fx/*.js files, with defer.
+//   IVNFx.reducedMotion()        true when the reader asked for reduced motion (live).
+//   IVNFx.color(el, '--token')   the token resolved on el, as [r, g, b] (color-mix and var() included).
+//   IVNFx.canvasLoop(canvas, { setup(size), frame(time, dt, size), theme(size), idle(dt) }) -> { stop() }
+//     size = { ctx, w, h, dpr }, in CSS pixels; dpr is capped at 2. setup runs on start and on every resize,
+//     theme when <html data-theme> changes. frame runs on requestAnimationFrame only while the canvas is on screen,
+//     the tab is visible and motion is allowed; otherwise one still frame is drawn. canvas.dataset.fxRunning says
+//     which ('true' or 'false'). Optional idle(dt) returns true when the picture would not change; the loop then
+//     skips that frame (no clear, no draw) unless the size, colors or pixel ratio changed since the last draw.
+(function () {
+  'use strict';
+  if (window.IVNFx) return;
+
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = () => motionQuery.matches;
+
+  // A 1x1 canvas turns any CSS color the browser knows (oklab, color(), color-mix results) into sRGB bytes.
+  let probe = null;
+  let swatch = null;
+  function color(el, name) {
+    if (!probe) {
+      probe = document.createElement('span');
+      probe.setAttribute('aria-hidden', 'true');
+      probe.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+      swatch = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+      swatch.canvas.width = 1;
+      swatch.canvas.height = 1;
+    }
+    probe.style.color = 'var(' + name + ')';
+    (el === document.documentElement ? document.body : el).append(probe);
+    const css = getComputedStyle(probe).color;
+    probe.remove();
+    swatch.clearRect(0, 0, 1, 1);
+    swatch.fillStyle = 'rgb(0 0 0)';
+    swatch.fillStyle = css;
+    swatch.fillRect(0, 0, 1, 1);
+    const d = swatch.getImageData(0, 0, 1, 1).data;
+    return [d[0], d[1], d[2]];
+  }
+
+  function canvasLoop(canvas, hooks) {
+    const ctx = canvas.getContext('2d');
+    const size = { ctx, w: 0, h: 0, dpr: 1 };
+    const start = performance.now();
+    let onScreen = false;
+    let raf = 0;
+    let last = 0;
+    let elapsed = 0;
+    let stillDrawn = false;
+    let dirty = true;
+    let stopped = false;
+
+    function measure() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (rect.width === size.w && rect.height === size.h && dpr === size.dpr && canvas.width) return false;
+      size.w = rect.width;
+      size.h = rect.height;
+      size.dpr = dpr;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (hooks.setup) hooks.setup(size);
+      return true;
+    }
+
+    function draw(dt) {
+      dirty = false;
+      ctx.clearRect(0, 0, size.w, size.h);
+      if (hooks.frame) hooks.frame(reducedMotion() ? 0 : elapsed, dt, size);
+    }
+
+    function tick(now) {
+      raf = requestAnimationFrame(tick);
+      // A running loop also catches a pixel ratio change that no observer reported.
+      if (Math.min(window.devicePixelRatio || 1, 2) !== size.dpr && measure()) dirty = true;
+      const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
+      last = now;
+      elapsed += dt * 1000;
+      if (!dirty && hooks.idle && hooks.idle(dt)) return;
+      draw(dt);
+    }
+
+    function update() {
+      if (stopped) return;
+      const run = onScreen && !document.hidden && !reducedMotion();
+      if (run && !raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+        stillDrawn = false;
+      } else if (!run) {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        if (!stillDrawn) {
+          draw(0);
+          stillDrawn = true;
+        }
+      }
+      canvas.dataset.fxRunning = String(run);
+    }
+
+    // Something changed the picture (size or colors): redraw now if no loop will do it.
+    function invalidate() {
+      stillDrawn = false;
+      dirty = true;
+      update();
+    }
+
+    const resize = new ResizeObserver(() => {
+      if (measure()) invalidate();
+    });
+    const view = new IntersectionObserver((entries) => {
+      onScreen = entries[entries.length - 1].isIntersecting;
+      // Coming into view: catch a pixel ratio change that happened while it was out of sight.
+      if (onScreen && Math.min(window.devicePixelRatio || 1, 2) !== size.dpr && measure()) invalidate();
+      update();
+    });
+    const themeWatch = new MutationObserver(() => {
+      if (hooks.theme) hooks.theme(size);
+      invalidate();
+    });
+    const onVisibility = () => update();
+    const onMotion = () => invalidate();
+    // Zoom or a move to another screen can change the pixel ratio without changing the CSS size, so the
+    // ResizeObserver stays quiet. A resolution query for the current ratio fires once when it stops matching.
+    let dprQuery = null;
+    const onDpr = () => {
+      if (stopped) return;
+      if (measure()) invalidate();
+      watchDpr();
+    };
+    const onResize = () => {
+      if (!stopped && measure()) invalidate();
+    };
+    function watchDpr() {
+      dprQuery = window.matchMedia('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)');
+      dprQuery.addEventListener('change', onDpr, { once: true });
+    }
+
+    measure();
+    elapsed = performance.now() - start;
+    // device-pixel-content-box also reports a pixel ratio change at the same CSS size (not in Safari).
+    try {
+      resize.observe(canvas, { box: 'device-pixel-content-box' });
+    } catch {
+      resize.observe(canvas);
+    }
+    view.observe(canvas);
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    document.addEventListener('visibilitychange', onVisibility);
+    motionQuery.addEventListener('change', onMotion);
+    watchDpr();
+    // Some zoom paths only send a window resize; measure() returns at once when nothing changed.
+    window.addEventListener('resize', onResize);
+
+    return {
+      stop() {
+        stopped = true;
+        if (raf) cancelAnimationFrame(raf);
+        resize.disconnect();
+        view.disconnect();
+        themeWatch.disconnect();
+        document.removeEventListener('visibilitychange', onVisibility);
+        motionQuery.removeEventListener('change', onMotion);
+        if (dprQuery) dprQuery.removeEventListener('change', onDpr);
+        window.removeEventListener('resize', onResize);
+      },
+    };
+  }
+
+  window.IVNFx = { reducedMotion, color, canvasLoop };
+})();

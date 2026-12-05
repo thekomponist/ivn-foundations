@@ -1,0 +1,359 @@
+/*
+  IVN showcase effects: fx.css. Load after the package CSS and site.css.
+  Holds every --fx-* value, the airy page rhythm ([data-fx-airy] on <body>), the tinted card
+  (.ivn-surface[data-fx-tint]), and the styles of the effects in site/fx/*.js:
+  glint ([data-fx-glint]), blur on scroll ([data-fx-blur]), sky (canvas[data-fx-sky]),
+  stardust footer (canvas[data-fx-stardust]) and the Night | Marble split ([data-fx-compare]).
+  No hex: colors come from the package tokens. Breakpoints as in layout.css: 641px and 960px.
+*/
+
+/* A1. Values. Names are fixed; numbers can be tuned. */
+:root {
+  --fx-space-section-sm: 96px;
+  --fx-space-section-md: 144px;
+  --fx-space-section-lg: 192px;
+  --fx-measure: 60ch;
+  --fx-glint-travel: 4800ms;
+  --fx-glint-rest: 3200ms;
+  --fx-glint-color: var(--color-gold-bright);
+  --fx-blur-max: 12px;
+  --fx-blur-rise: 24px;
+  --fx-sky-period: 120000ms;
+  --fx-sky-tilt: 6deg;
+  --fx-sky-points: 700;
+  --fx-sky-points-phone: 320;
+  --fx-sky-gold-share: 0.06;
+  --fx-sky-ink: color-mix(in oklab, var(--color-celestial) 55%, var(--color-foreground));
+  --fx-dust-step: 5px;
+  --fx-dust-repel: 90px;
+}
+[data-theme='marble'] {
+  --fx-glint-color: var(--color-gold);
+  --fx-sky-ink: color-mix(in oklab, var(--color-foreground) 50%, var(--color-background));
+}
+
+/* A2. Airy rhythm: more room between sections, and a readable line length. */
+body[data-fx-airy] {
+  --ivn-space-section: var(--fx-space-section-sm);
+}
+@media (min-width: 641px) {
+  body[data-fx-airy] {
+    --ivn-space-section: var(--fx-space-section-md);
+  }
+}
+@media (min-width: 960px) {
+  body[data-fx-airy] {
+    --ivn-space-section: var(--fx-space-section-lg);
+  }
+}
+[data-fx-airy] .fx-measure {
+  max-inline-size: var(--fx-measure);
+}
+
+/* A3. Tinted card: the outline surface (page ink) with a faint gold tint and a quiet border. */
+.ivn-surface[data-fx-tint] {
+  background-color: color-mix(in oklab, var(--color-background) 94%, var(--color-gold));
+  border: 1px solid color-mix(in oklab, var(--color-border) 70%, transparent);
+  box-shadow: none;
+  transition: border-color var(--motion-duration-reveal) var(--motion-easing-out);
+}
+@media (hover: hover) {
+  .ivn-surface[data-fx-tint]:hover {
+    border-color: color-mix(in oklab, var(--color-border) 50%, var(--color-gold));
+  }
+}
+
+/* A4. Glint: the comet on [data-fx-glint] (svg.fx-glint, added by glint.js).
+   Five rects on the border line, pathLength 100. Each shows one dash of length --fx-glint-len that ends at the same
+   moving point (stroke-dashoffset = position + length), so the shortest, brightest dash is the head and the longer,
+   fainter ones make the tail. Corners are followed at an even speed.
+   One cycle = travel + rest. The keyframe percentages assume the default ratio (4800 / 8000 = 60%): when you change
+   the two durations, change 54% and 60% below to match. */
+@property --fx-glint-at {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+/* On a filled button the comet runs just outside the edge (--fx-glint-gap), where it stands out against the page;
+   on cards and plates it runs on the border itself. */
+.ivn-button[data-fx-glint] {
+  --fx-glint-gap: 3px;
+}
+.fx-glint {
+  --fx-glint-out: calc(var(--fx-glint-border, 0px) + var(--fx-glint-gap, 0px));
+  position: absolute;
+  inset: calc(-1 * var(--fx-glint-out));
+  inline-size: calc(100% + 2 * var(--fx-glint-out));
+  block-size: calc(100% + 2 * var(--fx-glint-out));
+  overflow: visible;
+  pointer-events: none;
+}
+.fx-glint rect {
+  fill: none;
+  stroke: var(--fx-glint-color);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-dasharray: var(--fx-glint-len) calc(100 - var(--fx-glint-len));
+  stroke-dashoffset: calc(var(--fx-glint-at) + var(--fx-glint-len));
+  opacity: 0;
+}
+.fx-glint rect:nth-child(1) {
+  --fx-glint-len: 18;
+  stroke-opacity: 0.2;
+}
+.fx-glint rect:nth-child(2) {
+  --fx-glint-len: 12;
+  stroke-opacity: 0.35;
+}
+.fx-glint rect:nth-child(3) {
+  --fx-glint-len: 7;
+  stroke-opacity: 0.55;
+}
+.fx-glint rect:nth-child(4) {
+  --fx-glint-len: 3;
+  stroke-opacity: 0.8;
+}
+.fx-glint rect:nth-child(5) {
+  --fx-glint-len: 1;
+  stroke-opacity: 1;
+  stroke-width: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fx-glint rect {
+    animation: fx-glint calc(var(--fx-glint-travel) + var(--fx-glint-rest)) linear infinite;
+  }
+  [data-fx-paused] > .fx-glint rect {
+    animation-play-state: paused;
+  }
+}
+@keyframes fx-glint {
+  0% {
+    --fx-glint-at: 0;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 1;
+  }
+  60% {
+    --fx-glint-at: -100;
+    opacity: 0;
+  }
+  100% {
+    --fx-glint-at: -100;
+    opacity: 0;
+  }
+}
+/* Reduced motion: no comet, one still thin border in the glint color. */
+@media (prefers-reduced-motion: reduce) {
+  .fx-glint rect:first-child {
+    opacity: 1;
+    stroke-dasharray: none;
+    stroke-opacity: 0.5;
+  }
+  .fx-glint rect:not(:first-child) {
+    display: none;
+  }
+}
+
+/* A9. Forced colors and print: decoration off. */
+@media (forced-colors: active), print {
+  .fx-glint {
+    display: none;
+  }
+}
+
+/* A5. Blur on scroll ([data-fx-blur], blur.js sets the inline look). Whatever holds focus is always shown clear. */
+[data-fx-blur]:focus-within {
+  filter: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+/* Print and forced colors show every block clear (the inline look from blur.js is for the screen only). */
+@media print, (forced-colors: active) {
+  [data-fx-blur] {
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* A6. Sky: the dot sphere behind the hero (canvas[data-fx-sky], sky.js). It sits below the content
+   (z-index -1 inside an isolated hero) and never takes the pointer. */
+.fx-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.fx-sky {
+  /* Centered with margin, not translate: Chrome does not report pixel ratio changes for transformed boxes. */
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-end: 4vw;
+  margin-block: auto;
+  inline-size: min(42vw, 640px);
+  block-size: min(42vw, 640px);
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .fx-sky {
+    inset-block: 0 auto;
+    inset-inline-end: -30vw;
+    margin-block: 0;
+    inline-size: 90vw;
+    block-size: 90vw;
+    opacity: 0.5;
+  }
+}
+@media (forced-colors: active), print {
+  .fx-sky {
+    display: none;
+  }
+}
+
+/* A7. Footer: the stardust word (canvas[data-fx-stardust], stardust.js), one thin row of links centered under it,
+   then a hairline and the legal row: license at the start, © at the end. */
+.fx-footer .ivn-container {
+  display: grid;
+  gap: var(--space-6);
+}
+.fx-stardust {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 3 / 1;
+  max-block-size: 50vh;
+}
+.fx-footer__nav ul {
+  max-inline-size: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fx-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-width-hairline) solid var(--color-border);
+  color: var(--color-muted-foreground);
+}
+.fx-footer__legal p {
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .fx-footer__legal {
+    justify-content: center;
+    text-align: center;
+  }
+}
+@media (forced-colors: active), print {
+  .fx-stardust {
+    display: none;
+  }
+}
+
+/* A8. Compare: Night | Marble on one sample ([data-fx-compare], compare.js). Both panes sit in one grid cell; the
+   Marble pane is clipped from the left edge to --fx-split. The range input covers the box, invisible, with a thin
+   thumb so the value follows the pointer; the visible handle mirrors it. */
+.fx-compare {
+  position: relative;
+  display: grid;
+  border-radius: var(--radius-surface);
+  overflow: clip;
+}
+.fx-compare__pane {
+  grid-area: 1 / 1;
+  min-block-size: 100%;
+  user-select: none;
+}
+.fx-compare__pane[data-theme='marble'] {
+  clip-path: inset(0 0 0 var(--fx-split));
+}
+.fx-compare__label-end {
+  text-align: end;
+}
+.fx-compare__handle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--fx-split);
+  inline-size: 1px;
+  translate: -50% 0;
+  background: var(--color-gold);
+  pointer-events: none;
+}
+.fx-compare__handle::after {
+  content: '';
+  position: absolute;
+  inset-block-end: var(--space-3);
+  inset-inline-start: 50%;
+  inline-size: var(--space-6);
+  block-size: var(--space-6);
+  translate: -50% 0;
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  background: var(--color-background);
+}
+.fx-compare__range {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y; /* a vertical swipe scrolls the page; a sideways one moves the split */
+  appearance: none;
+  background: transparent;
+}
+.fx-compare__range::-webkit-slider-thumb {
+  appearance: none;
+  inline-size: 2px;
+  block-size: 100%;
+}
+.fx-compare__range::-moz-range-thumb {
+  inline-size: 2px;
+  block-size: 100%;
+  border: 0;
+}
+.fx-compare:has(.fx-compare__range:focus-visible) .fx-compare__handle::after {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+/* The sample is centered so the split line crosses the text, not empty space. */
+.fx-compare [data-site-render] {
+  align-items: center;
+  text-align: center;
+}
+.fx-compare [data-site-render] :is(p, h3, hgroup) {
+  margin-inline: auto;
+}
+
+/* A10. Home layout pieces: a row of tinted cards, and one large sentence in the display face. */
+.fx-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fx-statement {
+  max-inline-size: 22ch;
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.15;
+  color: var(--color-foreground);
+}
+/* The hero lede stays clear of the sky on wide screens. */
+.fx-hero .fx-measure {
+  max-inline-size: 36ch;
+}

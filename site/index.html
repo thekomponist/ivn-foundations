@@ -38,9 +38,9 @@
     <link rel="stylesheet" href="../packages/foundations/src/css/motion.css">
     <!-- The site's own styles: layout of the theme panels and the token samples, tokens only. -->
     <link rel="stylesheet" href="site.css">
-    <script src="site.js" defer></script>
+    <link rel="stylesheet" href="fx/fx.css">
   </head>
-  <body data-motion-dust>
+  <body data-motion-dust data-fx-airy>
     <a class="ivn-skip-link ivn-focus-ripple" href="#main">Skip to content</a>
     <header class="ivn-page-header">
       <div class="ivn-container ivn-page-header__inner">
@@ -96,25 +96,19 @@
     </header>
 
     <main id="main" tabindex="-1">
-      <section class="ivn-section site-hero" data-spacing="hero" data-celestial="meridian" aria-labelledby="page-title">
+      <section class="ivn-section fx-hero" data-spacing="hero" aria-labelledby="page-title">
+        <canvas class="fx-sky" data-fx-sky aria-hidden="true"></canvas>
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block" data-reveal="enter" data-reveal-stagger>
             <hgroup class="ivn-stack" data-gap="3">
               <p class="ivn-label" data-tone="muted">IVN Foundations 0.1.1</p>
               <h1 class="ivn-heading" data-size="display" id="page-title">A night sky over old stone</h1>
             </hgroup>
-            <div class="ivn-stack">
-              <p class="ivn-text" data-size="lede">
-                The IVN brand system for the web: two themes cut from eight anchor colors, one gold accent, and
-                components written in plain CSS.
-              </p>
-              <p class="ivn-text" data-tone="muted">
-                Choose Night or Marble with the theme switch in the header. The whole site changes, and your choice is
-                kept for your next visit.
-              </p>
-            </div>
+            <p class="ivn-text fx-measure" data-size="lede">
+              The IVN brand system for the web: two themes, one gold accent, and components in plain CSS.
+            </p>
             <div class="ivn-stack" data-direction="row" data-gap="inline">
-              <a class="ivn-button ivn-focus-ripple" href="components.html" data-variant="solid">
+              <a class="ivn-button ivn-focus-ripple" href="components.html" data-variant="solid" data-fx-glint>
                 <span class="ivn-button-label">Browse the components</span>
                 <span class="ivn-button-icon" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
               </a>
@@ -129,13 +123,11 @@
       <section class="ivn-section" aria-labelledby="themes">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="themes">One markup, two themes</h2>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="themes" data-fx-blur>One markup, two themes</h2>
               <p class="ivn-text">
-                Night is deep navy with gold. Marble is warm ivory with navy. Both come from the same anchors, and every
-                surface sets its own ink, so the same HTML reads well in either theme.
+                Drag the line across the sample. The HTML is the same on both sides: every surface sets its own ink.
               </p>
-              <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/theme.md">Read the theme page</a>
             </div>
             <div class="ivn-stack site-example" data-gap="stack">
               <script type="text/html" data-site-source>
@@ -153,17 +145,18 @@
               </div>
             </div>
               </script>
-              <div class="ivn-split" data-ratio="6-6" data-align="stretch">
-              <div class="ivn-stack site-panel" data-theme="night">
-                <p class="ivn-label" data-tone="muted">Night</p>
-                <div class="ivn-stack" data-site-render="night"></div>
+              <div class="fx-compare" data-fx-compare style="--fx-split: 50%">
+                <div class="fx-compare__pane site-panel ivn-stack" data-theme="night" inert>
+                  <p class="ivn-label" data-tone="muted">Night</p>
+                  <div class="ivn-stack" data-site-render="night"></div>
+                </div>
+                <div class="fx-compare__pane site-panel ivn-stack" data-theme="marble" inert>
+                  <p class="ivn-label fx-compare__label-end" data-tone="muted">Marble</p>
+                  <div class="ivn-stack" data-site-render="marble"></div>
+                </div>
+                <span class="fx-compare__handle" aria-hidden="true"></span>
+                <input class="fx-compare__range" type="range" min="0" max="100" value="50" aria-label="Split between Night and Marble">
               </div>
-              <div class="ivn-stack site-panel" data-theme="marble">
-                <p class="ivn-label" data-tone="muted">Marble</p>
-                <div class="ivn-stack" data-site-render="marble"></div>
-              </div>
-            </div>
-              
             </div>
           </div>
         </div>
@@ -172,163 +165,82 @@
       <section class="ivn-section" aria-labelledby="sample">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="sample">A few of the components</h2>
-              <p class="ivn-text">These follow the theme you chose. Press Tab to see the focus ring and its ripple.</p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="sample" data-fx-blur>Components in plain CSS</h2>
+              <p class="ivn-text">Each one is a class and a few attributes, in Night and Marble.</p>
             </div>
-            <div class="ivn-split" data-ratio="6-6">
-              <div class="ivn-stack" data-gap="block">
-                <div class="ivn-stack" data-direction="row" data-gap="inline">
-                  <button class="ivn-button ivn-focus-ripple" type="button">
-                    <span class="ivn-button-label">Outline sample</span>
-                  </button>
-                  <button class="ivn-button ivn-focus-ripple" type="button" data-variant="ghost">
-                    <span class="ivn-button-label">Ghost sample</span>
-                  </button>
+            <ul class="fx-cards" role="list">
+              <li class="ivn-surface" data-fx-tint>
+                <div class="ivn-stack" data-gap="2">
+                  <h3 class="ivn-heading" data-size="4">Button</h3>
+                  <p class="ivn-text">Solid and ghost, in two sizes, with a gold focus ripple.</p>
+                  <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="components.html#button">See the button</a>
                 </div>
-                <div class="ivn-field">
-                  <label class="ivn-field-label" for="home-name">Project name</label>
-                  <p class="ivn-field-help" id="home-name-help">Sample help text.</p>
-                  <div class="ivn-field-control ivn-focus-ripple-within">
-                    <input class="ivn-field-input" id="home-name" type="text" aria-describedby="home-name-help">
-                  </div>
+              </li>
+              <li class="ivn-surface" data-fx-tint>
+                <div class="ivn-stack" data-gap="2">
+                  <h3 class="ivn-heading" data-size="4">Surface</h3>
+                  <p class="ivn-text">Card and plate, each with its own ink.</p>
+                  <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="components.html#surface">See the surface</a>
                 </div>
-                <div class="ivn-check">
-                  <label class="ivn-check-row ivn-focus-ripple-within" for="home-check">
-                    <span class="ivn-check-box">
-                      <input class="ivn-check-input" id="home-check" type="checkbox">
-                      <svg class="ivn-icon ivn-check-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
-                    </span>
-                    <span class="ivn-check-label">Sample checklist item</span>
-                  </label>
+              </li>
+              <li class="ivn-surface" data-fx-tint>
+                <div class="ivn-stack" data-gap="2">
+                  <h3 class="ivn-heading" data-size="4">Dialog</h3>
+                  <p class="ivn-text">A modal that opens calmly and closes with Escape.</p>
+                  <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="components.html#dialog">See the dialog</a>
                 </div>
-              </div>
-              <div class="ivn-stack" data-gap="block">
-                <div class="ivn-callout" data-tone="success">
-                  <span class="ivn-callout-icon" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg></span>
-                  <div class="ivn-callout-body">
-                    <p class="ivn-callout-title">Done: the sample check passed.</p>
-                    <div class="ivn-callout-content">
-                      <p>Sample body text under the title.</p>
-                    </div>
-                  </div>
-                </div>
-                <div>
-                  <details class="ivn-disclosure">
-                    <summary class="ivn-disclosure-summary ivn-focus-ripple">
-                      <span class="ivn-disclosure-label">Sample question</span>
-                      <svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
-                    </summary>
-                    <div class="ivn-disclosure-content">
-                      <p class="ivn-text">Sample answer text.</p>
-                    </div>
-                  </details>
-                </div>
-                <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="components.html">See all twelve components</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="ivn-section" aria-labelledby="contents">
-        <div class="ivn-container">
-          <div class="ivn-split" data-ratio="6-6">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="contents">What the package holds</h2>
-              <p class="ivn-text">
-                Tokens and the two themes, type and layout primitives, twelve components, a quiet atmosphere layer, and
-                three page recipes. It works in one HTML file with no build step. React and Tailwind CSS are optional
-                layers on top.
-              </p>
-              <p class="ivn-text" data-tone="muted">
-                The package is installed from a release file, not from the npm registry.
-              </p>
-            </div>
-            <ul class="ivn-stack" role="list" data-gap="6">
-                <li class="ivn-surface" data-surface="card">
-                  <div class="ivn-stack" data-gap="2">
-                    <h3 class="ivn-heading" data-size="4">
-                      <a class="ivn-surface-link ivn-focus-ripple" href="principles.html">Principles<span class="ivn-surface-link-area" aria-hidden="true"></span></a>
-                    </h3>
-                    <p class="ivn-text">Restraint, eight anchors, one gold accent, and the floor every page meets.</p>
-                  </div>
-                </li>
-                <li class="ivn-surface" data-surface="card">
-                  <div class="ivn-stack" data-gap="2">
-                    <h3 class="ivn-heading" data-size="4">
-                      <a class="ivn-surface-link ivn-focus-ripple" href="components.html">Components<span class="ivn-surface-link-area" aria-hidden="true"></span></a>
-                    </h3>
-                    <p class="ivn-text">Twelve components in Night and Marble, with HTML to copy.</p>
-                  </div>
-                </li>
-                <li class="ivn-surface" data-surface="card">
-                  <div class="ivn-stack" data-gap="2">
-                    <h3 class="ivn-heading" data-size="4">
-                      <a class="ivn-surface-link ivn-focus-ripple" href="atmosphere.html">Atmosphere<span class="ivn-surface-link-area" aria-hidden="true"></span></a>
-                    </h3>
-                    <p class="ivn-text">Stars, content that fades in, and the optional motion layer.</p>
-                  </div>
-                </li>
-                <li class="ivn-surface" data-surface="card">
-                  <div class="ivn-stack" data-gap="2">
-                    <h3 class="ivn-heading" data-size="4">
-                      <a class="ivn-surface-link ivn-focus-ripple" href="use.html">Use it<span class="ivn-surface-link-area" aria-hidden="true"></span></a>
-                    </h3>
-                    <p class="ivn-text">Your first page in plain HTML, in five steps.</p>
-                  </div>
-                </li>
+              </li>
             </ul>
+            <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="components.html">See all twelve components</a>
           </div>
         </div>
       </section>
 
-      <section class="ivn-section" data-theme="night" data-surface="plate" data-celestial="stars" aria-labelledby="source">
+      <section class="ivn-section" aria-labelledby="atmosphere">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
+            <h2 class="ivn-visually-hidden" id="atmosphere">Atmosphere</h2>
+            <p class="fx-statement" data-fx-blur>Stars drift behind the page, and content arrives without a bounce.</p>
+            <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="atmosphere.html">Explore the atmosphere</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ivn-section" aria-labelledby="source">
+        <div class="ivn-container">
+          <div class="ivn-stack fx-measure" data-gap="block">
             <div class="ivn-stack">
-              <h2 class="ivn-heading" id="source">The source is the guide</h2>
+              <h2 class="ivn-heading" id="source" data-fx-blur>The source is the guide</h2>
               <p class="ivn-text">
-                This site has no framework and no build. Each page links the package CSS in order and uses its classes and
-                attributes. Open the page source to read how it is put together.
+                This site has no framework and no build. Open the page source to see how the package is put together.
               </p>
             </div>
-            <div class="ivn-stack" data-direction="row" data-gap="inline">
-              <a class="ivn-button ivn-focus-ripple" href="https://github.com/thekomponist/ivn-foundations">
-                <span class="ivn-button-label">Open the repository</span>
-                <span class="ivn-button-icon" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-              </a>
-            </div>
+            <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="use.html">Use it in your project</a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="ivn-page-footer">
+    <footer class="ivn-page-footer fx-footer">
       <div class="ivn-container">
-        <div class="ivn-stack" data-gap="block">
-          <nav class="ivn-stack" aria-labelledby="footer-pages" data-gap="3">
-            <p class="ivn-label" data-tone="muted" id="footer-pages">All pages</p>
-            <ul class="ivn-stack" role="list" data-direction="row" data-gap="inline">
-              <li><a class="ivn-link" href="./" aria-current="page">Home</a></li>
-              <li><a class="ivn-link" href="principles.html">Principles</a></li>
-              <li><a class="ivn-link" href="tokens.html">Tokens</a></li>
-              <li><a class="ivn-link" href="typography.html">Typography</a></li>
-              <li><a class="ivn-link" href="components.html">Components</a></li>
-              <li><a class="ivn-link" href="atmosphere.html">Atmosphere</a></li>
-              <li><a class="ivn-link" href="recipes.html">Recipes</a></li>
-              <li><a class="ivn-link" href="use.html">Use it</a></li>
-            </ul>
-          </nav>
-          <div class="ivn-stack" data-gap="3">
-            <p class="ivn-text" data-size="caption">
-              IVN Foundations 0.1.1. The code is under the MIT license. The IVN name and mark are trademarks of IVN, and no
-              right to use them is granted.
-            </p>
-            <p class="ivn-text" data-size="caption">
-              <a class="ivn-link" href="https://github.com/thekomponist/ivn-foundations">Source on GitHub</a>
-            </p>
-          </div>
+        <canvas class="fx-stardust" data-fx-stardust aria-hidden="true"></canvas>
+        <nav class="fx-footer__nav" aria-label="All pages">
+          <ul class="ivn-text" data-size="caption" role="list">
+            <li><a class="ivn-link" href="./" aria-current="page">Home</a></li>
+            <li><a class="ivn-link" href="principles.html">Principles</a></li>
+            <li><a class="ivn-link" href="tokens.html">Tokens</a></li>
+            <li><a class="ivn-link" href="typography.html">Typography</a></li>
+            <li><a class="ivn-link" href="components.html">Components</a></li>
+            <li><a class="ivn-link" href="atmosphere.html">Atmosphere</a></li>
+            <li><a class="ivn-link" href="recipes.html">Recipes</a></li>
+            <li><a class="ivn-link" href="use.html">Use it</a></li>
+            <li><a class="ivn-link" href="https://github.com/thekomponist/ivn-foundations">GitHub</a></li>
+          </ul>
+        </nav>
+        <div class="fx-footer__legal">
+          <p class="ivn-text fx-footer__license" data-size="caption">Code under the MIT license. The IVN name and mark are not licensed.</p>
+          <p class="ivn-text fx-footer__copyright" data-size="caption">© 2026 · IVN Foundations 0.1.1</p>
         </div>
       </div>
     </footer>
@@ -339,5 +251,13 @@
     <script src="vendor/gsap/gsap.min.js" defer></script>
     <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
     <script src="motion.global.js" defer></script>
+    <!-- The showcase effects (site/fx/), then the site's own script. -->
+    <script src="fx/core.js" defer></script>
+    <script src="fx/glint.js" defer></script>
+    <script src="fx/blur.js" defer></script>
+    <script src="fx/sky.js" defer></script>
+    <script src="fx/stardust.js" defer></script>
+    <script src="fx/compare.js" defer></script>
+    <script src="site.js" defer></script>
   </body>
 </html>

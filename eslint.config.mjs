@@ -27,7 +27,7 @@ export default tseslint.config(
   },
   {
     // page.evaluate callbacks run in the browser
-    files: ['scripts/lib/browser.mjs', 'scripts/lib/surface-markup.mjs'],
+    files: ['scripts/lib/browser.mjs', 'scripts/lib/surface-markup.mjs', 'tests/**/*.mjs'],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
   {
