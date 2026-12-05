@@ -50,6 +50,5 @@ test('keyboard order follows the page', async ({ page }) => {
   expect(at('Skip to content')).toBe(0);
   expect(at('Browse the components')).toBeGreaterThan(at('Marble'));
   expect(at('range')).toBeGreaterThan(at('Read the docs'));
-  expect(at('footer:Home')).toBeGreaterThan(at('range'));
-  expect(at('footer:GitHub')).toBeGreaterThan(at('footer:Home'));
+  expect(at('footer:Make it real')).toBeGreaterThan(at('range'));
 });

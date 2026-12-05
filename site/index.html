@@ -54,22 +54,21 @@
         </div>
         <nav class="ivn-page-nav" aria-label="Main">
           <ul class="ivn-page-nav__list" role="list">
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="principles.html">Principles</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="tokens.html">Tokens</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="typography.html">Typography</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="components.html">Components</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="atmosphere.html">Atmosphere</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="recipes.html">Recipes</a></li>
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="use.html">Use it</a></li>
           </ul>
         </nav>
         <div class="ivn-page-header__actions">
-          <div class="ivn-theme-switch" role="group" aria-label="Theme" data-size="sm">
-            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="night" aria-pressed="true">
-              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Night
-            </button>
-            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="marble" aria-pressed="false">
-              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Marble
-            </button>
-          </div>
+          <button type="button" class="ivn-button ivn-focus-ripple fx-theme-toggle" data-size="sm" data-icon-only
+                  data-fx-theme-toggle aria-label="Switch to Marble">
+            <span class="ivn-button-icon" data-icon="moon" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>
+            <span class="ivn-button-icon" data-icon="sun" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+          </button>
           <button type="button" class="ivn-button ivn-focus-ripple ivn-page-menu-button" data-size="sm" data-icon-only
                   popovertarget="ivn-page-menu" aria-label="Menu">
             <span class="ivn-button-icon" data-icon="open" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></span>
@@ -225,22 +224,13 @@
     <footer class="ivn-page-footer fx-footer">
       <div class="ivn-container">
         <canvas class="fx-stardust" data-fx-stardust aria-hidden="true"></canvas>
-        <nav class="fx-footer__nav" aria-label="All pages">
-          <ul class="ivn-text" data-size="caption" role="list">
-            <li><a class="ivn-link" href="./" aria-current="page">Home</a></li>
-            <li><a class="ivn-link" href="principles.html">Principles</a></li>
-            <li><a class="ivn-link" href="tokens.html">Tokens</a></li>
-            <li><a class="ivn-link" href="typography.html">Typography</a></li>
-            <li><a class="ivn-link" href="components.html">Components</a></li>
-            <li><a class="ivn-link" href="atmosphere.html">Atmosphere</a></li>
-            <li><a class="ivn-link" href="recipes.html">Recipes</a></li>
-            <li><a class="ivn-link" href="use.html">Use it</a></li>
-            <li><a class="ivn-link" href="https://github.com/thekomponist/ivn-foundations">GitHub</a></li>
-          </ul>
-        </nav>
         <div class="fx-footer__legal">
           <p class="ivn-text fx-footer__license" data-size="caption">Code under the MIT license. The IVN name and mark are not licensed.</p>
-          <p class="ivn-text fx-footer__copyright" data-size="caption">© 2026 · IVN Foundations 0.1.1</p>
+          <div class="fx-footer__end">
+            <a class="ivn-text fx-footer__github ivn-focus-ripple" data-size="caption" href="https://github.com/thekomponist/ivn-foundations"
+               aria-label="Make it real: the source on GitHub">Make it real</a>
+            <p class="ivn-text fx-footer__copyright" data-size="caption">© 2026 · IVN Foundations 0.1.1</p>
+          </div>
         </div>
       </div>
     </footer>
@@ -253,6 +243,7 @@
     <script src="motion.global.js" defer></script>
     <!-- The showcase effects (site/fx/), then the site's own script. -->
     <script src="fx/core.js" defer></script>
+    <script src="fx/theme.js" defer></script>
     <script src="fx/glint.js" defer></script>
     <script src="fx/blur.js" defer></script>
     <script src="fx/sky.js" defer></script>

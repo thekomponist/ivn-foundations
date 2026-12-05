@@ -131,3 +131,59 @@
     display: block;
   }
 }
+
+/* Principles: the roman numeral over each principle, an ornament in gold (bronze on Marble). */
+.site-numeral {
+  color: var(--color-ornament);
+}
+
+/* Principles: the eight anchors as a row of marks with their names. Each mark reads --site-anchor. */
+.site-anchors {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-4);
+  max-inline-size: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 641px) {
+  .site-anchors {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+.site-anchors li {
+  display: grid;
+  gap: var(--space-2);
+}
+.site-anchor-mark {
+  display: block;
+  aspect-ratio: 1;
+  background-color: var(--site-anchor);
+  border: var(--border-width-hairline) solid var(--color-border);
+  border-radius: var(--radius-surface);
+}
+
+/* Principles: page, plate and card side by side. */
+.site-surfaces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Header: the site lists seven pages, which need about 1120px. Between the package breakpoint (960px) and
+   that width, keep the menu button and the menu panel instead of the inline nav. */
+@media (min-width: 960px) and (max-width: 1119.98px) {
+  .ivn-page-nav {
+    display: none;
+  }
+  .ivn-page-menu-button {
+    display: inline-flex;
+  }
+  .ivn-page-menu:popover-open {
+    display: block;
+  }
+}

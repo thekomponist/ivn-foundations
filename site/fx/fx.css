@@ -3,7 +3,8 @@
   Holds every --fx-* value, the airy page rhythm ([data-fx-airy] on <body>), the tinted card
   (.ivn-surface[data-fx-tint]), and the styles of the effects in site/fx/*.js:
   glint ([data-fx-glint]), blur on scroll ([data-fx-blur]), sky (canvas[data-fx-sky]),
-  stardust footer (canvas[data-fx-stardust]) and the Night | Marble split ([data-fx-compare]).
+  stardust footer (canvas[data-fx-stardust]), the Night | Marble split ([data-fx-compare]) and the theme
+  toggle ([data-fx-theme-toggle]).
   No hex: colors come from the package tokens. Breakpoints as in layout.css: 641px and 960px.
 */
 
@@ -26,9 +27,13 @@
   --fx-sky-ink: color-mix(in oklab, var(--color-celestial) 55%, var(--color-foreground));
   --fx-dust-step: 5px;
   --fx-dust-repel: 90px;
+  --fx-theme-duration: 1300ms;
+  --fx-theme-easing: cubic-bezier(0.65, 0, 0.25, 1); /* slow start, long glide: a curtain, not a snap */
+  --fx-spark-color: var(--color-gold-bright);
 }
 [data-theme='marble'] {
   --fx-glint-color: var(--color-gold);
+  --fx-spark-color: var(--color-gold);
   --fx-sky-ink: color-mix(in oklab, var(--color-foreground) 50%, var(--color-background));
 }
 
@@ -214,8 +219,9 @@ body[data-fx-airy] {
   }
 }
 
-/* A7. Footer: the stardust word (canvas[data-fx-stardust], stardust.js), one thin row of links centered under it,
-   then a hairline and the legal row: license at the start, © at the end. */
+/* A7. Footer: the stardust word (canvas[data-fx-stardust], stardust.js), then a hairline and the legal row:
+   license at the start; at the end a quiet GitHub box with one line and a call to action, then ©.
+   The pages are listed in the header, so the footer has no link row. */
 .fx-footer .ivn-container {
   display: grid;
   gap: var(--space-6);
@@ -226,30 +232,44 @@ body[data-fx-airy] {
   aspect-ratio: 3 / 1;
   max-block-size: 50vh;
 }
-.fx-footer__nav ul {
-  max-inline-size: none;
+.fx-footer__legal,
+.fx-footer__end {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-3) var(--space-6);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
 }
 .fx-footer__legal {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-2) var(--space-6);
-  padding-block-start: var(--space-4);
+  padding-block-start: var(--space-6);
   border-block-start: var(--border-width-hairline) solid var(--color-border);
   color: var(--color-muted-foreground);
 }
 .fx-footer__legal p {
   margin: 0;
 }
+.fx-footer__github {
+  --ivn-host-radius: var(--radius-surface);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--space-7);
+  padding: 0 var(--space-3);
+  border: var(--border-width-hairline) solid var(--color-border);
+  border-radius: var(--radius-surface);
+  background-color: color-mix(in oklab, var(--color-background) 94%, var(--color-gold));
+  color: var(--color-primary-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color var(--motion-duration-reveal) var(--motion-easing-out);
+}
+@media (hover: hover) {
+  .fx-footer__github:hover {
+    border-color: var(--color-ornament);
+  }
+}
 @media (max-width: 640px) {
-  .fx-footer__legal {
+  .fx-footer__legal,
+  .fx-footer__end {
     justify-content: center;
     text-align: center;
   }
@@ -327,13 +347,23 @@ body[data-fx-airy] {
   outline: 2px solid var(--color-ring);
   outline-offset: 2px;
 }
-/* The sample is centered so the split line crosses the text, not empty space. */
-.fx-compare [data-site-render] {
+/* The sample is centered so the split line crosses the text, not empty space. A sample that fills the width
+   (data-fx-compare-align="start") keeps its own alignment. */
+.fx-compare:not([data-fx-compare-align='start']) [data-site-render] {
   align-items: center;
   text-align: center;
 }
-.fx-compare [data-site-render] :is(p, h3, hgroup) {
+.fx-compare:not([data-fx-compare-align='start']) [data-site-render] :is(p, h3, hgroup) {
   margin-inline: auto;
+}
+@media (forced-colors: active) {
+  .fx-compare__handle {
+    background: CanvasText;
+  }
+  .fx-compare__handle::after {
+    border-color: CanvasText;
+    background: Canvas;
+  }
 }
 
 /* A10. Home layout pieces: a row of tinted cards, and one large sentence in the display face. */
@@ -356,4 +386,354 @@ body[data-fx-airy] {
 /* The hero lede stays clear of the sky on wide screens. */
 .fx-hero .fx-measure {
   max-inline-size: 36ch;
+}
+
+/* A9. Theme toggle ([data-fx-theme-toggle], theme.js): one icon button, the moon in Night and the sun in Marble.
+   A click turns the new icon in and sends a few gold sparks out from it; the page switch itself is a view
+   transition that theme.js animates (the default cross-fade is turned off here). */
+.fx-theme-toggle {
+  position: relative;
+}
+.fx-theme-toggle [data-icon='sun'],
+:root[data-theme='marble'] .fx-theme-toggle [data-icon='moon'] {
+  display: none;
+}
+:root[data-theme='marble'] .fx-theme-toggle [data-icon='sun'] {
+  display: inline-flex;
+}
+.fx-spark {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 7px;
+  block-size: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background-color: var(--fx-spark-color);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  pointer-events: none;
+  opacity: 0;
+}
+.fx-spark[data-shape='dot'] {
+  inline-size: 3px;
+  block-size: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  border-radius: 50%;
+  clip-path: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fx-spark {
+    animation: fx-spark 720ms var(--fx-spark-delay, 0ms) var(--motion-easing-out) forwards;
+  }
+  .fx-theme-toggle[data-fx-turned] .ivn-button-icon {
+    animation: fx-icon-turn 600ms var(--motion-easing-out);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}
+@keyframes fx-spark {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--fx-spark-angle)) translateX(4px) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--fx-spark-angle)) translateX(var(--fx-spark-reach)) scale(1) rotate(90deg);
+  }
+}
+@keyframes fx-icon-turn {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .fx-spark {
+    display: none;
+  }
+}
+
+/* A10. Face specimens (Typography page): one large "Aa" per typeface, side by side from 641px with a hairline
+   between them. A type specimen is the one place the showcase names a font family and a size itself. */
+.fx-faces {
+  display: grid;
+  gap: var(--space-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 641px) {
+  .fx-faces {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .fx-face + .fx-face {
+    padding-inline-start: var(--space-10);
+    border-inline-start: var(--border-width-hairline) solid var(--color-border);
+  }
+  .fx-face:first-child {
+    padding-inline-end: var(--space-10);
+  }
+}
+.fx-glyph {
+  margin: 0;
+  font-size: clamp(5rem, 14vw, 10rem);
+  line-height: 1;
+  color: var(--color-ornament);
+}
+.fx-glyph[data-face='display'] {
+  font-family: var(--font-family-display);
+}
+.fx-glyph[data-face='text'] {
+  font-family: var(--font-family-text);
+}
+
+/* A11. Example source (Components page): the HTML of each example folds into a disclosure, so the page reads as
+   a gallery first. Inside a compare, a row of controls is centered like the rest of the example. */
+.fx-compare:not([data-fx-compare-align='start']) [data-site-render] [data-direction='row'] {
+  justify-content: center;
+}
+
+/* A12. Counts (Atmosphere page): large numerals over a label, two by two on a phone and in one row from 641px. */
+.fx-counts {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: var(--space-8) var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 641px) {
+  .fx-counts {
+    grid-template-columns: repeat(4, max-content);
+    column-gap: var(--space-16);
+  }
+}
+
+/* A13. Recipe wireframes (Recipes page): a small, quiet drawing of each recipe's layout, made of hairlines and
+   soft bars in the theme's own ink. Decorative only (aria-hidden): the list next to it says what the page holds. */
+.fx-recipe-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fx-recipe-list li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+.fx-recipe-list li::before {
+  content: '';
+  flex: none;
+  inline-size: var(--space-3);
+  block-size: var(--border-width-hairline);
+  translate: 0 -0.3em;
+  background: var(--color-ornament);
+}
+.fx-wire {
+  --fx-wire-ink: color-mix(in oklab, var(--color-foreground) 16%, transparent);
+  --fx-wire-ink-strong: color-mix(in oklab, var(--color-foreground) 42%, transparent);
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  align-self: center;
+  margin: 0;
+  padding: var(--space-5);
+  overflow: clip;
+  border: var(--border-width-hairline) solid var(--color-border);
+  border-radius: var(--radius-surface);
+  background: color-mix(in oklab, var(--color-background) 96%, var(--color-foreground));
+}
+.fx-wire__nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block-end: var(--space-3);
+  border-block-end: var(--border-width-hairline) solid var(--color-border);
+}
+.fx-wire__navlinks {
+  display: grid;
+  grid-template-columns: repeat(3, var(--space-8));
+  gap: var(--space-2);
+}
+.fx-wire__body,
+.fx-wire__stack,
+.fx-wire__hero {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+.fx-wire__body {
+  gap: var(--space-5);
+}
+.fx-wire__hero {
+  position: relative;
+  padding-block: var(--space-3);
+}
+/* A few still stars behind a hero, as on the real recipe. */
+.fx-wire__hero[data-stars]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 72% 30%, var(--color-ornament) 1px, transparent 1.5px),
+    radial-gradient(circle at 88% 70%, var(--fx-wire-ink-strong) 1px, transparent 1.5px),
+    radial-gradient(circle at 60% 80%, var(--fx-wire-ink-strong) 1px, transparent 1.5px),
+    radial-gradient(circle at 94% 20%, var(--fx-wire-ink-strong) 1px, transparent 1.5px);
+}
+.fx-wire__line {
+  display: block;
+  inline-size: var(--w, 100%);
+  block-size: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--fx-wire-ink);
+}
+.fx-wire__line[data-tone='title'] {
+  block-size: var(--space-3);
+  background: var(--fx-wire-ink-strong);
+}
+.fx-wire__line[data-tone='heading'] {
+  block-size: var(--space-2);
+  background: var(--fx-wire-ink-strong);
+}
+.fx-wire__line[data-tone='gold'] {
+  background: var(--color-ornament);
+}
+.fx-wire__cols {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-5);
+}
+.fx-wire__toc {
+  padding-inline-start: var(--space-3);
+  border-inline-start: var(--border-width-hairline) solid var(--color-border);
+}
+.fx-wire__box {
+  display: grid;
+  gap: var(--space-2);
+  min-block-size: var(--space-8);
+  padding: var(--space-3);
+  border: var(--border-width-hairline) solid var(--color-border);
+  border-radius: var(--radius-surface);
+}
+.fx-wire__box[data-fill] {
+  background: color-mix(in oklab, var(--color-foreground) 5%, transparent);
+}
+.fx-wire__field {
+  display: block;
+  block-size: var(--space-4);
+  border-block-end: var(--border-width-hairline) solid var(--fx-wire-ink-strong);
+}
+.fx-wire__actions {
+  display: flex;
+  gap: var(--space-2);
+  padding-block-start: var(--space-1);
+}
+.fx-wire__pill {
+  display: block;
+  inline-size: var(--space-12);
+  block-size: var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+}
+.fx-wire__pill[data-variant='outline'] {
+  border: var(--border-width-hairline) solid var(--fx-wire-ink-strong);
+  background: transparent;
+}
+/* The case study's simulation slot: a plate with one orbit and its focal dot. */
+.fx-wire__stage {
+  position: relative;
+  aspect-ratio: 3 / 1;
+  border: var(--border-width-hairline) solid var(--color-border);
+  border-radius: var(--radius-surface);
+  background: color-mix(in oklab, var(--color-foreground) 5%, transparent);
+}
+.fx-wire__orbit {
+  position: absolute;
+  inset-block: 14%;
+  inset-inline-start: 50%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border: var(--border-width-hairline) solid var(--fx-wire-ink-strong);
+  border-radius: 50%;
+}
+.fx-wire__orbit::after {
+  content: '';
+  position: absolute;
+  inset-block-start: -3px;
+  inset-inline-start: calc(50% - 3px);
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--color-ornament);
+}
+.fx-wire__tabs {
+  display: flex;
+  gap: var(--space-4);
+  padding-block-end: var(--space-2);
+  border-block-end: var(--border-width-hairline) solid var(--color-border);
+}
+.fx-wire__tabs .fx-wire__line {
+  inline-size: var(--space-12);
+}
+@media (forced-colors: active) {
+  .fx-wire {
+    display: none;
+  }
+}
+
+/* A14. Steps (Use it page): a large numeral per step on a thin ornament line that runs down to the next one,
+   like the meridian of the hero. The content keeps its own column, so code blocks stay wide. */
+.fx-steps {
+  display: grid;
+  gap: var(--space-section-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fx-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--space-12) minmax(0, 1fr);
+  column-gap: var(--space-6);
+}
+.fx-step__number {
+  margin: 0;
+  text-align: center;
+  line-height: 1;
+}
+/* The line from under this numeral to the next step's numeral. */
+.fx-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-block: var(--space-16) calc(-1 * var(--space-section-sm));
+  inset-inline-start: calc(var(--space-12) / 2);
+  border-inline-start: var(--border-width-hairline) solid color-mix(in oklab, var(--color-ornament) 55%, transparent);
+}
+@media (min-width: 641px) {
+  .fx-step {
+    grid-template-columns: var(--space-20) minmax(0, 1fr);
+    column-gap: var(--space-10);
+  }
+  .fx-step:not(:last-child)::before {
+    inset-inline-start: calc(var(--space-20) / 2);
+  }
+}
+@media (forced-colors: active) {
+  .fx-step::before {
+    border-color: CanvasText;
+  }
 }

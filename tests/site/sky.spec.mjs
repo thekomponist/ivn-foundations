@@ -37,7 +37,7 @@ test('the sky recolors when the theme changes', async ({ page }) => {
   await openPage(page, 'index.html', { reducedMotion: true });
   await expect.poll(() => paintedPixels(page, SKY)).toBeGreaterThan(200);
   const a = await canvasSignature(page, SKY);
-  await page.locator('.ivn-page-header [data-theme-value="marble"]').click();
+  await page.locator('.ivn-page-header [data-fx-theme-toggle]').click();
   await expect.poll(() => canvasSignature(page, SKY), { timeout: 1000 }).not.toBe(a);
 });
 

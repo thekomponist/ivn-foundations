@@ -4,7 +4,7 @@
   packages/foundations/src, so viewing its source shows how to use the package.
   All paths are relative, so the site works from any folder, including a subfolder on GitHub Pages.
 -->
-<html lang="en" data-theme="night">
+<html lang="en" data-theme="night" data-motion-level="calm">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -34,14 +34,13 @@
     <link rel="stylesheet" href="../packages/foundations/src/css/celestial.css">
     <link rel="stylesheet" href="../packages/foundations/src/css/divider.css">
     <link rel="stylesheet" href="../packages/foundations/src/css/reveal.css">
+    <!-- The motion layer: motion.css after celestial.css. motion.global.js loads at the end of <body>. -->
+    <link rel="stylesheet" href="../packages/foundations/src/css/motion.css">
     <!-- The site's own styles: layout of the theme panels and the token samples, tokens only. -->
     <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="fx/fx.css">
-    <script src="fx/core.js" defer></script>
-    <script src="fx/stardust.js" defer></script>
-    <script src="site.js" defer></script>
   </head>
-  <body>
+  <body data-motion-dust data-fx-airy>
     <a class="ivn-skip-link ivn-focus-ripple" href="#main">Skip to content</a>
     <header class="ivn-page-header">
       <div class="ivn-container ivn-page-header__inner">
@@ -55,22 +54,21 @@
         </div>
         <nav class="ivn-page-nav" aria-label="Main">
           <ul class="ivn-page-nav__list" role="list">
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="principles.html">Principles</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="tokens.html">Tokens</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="typography.html">Typography</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="components.html" aria-current="page">Components</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="atmosphere.html">Atmosphere</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="recipes.html">Recipes</a></li>
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="use.html">Use it</a></li>
           </ul>
         </nav>
         <div class="ivn-page-header__actions">
-          <div class="ivn-theme-switch" role="group" aria-label="Theme" data-size="sm">
-            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="night" aria-pressed="true">
-              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Night
-            </button>
-            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="marble" aria-pressed="false">
-              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Marble
-            </button>
-          </div>
+          <button type="button" class="ivn-button ivn-focus-ripple fx-theme-toggle" data-size="sm" data-icon-only
+                  data-fx-theme-toggle aria-label="Switch to Marble">
+            <span class="ivn-button-icon" data-icon="moon" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>
+            <span class="ivn-button-icon" data-icon="sun" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+          </button>
           <button type="button" class="ivn-button ivn-focus-ripple ivn-page-menu-button" data-size="sm" data-icon-only
                   popovertarget="ivn-page-menu" aria-label="Menu">
             <span class="ivn-button-icon" data-icon="open" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></span>
@@ -100,18 +98,12 @@
       <section class="ivn-section" aria-labelledby="page-title">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack" data-reveal="enter" data-reveal-stagger>
+            <div class="ivn-stack fx-measure" data-gap="block" data-reveal="enter" data-reveal-stagger>
               <hgroup class="ivn-stack" data-gap="3">
                 <p class="ivn-label" data-tone="muted">Components</p>
-                <h1 class="ivn-heading" id="page-title">Twelve components in two themes</h1>
+                <h1 class="ivn-heading" data-size="display" id="page-title">Twelve pieces, ready to copy</h1>
               </hgroup>
-              <p class="ivn-text" data-size="lede">
-                Each example below is written once and shown in Night and in Marble. Copy the HTML under it.
-              </p>
-              <p class="ivn-text" data-tone="muted">
-                The examples use only the package CSS. The theme switch in the header changes the page around them;
-                the two panels keep their own theme.
-              </p>
+              <p class="ivn-text" data-size="lede">Each example is written once, with its HTML under it. The moon or sun above shows it in the other theme.</p>
             </div>
             <div class="ivn-split" data-ratio="6-6">
               <nav class="ivn-stack" aria-labelledby="components-list" data-gap="3">
@@ -132,9 +124,7 @@
                 </ul>
               </nav>
               <div class="ivn-stack">
-                <p class="ivn-text">
-                  Load the CSS in this order, after the boot script. Leave out the files of components you do not use.
-                </p>
+                <p class="ivn-text">Load the CSS in this order. Leave out what you do not use.</p>
                 <div class="ivn-code-block">
                   <div class="ivn-code-block-bar">
                     <span class="ivn-label ivn-code-block-title" data-tone="muted" id="code-load-title">In &lt;head&gt;</span>
@@ -181,9 +171,9 @@
       <section class="ivn-section" aria-labelledby="button">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="button">Button</h2>
-              <p class="ivn-text">A button runs an action on this page. Use one solid button per view; the others are outline or ghost. A link that goes to another page is a link, not a button.</p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="button" data-fx-blur>Button</h2>
+              <p class="ivn-text">A button runs an action on this page. One solid button per view.</p>
               <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/button.md">Read the button page</a>
             </div>
             <div class="ivn-stack site-example" data-gap="stack">
@@ -207,16 +197,24 @@
               </button>
             </div>
               </script>
-              <div class="ivn-split" data-ratio="6-6" data-align="stretch">
-              <div class="ivn-stack site-panel" data-theme="night">
-                <p class="ivn-label" data-tone="muted">Night</p>
-                <div class="ivn-stack" data-site-render="night"></div>
+              <div class="fx-compare" data-fx-compare style="--fx-split: 50%">
+                <div class="fx-compare__pane site-panel ivn-stack" data-theme="night" inert>
+                  <p class="ivn-label" data-tone="muted">Night</p>
+                  <div class="ivn-stack" data-site-render="night"></div>
+                </div>
+                <div class="fx-compare__pane site-panel ivn-stack" data-theme="marble" inert>
+                  <p class="ivn-label fx-compare__label-end" data-tone="muted">Marble</p>
+                  <div class="ivn-stack" data-site-render="marble"></div>
+                </div>
+                <span class="fx-compare__handle" aria-hidden="true"></span>
+                <input class="fx-compare__range" type="range" min="0" max="100" value="50" aria-label="Split between Night and Marble">
               </div>
-              <div class="ivn-stack site-panel" data-theme="marble">
-                <p class="ivn-label" data-tone="muted">Marble</p>
-                <div class="ivn-stack" data-site-render="marble"></div>
-              </div>
-            </div>
+              <details class="ivn-disclosure fx-source">
+                <summary class="ivn-disclosure-summary ivn-focus-ripple">
+                  <span class="ivn-disclosure-label">Show the HTML</span>
+                  <svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="ivn-disclosure-content">
               <div class="ivn-code-block">
               <div class="ivn-code-block-bar">
                 <span class="ivn-label ivn-code-block-title" data-tone="muted" id="code-button-title">HTML</span>
@@ -232,6 +230,8 @@
               </div>
               <pre class="ivn-code-block-pre"><code tabindex="0" data-site-code>The HTML of this example appears here when JavaScript runs. View the page source to read it now.</code></pre>
             </div>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -240,9 +240,9 @@
       <section class="ivn-section" aria-labelledby="surface">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="surface">Surface</h2>
-              <p class="ivn-text">A surface is an inked box: a hairline, 4px corners, padding, and the ink of everything inside. A card is the inverse of the page, a plate sits one step apart, and an outline keeps the ink of its parent.</p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="surface" data-fx-blur>Surface</h2>
+              <p class="ivn-text">An inked box. A card inverts the page, a plate sits one step apart, an outline keeps its parent's ink.</p>
               <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/surface.md">Read the surface page</a>
             </div>
             <div class="ivn-stack site-example" data-gap="stack">
@@ -262,16 +262,13 @@
               </div>
             </div>
               </script>
-              <div class="ivn-split" data-ratio="6-6" data-align="stretch">
-              <div class="ivn-stack site-panel" data-theme="night">
-                <p class="ivn-label" data-tone="muted">Night</p>
-                <div class="ivn-stack" data-site-render="night"></div>
-              </div>
-              <div class="ivn-stack site-panel" data-theme="marble">
-                <p class="ivn-label" data-tone="muted">Marble</p>
-                <div class="ivn-stack" data-site-render="marble"></div>
-              </div>
-            </div>
+              <div class="ivn-stack site-panel" data-site-render="surface"></div>
+              <details class="ivn-disclosure fx-source">
+                <summary class="ivn-disclosure-summary ivn-focus-ripple">
+                  <span class="ivn-disclosure-label">Show the HTML</span>
+                  <svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="ivn-disclosure-content">
               <div class="ivn-code-block">
               <div class="ivn-code-block-bar">
                 <span class="ivn-label ivn-code-block-title" data-tone="muted" id="code-surface-title">HTML</span>
@@ -287,6 +284,8 @@
               </div>
               <pre class="ivn-code-block-pre"><code tabindex="0" data-site-code>The HTML of this example appears here when JavaScript runs. View the page source to read it now.</code></pre>
             </div>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -295,9 +294,9 @@
       <section class="ivn-section" aria-labelledby="form-field">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="form-field">Form field</h2>
-              <p class="ivn-text">Every field has a visible label. The order is label, help, error, then the control. An error says how to fix the value.</p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="form-field" data-fx-blur>Form field</h2>
+              <p class="ivn-text">A visible label, then help, error, and the control. An error says how to fix it.</p>
               <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/form-field.md">Read the form field page</a>
             </div>
             <div class="ivn-stack site-example" data-gap="stack">
@@ -345,16 +344,13 @@
               </div>
             </div>
               </script>
-              <div class="ivn-split" data-ratio="6-6" data-align="stretch">
-              <div class="ivn-stack site-panel" data-theme="night">
-                <p class="ivn-label" data-tone="muted">Night</p>
-                <div class="ivn-stack" data-site-render="night"></div>
-              </div>
-              <div class="ivn-stack site-panel" data-theme="marble">
-                <p class="ivn-label" data-tone="muted">Marble</p>
-                <div class="ivn-stack" data-site-render="marble"></div>
-              </div>
-            </div>
+              <div class="ivn-stack site-panel" data-site-render="form-field"></div>
+              <details class="ivn-disclosure fx-source">
+                <summary class="ivn-disclosure-summary ivn-focus-ripple">
+                  <span class="ivn-disclosure-label">Show the HTML</span>
+                  <svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="ivn-disclosure-content">
               <div class="ivn-code-block">
               <div class="ivn-code-block-bar">
                 <span class="ivn-label ivn-code-block-title" data-tone="muted" id="code-form-field-title">HTML</span>
@@ -370,6 +366,8 @@
               </div>
               <pre class="ivn-code-block-pre"><code tabindex="0" data-site-code>The HTML of this example appears here when JavaScript runs. View the page source to read it now.</code></pre>
             </div>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -378,9 +376,9 @@
       <section class="ivn-section" aria-labelledby="page-frame">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="page-frame">Page frame</h2>
-              <p class="ivn-text">The frame of one page: a skip link, a sticky header with the logo, the main navigation and the theme switch, a menu on phones, and a footer. This page uses it, so the live example is the frame around you. Narrow the window below 960px to see the menu button.</p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="page-frame" data-fx-blur>Page frame</h2>
+              <p class="ivn-text">Skip link, sticky header, menu on phones, and footer. This page is the live example.</p>
               <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/page-frame.md">Read the page frame page</a>
             </div>
             <div class="ivn-stack site-example" data-gap="stack">
@@ -439,6 +437,12 @@
               </div>
             </footer>
               </script>
+              <details class="ivn-disclosure fx-source">
+                <summary class="ivn-disclosure-summary ivn-focus-ripple">
+                  <span class="ivn-disclosure-label">Show the HTML</span>
+                  <svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="ivn-disclosure-content">
               <div class="ivn-code-block">
               <div class="ivn-code-block-bar">
                 <span class="ivn-label ivn-code-block-title" data-tone="muted" id="code-page-frame-title">HTML</span>
@@ -454,6 +458,8 @@
               </div>
               <pre class="ivn-code-block-pre"><code tabindex="0" data-site-code>The HTML of this example appears here when JavaScript runs. View the page source to read it now.</code></pre>
             </div>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -462,9 +468,9 @@
       <section class="ivn-section" aria-labelledby="disclosure">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="disclosure">Disclosure</h2>
-              <p class="ivn-text">One section of extra content that opens and closes, built on details and summary with no script. Put several in one wrapper with no gap so their lines join.</p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="disclosure" data-fx-blur>Disclosure</h2>
+              <p class="ivn-text">Extra content that opens and closes, with no script.</p>
               <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/disclosure.md">Read the disclosure page</a>
             </div>
             <div class="ivn-stack site-example" data-gap="stack">
@@ -490,16 +496,13 @@
               </details>
             </div>
               </script>
-              <div class="ivn-split" data-ratio="6-6" data-align="stretch">
-              <div class="ivn-stack site-panel" data-theme="night">
-                <p class="ivn-label" data-tone="muted">Night</p>
-                <div class="ivn-stack" data-site-render="night"></div>
-              </div>
-              <div class="ivn-stack site-panel" data-theme="marble">
-                <p class="ivn-label" data-tone="muted">Marble</p>
-                <div class="ivn-stack" data-site-render="marble"></div>
-              </div>
-            </div>
+              <div class="ivn-stack site-panel" data-site-render="disclosure"></div>
+              <details class="ivn-disclosure fx-source">
+                <summary class="ivn-disclosure-summary ivn-focus-ripple">
+                  <span class="ivn-disclosure-label">Show the HTML</span>
+                  <svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="ivn-disclosure-content">
               <div class="ivn-code-block">
               <div class="ivn-code-block-bar">
                 <span class="ivn-label ivn-code-block-title" data-tone="muted" id="code-disclosure-title">HTML</span>
@@ -515,6 +518,8 @@
               </div>
               <pre class="ivn-code-block-pre"><code tabindex="0" data-site-code>The HTML of this example appears here when JavaScript runs. View the page source to read it now.</code></pre>
             </div>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -523,9 +528,9 @@
       <section class="ivn-section" aria-labelledby="tabs">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="tabs">Tabs</h2>
-              <p class="ivn-text">Two to six equal views of one topic, one at a time. The arrow keys select a tab at once. Plain HTML gets the look from the CSS and needs its own script for the behavior; this site uses site.js.</p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="tabs" data-fx-blur>Tabs</h2>
+              <p class="ivn-text">Two to six equal views of one topic. Arrow keys select at once.</p>
               <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/tabs.md">Read the tabs page</a>
             </div>
             <div class="ivn-stack site-example" data-gap="stack">
@@ -561,16 +566,13 @@
               </div>
             </div>
               </script>
-              <div class="ivn-split" data-ratio="6-6" data-align="stretch">
-              <div class="ivn-stack site-panel" data-theme="night">
-                <p class="ivn-label" data-tone="muted">Night</p>
-                <div class="ivn-stack" data-site-render="night"></div>
-              </div>
-              <div class="ivn-stack site-panel" data-theme="marble">
-                <p class="ivn-label" data-tone="muted">Marble</p>
-                <div class="ivn-stack" data-site-render="marble"></div>
-              </div>
-            </div>
+              <div class="ivn-stack site-panel" data-site-render="tabs"></div>
+              <details class="ivn-disclosure fx-source">
+                <summary class="ivn-disclosure-summary ivn-focus-ripple">
+                  <span class="ivn-disclosure-label">Show the HTML</span>
+                  <svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="ivn-disclosure-content">
               <div class="ivn-code-block">
               <div class="ivn-code-block-bar">
                 <span class="ivn-label ivn-code-block-title" data-tone="muted" id="code-tabs-title">HTML</span>
@@ -586,6 +588,8 @@
               </div>
               <pre class="ivn-code-block-pre"><code tabindex="0" data-site-code>The HTML of this example appears here when JavaScript runs. View the page source to read it now.</code></pre>
             </div>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -594,9 +598,9 @@
       <section class="ivn-section" aria-labelledby="table">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="table">Table</h2>
-              <p class="ivn-text">Static data compared in rows and columns, with a caption. On a narrow screen only the table scrolls sideways. The values below are the real corner tokens.</p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="table" data-fx-blur>Table</h2>
+              <p class="ivn-text">Rows and columns with a caption. Only the table scrolls sideways.</p>
               <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/table.md">Read the table page</a>
             </div>
             <div class="ivn-stack site-example" data-gap="stack">
@@ -639,16 +643,13 @@
               </div>
             </div>
               </script>
-              <div class="ivn-split" data-ratio="6-6" data-align="stretch">
-              <div class="ivn-stack site-panel" data-theme="night">
-                <p class="ivn-label" data-tone="muted">Night</p>
-                <div class="ivn-stack" data-site-render="night"></div>
-              </div>
-              <div class="ivn-stack site-panel" data-theme="marble">
-                <p class="ivn-label" data-tone="muted">Marble</p>
-                <div class="ivn-stack" data-site-render="marble"></div>
-              </div>
-            </div>
+              <div class="ivn-stack site-panel" data-site-render="table"></div>
+              <details class="ivn-disclosure fx-source">
+                <summary class="ivn-disclosure-summary ivn-focus-ripple">
+                  <span class="ivn-disclosure-label">Show the HTML</span>
+                  <svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="ivn-disclosure-content">
               <div class="ivn-code-block">
               <div class="ivn-code-block-bar">
                 <span class="ivn-label ivn-code-block-title" data-tone="muted" id="code-table-title">HTML</span>
@@ -664,6 +665,8 @@
               </div>
               <pre class="ivn-code-block-pre"><code tabindex="0" data-site-code>The HTML of this example appears here when JavaScript runs. View the page source to read it now.</code></pre>
             </div>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -672,9 +675,9 @@
       <section class="ivn-section" aria-labelledby="code-block">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="code-block">Code block</h2>
-              <p class="ivn-text">Several lines of code in one color, exactly as typed. Long lines scroll inside the block, never the page. A keyboard key in a sentence uses the kbd element.</p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="code-block" data-fx-blur>Code block</h2>
+              <p class="ivn-text">Code in one color, exactly as typed. Long lines scroll inside the block.</p>
               <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/code-block.md">Read the code block page</a>
             </div>
             <div class="ivn-stack site-example" data-gap="stack">
@@ -692,16 +695,13 @@
               </p>
             </div>
               </script>
-              <div class="ivn-split" data-ratio="6-6" data-align="stretch">
-              <div class="ivn-stack site-panel" data-theme="night">
-                <p class="ivn-label" data-tone="muted">Night</p>
-                <div class="ivn-stack" data-site-render="night"></div>
-              </div>
-              <div class="ivn-stack site-panel" data-theme="marble">
-                <p class="ivn-label" data-tone="muted">Marble</p>
-                <div class="ivn-stack" data-site-render="marble"></div>
-              </div>
-            </div>
+              <div class="ivn-stack site-panel" data-site-render="code-block"></div>
+              <details class="ivn-disclosure fx-source">
+                <summary class="ivn-disclosure-summary ivn-focus-ripple">
+                  <span class="ivn-disclosure-label">Show the HTML</span>
+                  <svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="ivn-disclosure-content">
               <div class="ivn-code-block">
               <div class="ivn-code-block-bar">
                 <span class="ivn-label ivn-code-block-title" data-tone="muted" id="code-code-block-title">HTML</span>
@@ -717,6 +717,8 @@
               </div>
               <pre class="ivn-code-block-pre"><code tabindex="0" data-site-code>The HTML of this example appears here when JavaScript runs. View the page source to read it now.</code></pre>
             </div>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -725,9 +727,9 @@
       <section class="ivn-section" aria-labelledby="dialog">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="dialog">Dialog</h2>
-              <p class="ivn-text">A modal dialog for one decision that must be answered before the reader goes on. It is the native dialog element: Escape, the close button, and Cancel close it. A click on the backdrop does not.</p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="dialog" data-fx-blur>Dialog</h2>
+              <p class="ivn-text">One decision that must be answered first. Escape, Close, and Cancel close it.</p>
               <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/dialog.md">Read the dialog page</a>
             </div>
             <div class="ivn-stack site-example" data-gap="stack">
@@ -767,16 +769,13 @@
               </div>
             </dialog>
               </script>
-              <div class="ivn-split" data-ratio="6-6" data-align="stretch">
-              <div class="ivn-stack site-panel" data-theme="night">
-                <p class="ivn-label" data-tone="muted">Night</p>
-                <div class="ivn-stack" data-site-render="night"></div>
-              </div>
-              <div class="ivn-stack site-panel" data-theme="marble">
-                <p class="ivn-label" data-tone="muted">Marble</p>
-                <div class="ivn-stack" data-site-render="marble"></div>
-              </div>
-            </div>
+              <div class="ivn-stack site-panel" data-site-render="dialog"></div>
+              <details class="ivn-disclosure fx-source">
+                <summary class="ivn-disclosure-summary ivn-focus-ripple">
+                  <span class="ivn-disclosure-label">Show the HTML</span>
+                  <svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="ivn-disclosure-content">
               <div class="ivn-code-block">
               <div class="ivn-code-block-bar">
                 <span class="ivn-label ivn-code-block-title" data-tone="muted" id="code-dialog-title">HTML</span>
@@ -792,6 +791,8 @@
               </div>
               <pre class="ivn-code-block-pre"><code tabindex="0" data-site-code>The HTML of this example appears here when JavaScript runs. View the page source to read it now.</code></pre>
             </div>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -800,9 +801,9 @@
       <section class="ivn-section" aria-labelledby="toast">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="toast">Toast</h2>
-              <p class="ivn-text">A short result of something the reader did, shown in the corner without moving focus. The panels show the markup of one message. The button below sends a real one to the toaster of this page, in the theme of the page.</p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="toast" data-fx-blur>Toast</h2>
+              <p class="ivn-text">A short result in the corner, without moving focus.</p>
               <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/toast.md">Read the toast page</a>
             </div>
             <div class="ivn-stack site-example" data-gap="stack">
@@ -820,22 +821,19 @@
               </li>
             </ol>
               </script>
-              <div class="ivn-split" data-ratio="6-6" data-align="stretch">
-              <div class="ivn-stack site-panel" data-theme="night">
-                <p class="ivn-label" data-tone="muted">Night</p>
-                <div class="ivn-stack" data-site-render="night"></div>
-              </div>
-              <div class="ivn-stack site-panel" data-theme="marble">
-                <p class="ivn-label" data-tone="muted">Marble</p>
-                <div class="ivn-stack" data-site-render="marble"></div>
-              </div>
-            </div>
+              <div class="ivn-stack site-panel" data-site-render="toast"></div>
               <div class="ivn-stack" data-direction="row">
-                <button class="ivn-button ivn-focus-ripple" type="button" data-site-toast="success"
+                <button class="ivn-button ivn-focus-ripple" type="button" data-variant="solid" data-fx-glint data-site-toast="success"
                         data-site-toast-title="Sample link copied.">
                   <span class="ivn-button-label">Show a sample toast</span>
                 </button>
               </div>
+              <details class="ivn-disclosure fx-source">
+                <summary class="ivn-disclosure-summary ivn-focus-ripple">
+                  <span class="ivn-disclosure-label">Show the HTML</span>
+                  <svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="ivn-disclosure-content">
               <div class="ivn-code-block">
               <div class="ivn-code-block-bar">
                 <span class="ivn-label ivn-code-block-title" data-tone="muted" id="code-toast-title">HTML</span>
@@ -851,6 +849,8 @@
               </div>
               <pre class="ivn-code-block-pre"><code tabindex="0" data-site-code>The HTML of this example appears here when JavaScript runs. View the page source to read it now.</code></pre>
             </div>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -859,9 +859,9 @@
       <section class="ivn-section" aria-labelledby="callout">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="callout">Callout</h2>
-              <p class="ivn-text">A status message that stays in the page while its state holds. One hairline, one icon, and words carry the tone, so the title names the state with a status word.</p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="callout" data-fx-blur>Callout</h2>
+              <p class="ivn-text">A status that stays in the page. An icon and a status word carry the tone.</p>
               <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/callout.md">Read the callout page</a>
             </div>
             <div class="ivn-stack site-example" data-gap="stack">
@@ -876,16 +876,13 @@
               </div>
             </div>
               </script>
-              <div class="ivn-split" data-ratio="6-6" data-align="stretch">
-              <div class="ivn-stack site-panel" data-theme="night">
-                <p class="ivn-label" data-tone="muted">Night</p>
-                <div class="ivn-stack" data-site-render="night"></div>
-              </div>
-              <div class="ivn-stack site-panel" data-theme="marble">
-                <p class="ivn-label" data-tone="muted">Marble</p>
-                <div class="ivn-stack" data-site-render="marble"></div>
-              </div>
-            </div>
+              <div class="ivn-stack site-panel" data-site-render="callout"></div>
+              <details class="ivn-disclosure fx-source">
+                <summary class="ivn-disclosure-summary ivn-focus-ripple">
+                  <span class="ivn-disclosure-label">Show the HTML</span>
+                  <svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="ivn-disclosure-content">
               <div class="ivn-code-block">
               <div class="ivn-code-block-bar">
                 <span class="ivn-label ivn-code-block-title" data-tone="muted" id="code-callout-title">HTML</span>
@@ -901,6 +898,8 @@
               </div>
               <pre class="ivn-code-block-pre"><code tabindex="0" data-site-code>The HTML of this example appears here when JavaScript runs. View the page source to read it now.</code></pre>
             </div>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -909,9 +908,9 @@
       <section class="ivn-section" aria-labelledby="divider">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="divider">Divider</h2>
-              <p class="ivn-text">A hairline between two groups, a short vertical line between inline items, or one star ornament at the end of a chapter. The container gives the space, never the divider.</p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="divider" data-fx-blur>Divider</h2>
+              <p class="ivn-text">A hairline, a short vertical line, or one star at the end of a chapter.</p>
               <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/divider.md">Read the divider page</a>
             </div>
             <div class="ivn-stack site-example" data-gap="stack">
@@ -930,16 +929,13 @@
                 class="ivn-divider-star"></span></div>
             </div>
               </script>
-              <div class="ivn-split" data-ratio="6-6" data-align="stretch">
-              <div class="ivn-stack site-panel" data-theme="night">
-                <p class="ivn-label" data-tone="muted">Night</p>
-                <div class="ivn-stack" data-site-render="night"></div>
-              </div>
-              <div class="ivn-stack site-panel" data-theme="marble">
-                <p class="ivn-label" data-tone="muted">Marble</p>
-                <div class="ivn-stack" data-site-render="marble"></div>
-              </div>
-            </div>
+              <div class="ivn-stack site-panel" data-site-render="divider"></div>
+              <details class="ivn-disclosure fx-source">
+                <summary class="ivn-disclosure-summary ivn-focus-ripple">
+                  <span class="ivn-disclosure-label">Show the HTML</span>
+                  <svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="ivn-disclosure-content">
               <div class="ivn-code-block">
               <div class="ivn-code-block-bar">
                 <span class="ivn-label ivn-code-block-title" data-tone="muted" id="code-divider-title">HTML</span>
@@ -955,6 +951,8 @@
               </div>
               <pre class="ivn-code-block-pre"><code tabindex="0" data-site-code>The HTML of this example appears here when JavaScript runs. View the page source to read it now.</code></pre>
             </div>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -964,25 +962,30 @@
     <footer class="ivn-page-footer fx-footer">
       <div class="ivn-container">
         <canvas class="fx-stardust" data-fx-stardust aria-hidden="true"></canvas>
-        <nav class="fx-footer__nav" aria-label="All pages">
-          <ul class="ivn-text" data-size="caption" role="list">
-            <li><a class="ivn-link" href="./">Home</a></li>
-            <li><a class="ivn-link" href="principles.html">Principles</a></li>
-            <li><a class="ivn-link" href="tokens.html">Tokens</a></li>
-            <li><a class="ivn-link" href="typography.html">Typography</a></li>
-            <li><a class="ivn-link" href="components.html" aria-current="page">Components</a></li>
-            <li><a class="ivn-link" href="atmosphere.html">Atmosphere</a></li>
-            <li><a class="ivn-link" href="recipes.html">Recipes</a></li>
-            <li><a class="ivn-link" href="use.html">Use it</a></li>
-            <li><a class="ivn-link" href="https://github.com/thekomponist/ivn-foundations">GitHub</a></li>
-          </ul>
-        </nav>
         <div class="fx-footer__legal">
           <p class="ivn-text fx-footer__license" data-size="caption">Code under the MIT license. The IVN name and mark are not licensed.</p>
-          <p class="ivn-text fx-footer__copyright" data-size="caption">© 2026 · IVN Foundations 0.1.1</p>
+          <div class="fx-footer__end">
+            <a class="ivn-text fx-footer__github ivn-focus-ripple" data-size="caption" href="https://github.com/thekomponist/ivn-foundations"
+               aria-label="Make it real: the source on GitHub">Make it real</a>
+            <p class="ivn-text fx-footer__copyright" data-size="caption">© 2026 · IVN Foundations 0.1.1</p>
+          </div>
         </div>
       </div>
     </footer>
+    <!-- Motion: GSAP first, then the engine, all with defer so they run in this order after the page is parsed.
+         Copies of dist/vendor/gsap/ and dist/motion.global.js from the 0.1.1 release. With reduced motion the
+         engine animates nothing. -->
+    <script src="vendor/gsap/gsap.min.js" defer></script>
+    <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="motion.global.js" defer></script>
+    <!-- The showcase effects (site/fx/), then the site's own script. -->
+    <script src="fx/core.js" defer></script>
+    <script src="fx/theme.js" defer></script>
+    <script src="fx/glint.js" defer></script>
+    <script src="fx/blur.js" defer></script>
+    <script src="fx/stardust.js" defer></script>
+    <script src="fx/compare.js" defer></script>
+    <script src="site.js" defer></script>
     <!-- The toaster: once, the last child of <body>, empty until a message arrives. site.js adds the messages. -->
     <section class="ivn-toaster" aria-label="Notifications" data-type-context="product">
       <ol class="ivn-toast-list" aria-live="polite"></ol>

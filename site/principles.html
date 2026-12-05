@@ -4,7 +4,7 @@
   packages/foundations/src, so viewing its source shows how to use the package.
   All paths are relative, so the site works from any folder, including a subfolder on GitHub Pages.
 -->
-<html lang="en" data-theme="night">
+<html lang="en" data-theme="night" data-motion-level="calm">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -34,14 +34,13 @@
     <link rel="stylesheet" href="../packages/foundations/src/css/celestial.css">
     <link rel="stylesheet" href="../packages/foundations/src/css/divider.css">
     <link rel="stylesheet" href="../packages/foundations/src/css/reveal.css">
+    <!-- The motion layer: motion.css after celestial.css. motion.global.js loads at the end of <body>. -->
+    <link rel="stylesheet" href="../packages/foundations/src/css/motion.css">
     <!-- The site's own styles: layout of the theme panels and the token samples, tokens only. -->
     <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="fx/fx.css">
-    <script src="fx/core.js" defer></script>
-    <script src="fx/stardust.js" defer></script>
-    <script src="site.js" defer></script>
   </head>
-  <body>
+  <body data-motion-dust data-fx-airy>
     <a class="ivn-skip-link ivn-focus-ripple" href="#main">Skip to content</a>
     <header class="ivn-page-header">
       <div class="ivn-container ivn-page-header__inner">
@@ -55,22 +54,21 @@
         </div>
         <nav class="ivn-page-nav" aria-label="Main">
           <ul class="ivn-page-nav__list" role="list">
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="principles.html" aria-current="page">Principles</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="tokens.html">Tokens</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="typography.html">Typography</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="components.html">Components</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="atmosphere.html">Atmosphere</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="recipes.html">Recipes</a></li>
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="use.html">Use it</a></li>
           </ul>
         </nav>
         <div class="ivn-page-header__actions">
-          <div class="ivn-theme-switch" role="group" aria-label="Theme" data-size="sm">
-            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="night" aria-pressed="true">
-              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Night
-            </button>
-            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="marble" aria-pressed="false">
-              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Marble
-            </button>
-          </div>
+          <button type="button" class="ivn-button ivn-focus-ripple fx-theme-toggle" data-size="sm" data-icon-only
+                  data-fx-theme-toggle aria-label="Switch to Marble">
+            <span class="ivn-button-icon" data-icon="moon" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>
+            <span class="ivn-button-icon" data-icon="sun" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+          </button>
           <button type="button" class="ivn-button ivn-focus-ripple ivn-page-menu-button" data-size="sm" data-icon-only
                   popovertarget="ivn-page-menu" aria-label="Menu">
             <span class="ivn-button-icon" data-icon="open" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></span>
@@ -99,68 +97,74 @@
     <main id="main" tabindex="-1">
       <section class="ivn-section" aria-labelledby="page-title">
         <div class="ivn-container">
-          <div class="ivn-stack" data-reveal="enter" data-reveal-stagger>
+          <div class="ivn-stack fx-measure" data-gap="block" data-reveal="enter" data-reveal-stagger>
             <hgroup class="ivn-stack" data-gap="3">
               <p class="ivn-label" data-tone="muted">Principles</p>
-              <h1 class="ivn-heading" id="page-title">What the system holds to</h1>
+              <h1 class="ivn-heading" data-size="display" id="page-title">What the system holds to</h1>
             </hgroup>
-            <p class="ivn-text" data-size="lede">The ideas behind every token and component, in the order they matter.</p>
-            <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/README.md">Read the documentation</a>
+            <p class="ivn-text" data-size="lede">Eight ideas behind every token and component, in the order they matter.</p>
           </div>
         </div>
       </section>
 
-      <section class="ivn-section" aria-labelledby="mood">
+      <section class="ivn-section" aria-labelledby="restraint">
         <div class="ivn-container">
-          <div class="ivn-split" data-ratio="4-8">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" data-size="3" id="mood">A night sky over old stone</h2>
-            </div>
-            <div class="ivn-stack">
-              <p class="ivn-text" data-size="lede">The mood is celestial, classic, and quiet luxury: deep navy, one warm gold, and ivory.</p>
+          <div class="ivn-stack" data-gap="block">
+            <div class="ivn-stack fx-measure">
+              <p class="ivn-heading site-numeral" data-size="4">I</p>
+              <h2 class="ivn-heading" id="restraint" data-fx-blur>Restraint is the luxury</h2>
               <p class="ivn-text">
-                Luxury comes from restraint. A page has few elements, much empty room, and one focal point. There are no gods,
-                statues, temples, or stock photos, and no glass, glow, drop shadows, or metallic gradients. Surfaces and hairlines
+                Few elements, much empty room, and one focal point. No glass, glow, or drop shadows: surfaces and hairlines
                 separate the parts.
               </p>
             </div>
+            <p class="fx-statement" data-fx-blur>Deep navy, one warm gold, and ivory.</p>
           </div>
         </div>
       </section>
 
       <section class="ivn-section" aria-labelledby="anchors">
         <div class="ivn-container">
-          <div class="ivn-split" data-ratio="4-8">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" data-size="3" id="anchors">Eight anchors, two themes</h2>
-            </div>
-            <div class="ivn-stack">
+          <div class="ivn-stack" data-gap="block">
+            <div class="ivn-stack fx-measure">
+              <p class="ivn-heading site-numeral" data-size="4">II</p>
+              <h2 class="ivn-heading" id="anchors" data-fx-blur>Eight anchors, two themes</h2>
               <p class="ivn-text">
-                Every color comes from eight anchors: Void, Abyss, and Deep in the navy family, then Stone, Sand, Bronze, Gold, and
-                Ivory. Night, the default, is dark navy with gold. Marble is warm ivory with navy. Both themes are cut from the same
-                anchors, so one markup reads well in either.
+                Every color comes from these eight. Night is navy with gold, Marble is ivory with navy, so one markup reads
+                well in either.
               </p>
-              <p class="ivn-text">
-                Pages never write a color value. They read roles such as <code class="ivn-code">--color-surface-page-fg</code>,
-                and the roles change with the theme.
-              </p>
-              <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="tokens.html">See the surfaces and ink</a>
             </div>
+            <ol class="site-anchors ivn-text" data-size="caption" role="list">
+              <li><span class="site-anchor-mark" style="--site-anchor: var(--color-void)"></span>Void</li>
+              <li><span class="site-anchor-mark" style="--site-anchor: var(--color-abyss)"></span>Abyss</li>
+              <li><span class="site-anchor-mark" style="--site-anchor: var(--color-deep)"></span>Deep</li>
+              <li><span class="site-anchor-mark" style="--site-anchor: var(--color-stone)"></span>Stone</li>
+              <li><span class="site-anchor-mark" style="--site-anchor: var(--color-sand)"></span>Sand</li>
+              <li><span class="site-anchor-mark" style="--site-anchor: var(--color-bronze)"></span>Bronze</li>
+              <li><span class="site-anchor-mark" style="--site-anchor: var(--color-gold)"></span>Gold</li>
+              <li><span class="site-anchor-mark" style="--site-anchor: var(--color-ivory)"></span>Ivory</li>
+            </ol>
+            <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="tokens.html">See the surfaces and ink</a>
           </div>
         </div>
       </section>
 
       <section class="ivn-section" aria-labelledby="gold">
         <div class="ivn-container">
-          <div class="ivn-split" data-ratio="4-8">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" data-size="3" id="gold">Gold is the only accent</h2>
-            </div>
-            <div class="ivn-stack">
+          <div class="ivn-stack" data-gap="block">
+            <div class="ivn-stack fx-measure">
+              <p class="ivn-heading site-numeral" data-size="4">III</p>
+              <h2 class="ivn-heading" id="gold" data-fx-blur>Gold is the only accent</h2>
               <p class="ivn-text">
-                Gold marks links, the focus ring, ornaments, and the one filled button. It is never body text. On Ivory and Sand,
-                gold is too light to read, so Marble uses bronze for the same jobs. A view has at most one filled button.
+                Gold marks links, the focus ring, ornaments, and the one filled button in a view. Marble uses bronze where
+                gold is too light to read.
               </p>
+            </div>
+            <div class="ivn-stack" data-direction="row" data-gap="inline">
+              <a class="ivn-button ivn-focus-ripple" href="components.html#button" data-variant="solid" data-fx-glint>
+                <span class="ivn-button-label">See the button</span>
+                <span class="ivn-button-icon" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+              </a>
             </div>
           </div>
         </div>
@@ -168,126 +172,138 @@
 
       <section class="ivn-section" aria-labelledby="ink">
         <div class="ivn-container">
-          <div class="ivn-split" data-ratio="4-8">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" data-size="3" id="ink">Every surface owns its ink</h2>
-            </div>
-            <div class="ivn-stack">
+          <div class="ivn-stack" data-gap="block">
+            <div class="ivn-stack fx-measure">
+              <p class="ivn-heading site-numeral" data-size="4">IV</p>
+              <h2 class="ivn-heading" id="ink" data-fx-blur>Every surface owns its ink</h2>
               <p class="ivn-text">
-                There are three surfaces: the page, a plate one step apart, and a card that is the inverse of the page. Each one
-                sets its background and its text, links, lines, and status colors together. Ink from one surface is never used on
-                another.
+                Each surface sets its background, text, links, and lines together. Ink from one is never used on another.
               </p>
             </div>
+            <ul class="site-surfaces" role="list">
+              <li class="ivn-stack site-swatch" data-gap="2">
+                <p class="ivn-label">Page</p>
+                <p class="ivn-text">The ground of every view.</p>
+              </li>
+              <li class="ivn-surface ivn-stack site-swatch" data-surface="plate" data-gap="2">
+                <p class="ivn-label">Plate</p>
+                <p class="ivn-text">One step apart from the page.</p>
+              </li>
+              <li class="ivn-surface ivn-stack site-swatch" data-surface="card" data-gap="2">
+                <p class="ivn-label">Card</p>
+                <p class="ivn-text">The inverse of the page.</p>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
 
       <section class="ivn-section" aria-labelledby="type">
         <div class="ivn-container">
-          <div class="ivn-split" data-ratio="4-8">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" data-size="3" id="type">Two faces, set by primitives</h2>
-            </div>
-            <div class="ivn-stack">
+          <div class="ivn-stack" data-gap="block">
+            <div class="ivn-stack fx-measure">
+              <p class="ivn-heading site-numeral" data-size="4">V</p>
+              <h2 class="ivn-heading" id="type" data-fx-blur>Two faces, set by primitives</h2>
               <p class="ivn-text">
-                Cinzel sets headings of 18px and up, in capitals and small capitals. AR One Sans sets everything else. Headings
-                are written in sentence case and never uppercased by CSS. Text always goes through a type primitive, so no page
-                sets its own size or font.
+                Cinzel sets the headings, AR One Sans sets the rest. Text always goes through a type primitive, so no page sets
+                its own size or font.
               </p>
-              <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="typography.html">See the typography</a>
             </div>
+            <div class="ivn-split" data-ratio="6-6">
+              <div class="ivn-stack" data-gap="2">
+                <p class="ivn-label" data-tone="muted">Cinzel</p>
+                <p class="ivn-heading" data-size="2">Old stone</p>
+              </div>
+              <div class="ivn-stack" data-gap="2">
+                <p class="ivn-label" data-tone="muted">AR One Sans</p>
+                <p class="ivn-text" data-size="lede">Clear, calm text for everything else.</p>
+              </div>
+            </div>
+            <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="typography.html">See the typography</a>
           </div>
         </div>
       </section>
 
       <section class="ivn-section" aria-labelledby="floor">
         <div class="ivn-container">
-          <div class="ivn-split" data-ratio="4-8">
+          <div class="ivn-stack fx-measure" data-gap="block">
             <div class="ivn-stack">
-              <h2 class="ivn-heading" data-size="3" id="floor">The floor never moves</h2>
+              <p class="ivn-heading site-numeral" data-size="4">VI</p>
+              <h2 class="ivn-heading" id="floor" data-fx-blur>The floor never moves</h2>
+              <p class="ivn-text">Every page meets these in both themes.</p>
             </div>
-            <div class="ivn-stack">
-              <p class="ivn-text">Every page meets these rules in both themes:</p>
-              <div class="ivn-prose">
+            <div class="ivn-prose">
               <ul>
-                <li>Contrast WCAG 2.2 AA: 4.5:1 for text, 3:1 for large text and UI marks</li>
-                <li>Focus is always visible, and everything works with the keyboard</li>
-                <li>Touch targets are at least 24px</li>
-                <li>Reduced motion is respected, and motion never carries meaning</li>
-                <li>Status is never color alone: an icon and a word go with it</li>
-                <li>No made-up data: sample text is marked as sample</li>
+                <li>Contrast of WCAG 2.2 AA</li>
+                <li>Visible focus and full keyboard use</li>
+                <li>Touch targets of at least 24px</li>
+                <li>Reduced motion respected</li>
+                <li>Status never by color alone</li>
+                <li>Sample text marked as sample</li>
               </ul>
-              </div>
-              <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/accessibility.md">Read the accessibility rules</a>
             </div>
+            <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/accessibility.md">Read the accessibility rules</a>
           </div>
         </div>
       </section>
 
       <section class="ivn-section" aria-labelledby="atmosphere">
         <div class="ivn-container">
-          <div class="ivn-split" data-ratio="4-8">
+          <div class="ivn-stack fx-measure" data-gap="block">
             <div class="ivn-stack">
-              <h2 class="ivn-heading" data-size="3" id="atmosphere">A small atmosphere budget</h2>
-            </div>
-            <div class="ivn-stack">
+              <p class="ivn-heading site-numeral" data-size="4">VII</p>
+              <h2 class="ivn-heading" id="atmosphere" data-fx-blur>A small atmosphere budget</h2>
               <p class="ivn-text">
-                A few stars, content that fades in once, a hairline, and at most one star ornament per view. Motion is calm by
-                default and louder only on one stage section. Nothing loops except the focus ripple.
+                A few stars, content that arrives once, and at most one ornament or glint per view. Motion never bounces.
               </p>
-              <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="atmosphere.html">See the atmosphere</a>
             </div>
+            <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="atmosphere.html">See the atmosphere</a>
           </div>
         </div>
       </section>
 
       <section class="ivn-section" aria-labelledby="words">
         <div class="ivn-container">
-          <div class="ivn-split" data-ratio="4-8">
+          <div class="ivn-stack fx-measure" data-gap="block">
             <div class="ivn-stack">
-              <h2 class="ivn-heading" data-size="3" id="words">Calm, plain words</h2>
-            </div>
-            <div class="ivn-stack">
+              <p class="ivn-heading site-numeral" data-size="4">VIII</p>
+              <h2 class="ivn-heading" id="words" data-fx-blur>Calm, plain words</h2>
               <p class="ivn-text">
-                Sentences are short and calm, with no exclamation marks and no hype. Headings are in sentence case. Buttons and
-                links say what happens. Numbers, clients, and quotes are never invented.
+                Short sentences, no exclamation marks, no hype. Buttons say what happens. Numbers and quotes are never invented.
               </p>
-              <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/writing-style.md">Read the writing style</a>
             </div>
+            <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/writing-style.md">Read the writing style</a>
           </div>
         </div>
       </section>
-
-      <div class="ivn-section">
-        <div class="ivn-container">
-          <div class="ivn-divider" data-variant="star" role="separator"><span class="ivn-divider-star"></span></div>
-        </div>
-      </div>
     </main>
 
     <footer class="ivn-page-footer fx-footer">
       <div class="ivn-container">
         <canvas class="fx-stardust" data-fx-stardust aria-hidden="true"></canvas>
-        <nav class="fx-footer__nav" aria-label="All pages">
-          <ul class="ivn-text" data-size="caption" role="list">
-            <li><a class="ivn-link" href="./">Home</a></li>
-            <li><a class="ivn-link" href="principles.html" aria-current="page">Principles</a></li>
-            <li><a class="ivn-link" href="tokens.html">Tokens</a></li>
-            <li><a class="ivn-link" href="typography.html">Typography</a></li>
-            <li><a class="ivn-link" href="components.html">Components</a></li>
-            <li><a class="ivn-link" href="atmosphere.html">Atmosphere</a></li>
-            <li><a class="ivn-link" href="recipes.html">Recipes</a></li>
-            <li><a class="ivn-link" href="use.html">Use it</a></li>
-            <li><a class="ivn-link" href="https://github.com/thekomponist/ivn-foundations">GitHub</a></li>
-          </ul>
-        </nav>
         <div class="fx-footer__legal">
           <p class="ivn-text fx-footer__license" data-size="caption">Code under the MIT license. The IVN name and mark are not licensed.</p>
-          <p class="ivn-text fx-footer__copyright" data-size="caption">© 2026 · IVN Foundations 0.1.1</p>
+          <div class="fx-footer__end">
+            <a class="ivn-text fx-footer__github ivn-focus-ripple" data-size="caption" href="https://github.com/thekomponist/ivn-foundations"
+               aria-label="Make it real: the source on GitHub">Make it real</a>
+            <p class="ivn-text fx-footer__copyright" data-size="caption">© 2026 · IVN Foundations 0.1.1</p>
+          </div>
         </div>
       </div>
     </footer>
 
+    <!-- Motion: GSAP first, then the engine, all with defer so they run in this order after the page is parsed.
+         Copies of dist/vendor/gsap/ and dist/motion.global.js from the 0.1.1 release. With reduced motion the
+         engine animates nothing. -->
+    <script src="vendor/gsap/gsap.min.js" defer></script>
+    <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="motion.global.js" defer></script>
+    <!-- The showcase effects (site/fx/), then the site's own script. -->
+    <script src="fx/core.js" defer></script>
+    <script src="fx/theme.js" defer></script>
+    <script src="fx/glint.js" defer></script>
+    <script src="fx/blur.js" defer></script>
+    <script src="fx/stardust.js" defer></script>
+    <script src="site.js" defer></script>
   </body>
 </html>

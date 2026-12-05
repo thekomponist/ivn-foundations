@@ -4,7 +4,7 @@
   packages/foundations/src, so viewing its source shows how to use the package.
   All paths are relative, so the site works from any folder, including a subfolder on GitHub Pages.
 -->
-<html lang="en" data-theme="night">
+<html lang="en" data-theme="night" data-motion-level="calm">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -34,14 +34,13 @@
     <link rel="stylesheet" href="../packages/foundations/src/css/celestial.css">
     <link rel="stylesheet" href="../packages/foundations/src/css/divider.css">
     <link rel="stylesheet" href="../packages/foundations/src/css/reveal.css">
+    <!-- The motion layer: motion.css after celestial.css. motion.global.js loads at the end of <body>. -->
+    <link rel="stylesheet" href="../packages/foundations/src/css/motion.css">
     <!-- The site's own styles: layout of the theme panels and the token samples, tokens only. -->
     <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="fx/fx.css">
-    <script src="fx/core.js" defer></script>
-    <script src="fx/stardust.js" defer></script>
-    <script src="site.js" defer></script>
   </head>
-  <body>
+  <body data-motion-dust data-fx-airy>
     <a class="ivn-skip-link ivn-focus-ripple" href="#main">Skip to content</a>
     <header class="ivn-page-header">
       <div class="ivn-container ivn-page-header__inner">
@@ -55,22 +54,21 @@
         </div>
         <nav class="ivn-page-nav" aria-label="Main">
           <ul class="ivn-page-nav__list" role="list">
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="principles.html">Principles</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="tokens.html" aria-current="page">Tokens</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="typography.html">Typography</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="components.html">Components</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="atmosphere.html">Atmosphere</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="recipes.html">Recipes</a></li>
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="use.html">Use it</a></li>
           </ul>
         </nav>
         <div class="ivn-page-header__actions">
-          <div class="ivn-theme-switch" role="group" aria-label="Theme" data-size="sm">
-            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="night" aria-pressed="true">
-              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Night
-            </button>
-            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="marble" aria-pressed="false">
-              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Marble
-            </button>
-          </div>
+          <button type="button" class="ivn-button ivn-focus-ripple fx-theme-toggle" data-size="sm" data-icon-only
+                  data-fx-theme-toggle aria-label="Switch to Marble">
+            <span class="ivn-button-icon" data-icon="moon" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>
+            <span class="ivn-button-icon" data-icon="sun" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+          </button>
           <button type="button" class="ivn-button ivn-focus-ripple ivn-page-menu-button" data-size="sm" data-icon-only
                   popovertarget="ivn-page-menu" aria-label="Menu">
             <span class="ivn-button-icon" data-icon="open" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></span>
@@ -99,15 +97,12 @@
     <main id="main" tabindex="-1">
       <section class="ivn-section" aria-labelledby="page-title">
         <div class="ivn-container">
-          <div class="ivn-stack" data-reveal="enter" data-reveal-stagger>
+          <div class="ivn-stack fx-measure" data-gap="block" data-reveal="enter" data-reveal-stagger>
             <hgroup class="ivn-stack" data-gap="3">
               <p class="ivn-label" data-tone="muted">Tokens</p>
-              <h1 class="ivn-heading" id="page-title">The values behind every page</h1>
+              <h1 class="ivn-heading" data-size="display" id="page-title">The values behind every page</h1>
             </hgroup>
-            <p class="ivn-text" data-size="lede">
-              Colors, space, corners, and motion, as CSS variables. The color variables change by themselves when the
-              theme changes.
-            </p>
+            <p class="ivn-text" data-size="lede">Colors, space, corners, and motion as CSS variables. Colors follow the theme.</p>
             <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/tokens.md">Read the full token reference</a>
           </div>
         </div>
@@ -116,12 +111,9 @@
       <section class="ivn-section" aria-labelledby="surfaces">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="surfaces">Surfaces and ink</h2>
-              <p class="ivn-text">
-                Each theme has three surfaces: page, plate, and card. Every surface owns its ink, so text, links, and lines
-                on it come from the same set. Gold is the accent on Night; Marble uses bronze for the same jobs.
-              </p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="surfaces" data-fx-blur>Surfaces and ink</h2>
+              <p class="ivn-text">Three surfaces, each with its own ink. Drag the line to see both themes.</p>
             </div>
             <div class="ivn-stack site-example" data-gap="stack">
               <script type="text/html" data-site-source>
@@ -182,17 +174,18 @@
               </div>
             </div>
               </script>
-              <div class="ivn-split" data-ratio="6-6" data-align="stretch">
-              <div class="ivn-stack site-panel" data-theme="night">
-                <p class="ivn-label" data-tone="muted">Night</p>
-                <div class="ivn-stack" data-site-render="night"></div>
+              <div class="fx-compare" data-fx-compare data-fx-compare-align="start" style="--fx-split: 50%">
+                <div class="fx-compare__pane site-panel ivn-stack" data-theme="night" inert>
+                  <p class="ivn-label" data-tone="muted">Night</p>
+                  <div class="ivn-stack" data-site-render="night"></div>
+                </div>
+                <div class="fx-compare__pane site-panel ivn-stack" data-theme="marble" inert>
+                  <p class="ivn-label fx-compare__label-end" data-tone="muted">Marble</p>
+                  <div class="ivn-stack" data-site-render="marble"></div>
+                </div>
+                <span class="fx-compare__handle" aria-hidden="true"></span>
+                <input class="fx-compare__range" type="range" min="0" max="100" value="50" aria-label="Split between Night and Marble">
               </div>
-              <div class="ivn-stack site-panel" data-theme="marble">
-                <p class="ivn-label" data-tone="muted">Marble</p>
-                <div class="ivn-stack" data-site-render="marble"></div>
-              </div>
-            </div>
-              
             </div>
             <div class="ivn-table-wrap">
               <div class="ivn-table-scroll" role="region" tabindex="0" aria-labelledby="surfaces-caption">
@@ -221,12 +214,9 @@
       <section class="ivn-section" aria-labelledby="space">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="space">Space</h2>
-              <p class="ivn-text">
-                Steps of 4px: <code class="ivn-code">--space-n</code> is n times 4px. The named rhythm changes with the
-                screen width: phones, tablets from 641px, and desktop from 960px.
-              </p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="space" data-fx-blur>Space</h2>
+              <p class="ivn-text">Steps of 4px. The named rhythm grows at 641px and 960px.</p>
             </div>
             <div class="ivn-split" data-ratio="6-6">
               <div class="ivn-table-wrap">
@@ -294,9 +284,9 @@
       <section class="ivn-section" aria-labelledby="corners">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="corners">Corners</h2>
-              <p class="ivn-text">Controls are soft and surfaces are firm. Only controls get the large radius.</p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="corners" data-fx-blur>Corners</h2>
+              <p class="ivn-text">Controls are soft, surfaces are firm.</p>
             </div>
             <ul class="ivn-stack" role="list" data-direction="row" data-gap="8">
               <li class="ivn-stack" data-gap="2">
@@ -327,12 +317,9 @@
       <section class="ivn-section" aria-labelledby="motion">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="motion">Motion</h2>
-              <p class="ivn-text">
-                Motion is CSS only and never carries meaning. Hover changes color, never size. Under the system setting
-                for reduced motion, animation turns off and only the solid focus ring stays.
-              </p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="motion" data-fx-blur>Motion</h2>
+              <p class="ivn-text">Calm and never carrying meaning. Hover changes color, never size.</p>
             </div>
             <div class="ivn-split" data-ratio="6-6">
               <div class="ivn-table-wrap">
@@ -379,7 +366,7 @@
                   Your system asks for reduced motion, so the dots move without animation.
                 </p>
                 <div class="ivn-stack" data-direction="row">
-                  <button class="ivn-button ivn-focus-ripple" type="button" data-site-motion-play aria-controls="motion-sample">
+                  <button class="ivn-button ivn-focus-ripple" type="button" data-variant="solid" data-fx-glint data-site-motion-play aria-controls="motion-sample">
                     <span class="ivn-button-label">Move the dots</span>
                   </button>
                 </div>
@@ -392,15 +379,11 @@
       <section class="ivn-section" aria-labelledby="contrast">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="contrast">Contrast</h2>
-              <p class="ivn-text">
-                Every pair of ink and background in both themes, with the WCAG 2.2 contrast ratio. Text needs 4.5:1, and
-                UI marks such as rings and input lines need 3:1. Decorative lines have no target.
-              </p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="contrast" data-fx-blur>Contrast</h2>
+              <p class="ivn-text">Every ink on its background, in both themes. Text needs 4.5:1, UI marks 3:1.</p>
               <p class="ivn-text" data-tone="muted">
-                The pairs come from the contrast table in the package (<code class="ivn-code">src/contrast</code>). Each
-                ratio is computed from the expected colors of that table and cut, not rounded, to two decimals.
+                Ratios come from <code class="ivn-code">src/contrast</code> in the package, cut to two decimals.
               </p>
             </div>
             <!-- Ratios: packages/foundations/src/contrast/pairs.generated.ts, computed with contrastRatio from
@@ -678,25 +661,31 @@
     <footer class="ivn-page-footer fx-footer">
       <div class="ivn-container">
         <canvas class="fx-stardust" data-fx-stardust aria-hidden="true"></canvas>
-        <nav class="fx-footer__nav" aria-label="All pages">
-          <ul class="ivn-text" data-size="caption" role="list">
-            <li><a class="ivn-link" href="./">Home</a></li>
-            <li><a class="ivn-link" href="principles.html">Principles</a></li>
-            <li><a class="ivn-link" href="tokens.html" aria-current="page">Tokens</a></li>
-            <li><a class="ivn-link" href="typography.html">Typography</a></li>
-            <li><a class="ivn-link" href="components.html">Components</a></li>
-            <li><a class="ivn-link" href="atmosphere.html">Atmosphere</a></li>
-            <li><a class="ivn-link" href="recipes.html">Recipes</a></li>
-            <li><a class="ivn-link" href="use.html">Use it</a></li>
-            <li><a class="ivn-link" href="https://github.com/thekomponist/ivn-foundations">GitHub</a></li>
-          </ul>
-        </nav>
         <div class="fx-footer__legal">
           <p class="ivn-text fx-footer__license" data-size="caption">Code under the MIT license. The IVN name and mark are not licensed.</p>
-          <p class="ivn-text fx-footer__copyright" data-size="caption">© 2026 · IVN Foundations 0.1.1</p>
+          <div class="fx-footer__end">
+            <a class="ivn-text fx-footer__github ivn-focus-ripple" data-size="caption" href="https://github.com/thekomponist/ivn-foundations"
+               aria-label="Make it real: the source on GitHub">Make it real</a>
+            <p class="ivn-text fx-footer__copyright" data-size="caption">© 2026 · IVN Foundations 0.1.1</p>
+          </div>
         </div>
       </div>
     </footer>
+
+    <!-- Motion: GSAP first, then the engine, all with defer so they run in this order after the page is parsed.
+         Copies of dist/vendor/gsap/ and dist/motion.global.js from the 0.1.1 release. With reduced motion the
+         engine animates nothing. -->
+    <script src="vendor/gsap/gsap.min.js" defer></script>
+    <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="motion.global.js" defer></script>
+    <!-- The showcase effects (site/fx/), then the site's own script. -->
+    <script src="fx/core.js" defer></script>
+    <script src="fx/theme.js" defer></script>
+    <script src="fx/glint.js" defer></script>
+    <script src="fx/blur.js" defer></script>
+    <script src="fx/stardust.js" defer></script>
+    <script src="fx/compare.js" defer></script>
+    <script src="site.js" defer></script>
 
   </body>
 </html>

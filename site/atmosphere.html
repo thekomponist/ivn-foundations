@@ -39,11 +39,8 @@
     <!-- The site's own styles: layout of the theme panels and the token samples, tokens only. -->
     <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="fx/fx.css">
-    <script src="fx/core.js" defer></script>
-    <script src="fx/stardust.js" defer></script>
-    <script src="site.js" defer></script>
   </head>
-  <body data-motion-dust>
+  <body data-motion-dust data-fx-airy>
     <a class="ivn-skip-link ivn-focus-ripple" href="#main">Skip to content</a>
     <header class="ivn-page-header">
       <div class="ivn-container ivn-page-header__inner">
@@ -57,22 +54,21 @@
         </div>
         <nav class="ivn-page-nav" aria-label="Main">
           <ul class="ivn-page-nav__list" role="list">
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="principles.html">Principles</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="tokens.html">Tokens</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="typography.html">Typography</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="components.html">Components</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="atmosphere.html" aria-current="page">Atmosphere</a></li>
             <li><a class="ivn-page-nav__link ivn-focus-ripple" href="recipes.html">Recipes</a></li>
+            <li><a class="ivn-page-nav__link ivn-focus-ripple" href="use.html">Use it</a></li>
           </ul>
         </nav>
         <div class="ivn-page-header__actions">
-          <div class="ivn-theme-switch" role="group" aria-label="Theme" data-size="sm">
-            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="night" aria-pressed="true">
-              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Night
-            </button>
-            <button type="button" class="ivn-theme-switch__option ivn-focus-ripple" data-theme-value="marble" aria-pressed="false">
-              <span class="ivn-theme-switch__mark" aria-hidden="true"></span>Marble
-            </button>
-          </div>
+          <button type="button" class="ivn-button ivn-focus-ripple fx-theme-toggle" data-size="sm" data-icon-only
+                  data-fx-theme-toggle aria-label="Switch to Marble">
+            <span class="ivn-button-icon" data-icon="moon" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>
+            <span class="ivn-button-icon" data-icon="sun" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+          </button>
           <button type="button" class="ivn-button ivn-focus-ripple ivn-page-menu-button" data-size="sm" data-icon-only
                   popovertarget="ivn-page-menu" aria-label="Menu">
             <span class="ivn-button-icon" data-icon="open" aria-hidden="true"><svg class="ivn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></span>
@@ -113,14 +109,11 @@
           </g>
         </svg>
         <div class="ivn-container">
-          <div class="ivn-stack" data-gap="stack" data-motion-enter="load">
+          <div class="ivn-stack fx-measure" data-gap="stack" data-motion-enter="load">
             <p class="ivn-label" data-tone="muted">Atmosphere</p>
             <span class="ivn-motion-rule" data-tone="ornament" data-motion-draw aria-hidden="true"></span>
             <h1 class="ivn-heading" data-size="display" id="page-title">A quiet sky behind the page</h1>
-            <p class="ivn-text" data-size="lede">
-              Three layers give a page its mood: Celestial, a sky drawn in CSS; Reveal, content that fades in; and Motion,
-              an optional script for dust, lines, and content that moves in.
-            </p>
+            <p class="ivn-text" data-size="lede">Three layers set the mood: a sky in CSS, content that fades in, and an optional script for dust and lines.</p>
           </div>
         </div>
       </section>
@@ -128,18 +121,10 @@
       <section class="ivn-section" aria-labelledby="celestial">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="celestial">Celestial</h2>
-              <p class="ivn-text">
-                A field of small stars that drift slowly, drawn by CSS on one Section: no image, no extra element, and no
-                script. <code class="ivn-code">meridian</code> adds a still vertical line, one orbit arc, and a focal dot.
-                The hero of the <a class="ivn-link" href="./">home page</a> uses it.
-              </p>
-              <p class="ivn-text" data-tone="muted">
-                On a Marble page the sky is deliberately not visible. Marble carries it with a plate band or a Night band,
-                as in the two bands on this page. While the motion script runs, the dust takes over the stars on the page
-                background.
-              </p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="celestial" data-fx-blur>Celestial</h2>
+              <p class="ivn-text">Small drifting stars, drawn by CSS on one Section. <code class="ivn-code">meridian</code> adds a line, an orbit, and a dot.</p>
+              <p class="ivn-text" data-tone="muted">Marble shows the sky only on a plate or a Night band, like the two bands below.</p>
               <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/celestial.md">Read the celestial page</a>
             </div>
             <div class="ivn-table-wrap">
@@ -171,6 +156,12 @@
                 </table>
               </div>
             </div>
+            <details class="ivn-disclosure fx-source">
+              <summary class="ivn-disclosure-summary ivn-focus-ripple">
+                <span class="ivn-disclosure-label">Show the HTML</span>
+                <svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="ivn-disclosure-content">
             <div class="ivn-code-block">
               <div class="ivn-code-block-bar">
                 <span class="ivn-label ivn-code-block-title" data-tone="muted" id="code-celestial-title">HTML</span>
@@ -203,6 +194,8 @@
   &lt;/div&gt;
 &lt;/section&gt;</code></pre>
             </div>
+              </div>
+            </details>
           </div>
         </div>
       </section>
@@ -210,12 +203,8 @@
       <section class="ivn-section" data-theme="night" data-surface="plate" data-celestial="stars" aria-labelledby="band-night">
         <div class="ivn-container">
           <div class="ivn-stack">
-            <h2 class="ivn-heading" id="band-night">A Night band</h2>
-            <p class="ivn-text">
-              This band stays Night in both themes: <code class="ivn-code">data-theme="night"</code> and
-              <code class="ivn-code">data-surface="plate"</code> on one Section, with
-              <code class="ivn-code">data-celestial="stars"</code>.
-            </p>
+            <h2 class="ivn-heading" id="band-night" data-fx-blur>A Night band</h2>
+            <p class="ivn-text">Night in both themes: <code class="ivn-code">data-theme="night"</code> on a plate with <code class="ivn-code">data-celestial="stars"</code>.</p>
           </div>
         </div>
       </section>
@@ -223,23 +212,21 @@
       <section class="ivn-section" aria-labelledby="reveal">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="reveal">Reveal</h2>
-              <p class="ivn-text">
-                Two attributes in CSS, with no script. A block fades in while it rises 8px, with no bounce.
-                <code class="ivn-code">enter</code> plays once when the page loads. <code class="ivn-code">scroll</code>
-                follows the scroll position, so it moves only while you scroll. The intro of the other pages uses
-                <code class="ivn-code">enter</code>.
-              </p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="reveal" data-fx-blur>Reveal</h2>
+              <p class="ivn-text">A block fades in as it rises 8px. <code class="ivn-code">enter</code> plays on load; <code class="ivn-code">scroll</code> follows the scroll.</p>
               <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/reveal.md">Read the reveal page</a>
             </div>
             <div class="ivn-surface ivn-stack" data-reveal="scroll">
               <p class="ivn-label" data-tone="muted">data-reveal="scroll"</p>
-              <p class="ivn-text">
-                This box rose into place as it came up from the bottom of the screen. Scroll back up and it fades out again
-                at the bottom edge. With reduced motion, it is simply there.
-              </p>
+              <p class="ivn-text">This box rose into place as you scrolled. With reduced motion it is simply there.</p>
             </div>
+            <details class="ivn-disclosure fx-source">
+              <summary class="ivn-disclosure-summary ivn-focus-ripple">
+                <span class="ivn-disclosure-label">Show the HTML</span>
+                <svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="ivn-disclosure-content">
             <div class="ivn-code-block">
               <div class="ivn-code-block-bar">
                 <span class="ivn-label ivn-code-block-title" data-tone="muted" id="code-reveal-title">HTML</span>
@@ -268,6 +255,8 @@
   &lt;p class="ivn-text"&gt;Sample paragraph.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
             </div>
+              </div>
+            </details>
           </div>
         </div>
       </section>
@@ -275,11 +264,8 @@
       <section class="ivn-section" data-theme="marble" data-surface="plate" data-celestial="stars" aria-labelledby="band-marble">
         <div class="ivn-container">
           <div class="ivn-stack">
-            <h2 class="ivn-heading" id="band-marble">A Marble plate band</h2>
-            <p class="ivn-text">
-              On a Marble plate the stars are Ivory on Sand, a soft daytime star. This is how a Marble page carries the
-              sky.
-            </p>
+            <h2 class="ivn-heading" id="band-marble" data-fx-blur>A Marble plate band</h2>
+            <p class="ivn-text">Ivory stars on Sand: how a Marble page carries the sky.</p>
           </div>
         </div>
       </section>
@@ -287,31 +273,28 @@
       <section class="ivn-section" aria-labelledby="motion">
         <div class="ivn-container">
           <div class="ivn-stack" data-gap="block">
-            <div class="ivn-stack">
-              <h2 class="ivn-heading" id="motion">Motion</h2>
-              <p class="ivn-text">
-                An optional script that makes a page feel alive without losing the quiet: dust behind the page, lines that
-                draw themselves, and content that moves in. This page runs it at the <code class="ivn-code">calm</code>
-                level. The core of the package does not need it.
-              </p>
-              <p class="ivn-text" data-tone="muted">
-                The dust is never drawn under text or controls. With reduced motion the script creates no animation, the
-                dust is drawn once and stays still, and all content shows in full. There is no pause button on purpose.
-              </p>
+            <div class="ivn-stack fx-measure">
+              <h2 class="ivn-heading" id="motion" data-fx-blur>Motion</h2>
+              <p class="ivn-text">Optional dust, lines that draw themselves, and content that moves in. This page runs it at <code class="ivn-code">calm</code>.</p>
+              <p class="ivn-text" data-tone="muted">The dust never sits under text. With reduced motion, nothing animates.</p>
               <a class="ivn-link ivn-focus-ripple" data-variant="standalone" href="https://github.com/thekomponist/ivn-foundations/blob/main/docs/motion.md">Read the motion page</a>
             </div>
-            <ul class="ivn-stack" role="list" data-direction="row" data-gap="8">
-              <li class="ivn-stack" data-gap="1">
-                <p class="ivn-text" data-size="lede"><span data-motion-count data-numeric="tabular">2</span> themes</p>
+            <ul class="ivn-stack fx-counts" role="list">
+              <li class="ivn-stack" data-gap="2">
+                <p class="ivn-heading site-numeral" data-size="1"><span data-motion-count data-numeric="tabular">2</span></p>
+                <p class="ivn-label" data-tone="muted">themes</p>
               </li>
-              <li class="ivn-stack" data-gap="1">
-                <p class="ivn-text" data-size="lede"><span data-motion-count data-numeric="tabular">8</span> anchor colors</p>
+              <li class="ivn-stack" data-gap="2">
+                <p class="ivn-heading site-numeral" data-size="1"><span data-motion-count data-numeric="tabular">8</span></p>
+                <p class="ivn-label" data-tone="muted">anchor colors</p>
               </li>
-              <li class="ivn-stack" data-gap="1">
-                <p class="ivn-text" data-size="lede"><span data-motion-count data-numeric="tabular">12</span> components</p>
+              <li class="ivn-stack" data-gap="2">
+                <p class="ivn-heading site-numeral" data-size="1"><span data-motion-count data-numeric="tabular">12</span></p>
+                <p class="ivn-label" data-tone="muted">components</p>
               </li>
-              <li class="ivn-stack" data-gap="1">
-                <p class="ivn-text" data-size="lede"><span data-motion-count data-numeric="tabular">17</span> icons</p>
+              <li class="ivn-stack" data-gap="2">
+                <p class="ivn-heading site-numeral" data-size="1"><span data-motion-count data-numeric="tabular">17</span></p>
+                <p class="ivn-label" data-tone="muted">icons</p>
               </li>
             </ul>
             <div class="ivn-split" data-ratio="6-6">
@@ -367,6 +350,12 @@
                 </div>
               </div>
             </div>
+            <details class="ivn-disclosure fx-source">
+              <summary class="ivn-disclosure-summary ivn-focus-ripple">
+                <span class="ivn-disclosure-label">Show the HTML</span>
+                <svg class="ivn-icon ivn-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="ivn-disclosure-content">
             <div class="ivn-code-block">
               <div class="ivn-code-block-bar">
                 <span class="ivn-label ivn-code-block-title" data-tone="muted" id="code-motion-title">HTML</span>
@@ -398,6 +387,8 @@
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
             </div>
+              </div>
+            </details>
           </div>
         </div>
       </section>
@@ -406,22 +397,13 @@
     <footer class="ivn-page-footer fx-footer">
       <div class="ivn-container">
         <canvas class="fx-stardust" data-fx-stardust aria-hidden="true"></canvas>
-        <nav class="fx-footer__nav" aria-label="All pages">
-          <ul class="ivn-text" data-size="caption" role="list">
-            <li><a class="ivn-link" href="./">Home</a></li>
-            <li><a class="ivn-link" href="principles.html">Principles</a></li>
-            <li><a class="ivn-link" href="tokens.html">Tokens</a></li>
-            <li><a class="ivn-link" href="typography.html">Typography</a></li>
-            <li><a class="ivn-link" href="components.html">Components</a></li>
-            <li><a class="ivn-link" href="atmosphere.html" aria-current="page">Atmosphere</a></li>
-            <li><a class="ivn-link" href="recipes.html">Recipes</a></li>
-            <li><a class="ivn-link" href="use.html">Use it</a></li>
-            <li><a class="ivn-link" href="https://github.com/thekomponist/ivn-foundations">GitHub</a></li>
-          </ul>
-        </nav>
         <div class="fx-footer__legal">
           <p class="ivn-text fx-footer__license" data-size="caption">Code under the MIT license. The IVN name and mark are not licensed.</p>
-          <p class="ivn-text fx-footer__copyright" data-size="caption">© 2026 · IVN Foundations 0.1.1</p>
+          <div class="fx-footer__end">
+            <a class="ivn-text fx-footer__github ivn-focus-ripple" data-size="caption" href="https://github.com/thekomponist/ivn-foundations"
+               aria-label="Make it real: the source on GitHub">Make it real</a>
+            <p class="ivn-text fx-footer__copyright" data-size="caption">© 2026 · IVN Foundations 0.1.1</p>
+          </div>
         </div>
       </div>
     </footer>
@@ -432,5 +414,11 @@
     <script src="vendor/gsap/gsap.min.js" defer></script>
     <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
     <script src="motion.global.js" defer></script>
+    <!-- The showcase effects (site/fx/), then the site's own script. -->
+    <script src="fx/core.js" defer></script>
+    <script src="fx/theme.js" defer></script>
+    <script src="fx/blur.js" defer></script>
+    <script src="fx/stardust.js" defer></script>
+    <script src="site.js" defer></script>
   </body>
 </html>
